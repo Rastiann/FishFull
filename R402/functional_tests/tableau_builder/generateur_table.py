@@ -319,7 +319,12 @@ def main():
     config = charger_config(args.config)
     html = generer_html(config)
 
-    out_path = Path(args.output) if args.output else config_path.with_suffix(".html")
+    BASE_DIR = Path("../tests")
+
+    if args.output:
+        out_path = Path(args.output)
+    else:
+        out_path = BASE_DIR / config_path.with_suffix(".html").name
     out_path.write_text(html, encoding="utf-8")
     print(f"Table générée : {out_path}")
 
