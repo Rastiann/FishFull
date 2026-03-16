@@ -25,11 +25,20 @@
     }
   ],
   "sorties": [
-    { "label": "31" },
-    { "label": "30" },
-    { "label": "29" },
-    { "label": "28" },
-    { "label": "entrees invalides" }
+    {
+      "nom": "zones",
+      "partitions": [
+        { "label": "Tableau d'objets zones" }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        { "label": "200" },
+        { "label": "400" },
+        { "label": "500" }
+      ]
+    }
   ],
   "cas_de_test": [
     {

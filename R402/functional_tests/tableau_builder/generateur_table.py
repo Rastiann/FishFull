@@ -43,15 +43,15 @@ def generer_html(config: dict) -> str:
 
     lignes_html = []
 
-    # ── En-tête : numéros de cas ──────────────────────────────────────────────
+
+    # Décalage des numéros de cas vers la droite
+    corner_cols = 4
     entete_cas = "".join(cellule(str(i), css="case-num") for i in ids)
     lignes_html.append(
-        f"<tr>"
-        f"{cellule('', rowspan=1, css='corner')}"
-        f"{cellule('', rowspan=1, css='corner')}"
-        f"{cellule('', rowspan=1, css='corner')}"
-        f"{entete_cas}"
-        f"</tr>"
+        "<tr>"
+        + cellule("", colspan=corner_cols, css='corner')  # une seule cellule vide pour décaler
+        + entete_cas
+        + "</tr>"
     )
 
     # ── Bloc ENTRÉES ─────────────────────────────────────────────────────────
@@ -81,7 +81,7 @@ def generer_html(config: dict) -> str:
                 col_var = ""
 
             css_partition = "partition-except" if partition["type"] == "exceptionnel" else "partition-nom"
-            col_partition = cellule(partition["label"], css=css_partition)
+            col_partition = cellule(partition["label"], colspan=2, css=css_partition)
 
             lignes_html.append(
                 f"<tr>{col_entrees}{col_var}{col_partition}"
@@ -91,31 +91,39 @@ def generer_html(config: dict) -> str:
 
     # ── Ligne séparatrice ─────────────────────────────────────────────────────
     lignes_html.append(
-        f'<tr class="separator"><td colspan="{3 + nb_cas}"></td></tr>'
+        f'<tr class="separator"><td colspan="{4 + nb_cas}"></td></tr>'
     )
 
-    # ── Bloc SORTIES ──────────────────────────────────────────────────────────
-    nb_sorties = len(sorties)
+    # ── Bloc SORTIES corrigé pour plusieurs sorties / partitions ──────────────
+    total_sortie_lignes = sum(len(s.get("partitions", [s])) for s in sorties)
+
     for si, sortie in enumerate(sorties):
-        cellules_cas = []
-        for cas_test in cas:
-            active = (cas_test["sortie"] == sortie["label"])
-            cellules_cas.append(cellule(croix(active), css="cell"))
+        partitions = sortie.get("partitions", [sortie])
+        for pi, partition in enumerate(partitions):
+            cellules_cas = []
+            for cas_test in cas:
+                # on compare la valeur de sortie du cas avec la partition
+                active = (cas_test["sortie"] == partition["label"])
+                cellules_cas.append(cellule(croix(active), css="cell"))
 
-        if si == 0:
-            col_sortie_label = cellule("Sortie\nattendue", rowspan=nb_sorties,
-                                       css="section-label sortie-label", header=True)
-        else:
-            col_sortie_label = ""
+            # "Sortie attendue" : fusionnée sur toutes les sorties
+            col_sortie_label = cellule(
+                "Sortie\nattendue",
+                rowspan=total_sortie_lignes,
+                css="section-label sortie-label",
+                header=True
+            ) if si == 0 and pi == 0 else ""
 
-        css_s = "sortie-invalid" if "invalide" in sortie["label"].lower() else "sortie-val"
-        col_sortie_val = cellule(sortie["label"], colspan=2, css=css_s)
+            # Nom de la sortie : fusionné sur ses partitions
+            col_sortie_nom = cellule(sortie["nom"], rowspan=len(partitions), css="var-label") if pi == 0 else ""
 
-        lignes_html.append(
-            f"<tr>{col_sortie_label}{col_sortie_val}"
-            + "".join(cellules_cas)
-            + "</tr>"
-        )
+            # Style de cellule selon la sortie
+            css_s = "sortie-val" if "invalide" not in partition["label"].lower() else "sortie-invalid"
+            col_sortie_val = cellule(partition["label"], colspan=2, css=css_s)
+
+            lignes_html.append(
+                f"<tr>{col_sortie_label}{col_sortie_nom}{col_sortie_val}" + "".join(cellules_cas) + "</tr>"
+            )
 
     # ── Assemblage HTML ───────────────────────────────────────────────────────
     rows = "\n".join(lignes_html)
@@ -295,7 +303,6 @@ def generer_html(config: dict) -> str:
   </tbody>
 </table>
 </div>
-<footer>Généré automatiquement par generateur_table.py</footer>
 </body>
 </html>
 """
@@ -321,10 +328,8 @@ def main():
 
     BASE_DIR = Path("../tests")
 
-    if args.output:
-        out_path = Path(args.output)
-    else:
-        out_path = BASE_DIR / config_path.with_suffix(".html").name
+    nom_fichier = Path(args.output).with_suffix(".html").name if args.output else config_path.with_suffix(".html").name
+    out_path = BASE_DIR / nom_fichier
     out_path.write_text(html, encoding="utf-8")
     print(f"Table générée : {out_path}")
 
