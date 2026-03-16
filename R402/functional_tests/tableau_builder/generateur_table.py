@@ -102,8 +102,12 @@ def generer_html(config: dict) -> str:
         for pi, partition in enumerate(partitions):
             cellules_cas = []
             for cas_test in cas:
-                # on compare la valeur de sortie du cas avec la partition
-                active = (cas_test["sortie"] == partition["label"])
+                valeur_sortie = cas_test["sortie"]
+                # Si c'est une liste de sorties, on coche toutes les partitions correspondantes
+                if isinstance(valeur_sortie, list):
+                    active = partition["label"] in valeur_sortie
+                else:
+                    active = valeur_sortie == partition["label"]
                 cellules_cas.append(cellule(croix(active), css="cell"))
 
             # "Sortie attendue" : fusionnée sur toutes les sorties

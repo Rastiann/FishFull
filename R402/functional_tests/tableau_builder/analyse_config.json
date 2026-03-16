@@ -1,29 +1,7 @@
 {
-  "fonction": "nbJoursDansMois(int mois, int annee)",
-  "description": "Retourne le nombre de jours dans un mois donné pour une année donnée.",
-  "entrees": [
-    {
-      "nom": "mois",
-      "type": "int",
-      "partitions": [
-        { "label": "[-2^31, 1[",        "type": "exceptionnel" },
-        { "label": "{1,3,5,7,8,10,12}", "type": "nominal" },
-        { "label": "{4,6,9,11}",        "type": "nominal" },
-        { "label": "2",                  "type": "nominal" },
-        { "label": "]12, 2^31-1]",       "type": "exceptionnel" }
-      ]
-    },
-    {
-      "nom": "annee",
-      "type": "int",
-      "partitions": [
-        { "label": "[-2^31, 2001[",   "type": "exceptionnel" },
-        { "label": "AnneesBissextiles","type": "nominal" },
-        { "label": "AutresAnnees",     "type": "nominal" },
-        { "label": "]2100, 2^31-1]",  "type": "exceptionnel" }
-      ]
-    }
-  ],
+  "fonction": "get /zonegeo",
+  "description": "Retourne la liste complète des zones géographiques reconnues par le système.",
+  "entrees": [],
   "sorties": [
     {
       "nom": "zones",
@@ -41,55 +19,8 @@
     }
   ],
   "cas_de_test": [
-    {
-      "id": 1,
-      "entrees": { "mois": "[-2^31, 1[", "annee": null },
-      "sortie": "entrees invalides"
-    },
-    {
-      "id": 2,
-      "entrees": { "mois": "]12, 2^31-1]", "annee": null },
-      "sortie": "entrees invalides"
-    },
-    {
-      "id": 3,
-      "entrees": { "mois": null, "annee": "[-2^31, 2001[" },
-      "sortie": "entrees invalides"
-    },
-    {
-      "id": 4,
-      "entrees": { "mois": null, "annee": "]2100, 2^31-1]" },
-      "sortie": "entrees invalides"
-    },
-    {
-      "id": 5,
-      "entrees": { "mois": "{1,3,5,7,8,10,12}", "annee": "AnneesBissextiles" },
-      "sortie": "31"
-    },
-    {
-      "id": 6,
-      "entrees": { "mois": "{1,3,5,7,8,10,12}", "annee": "AutresAnnees" },
-      "sortie": "31"
-    },
-    {
-      "id": 7,
-      "entrees": { "mois": "{4,6,9,11}", "annee": "AnneesBissextiles" },
-      "sortie": "30"
-    },
-    {
-      "id": 8,
-      "entrees": { "mois": "{4,6,9,11}", "annee": "AutresAnnees" },
-      "sortie": "30"
-    },
-    {
-      "id": 9,
-      "entrees": { "mois": "2", "annee": "AnneesBissextiles" },
-      "sortie": "29"
-    },
-    {
-      "id": 10,
-      "entrees": { "mois": "2", "annee": "AutresAnnees" },
-      "sortie": "28"
-    }
+    { "id": 1, "entrees": {}, "sortie": ["Tableau d'objets zones", "200"] },
+    { "id": 2, "entrees": {}, "sortie": ["400"] },
+    { "id": 3, "entrees": {}, "sortie": ["500"] }
   ]
 }
