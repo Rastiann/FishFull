@@ -1,28 +1,10 @@
 {
-  "fonction": "get /statistique/:zone/[dates] (String zone, int[] dates) : JSON statistique",
-  "description": "Retourne les statistiques des espèces d'une zone géographique donnée, avec une plage de dates optionnelle.",
+  "fonction": "findFilterDistance(Object options) : JSON especes",
+  "description": "Permet d'appliquer le filtre Distance avec les options aux listing des espèces",
   "entrees": [
     {
-      "nom": "zone",
-      "type": "String",
-      "partitions": [
-        {
-          "label": "zone enregistrée",
-          "type": "nominal"
-        },
-        {
-          "label": "zone non enregistrée",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "format invalide (null, vide, ...)",
-          "type": "exceptionnel"
-        }
-      ]
-    },
-    {
       "nom": "BDconnection",
-      "type": "Boolean",
+      "type": "partition",
       "partitions": [
         {
           "label": "connexion établie",
@@ -35,100 +17,88 @@
       ]
     },
     {
-      "nom": "dates",
-      "type": "int",
+      "nom": "options",
+      "type": "partition",
       "partitions": [
         {
-          "label": "dates.length == 0",
-          "type": "nominal"
+          "label": "latitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-90, 90]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -90[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]90, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
         },
         {
-          "label": "dates.length == 1",
-          "type": "nominal"
+          "label": "longitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-180, 180]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -180[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]180, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
         },
         {
-          "label": "dates.length == 2",
-          "type": "nominal"
-        },
-        {
-          "label": "dates.length > 2",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "date1 > date2",
-          "type": "nominal"
-        },
-        {
-          "label": "date1 <= date2 ",
-          "type": "nominal"
-        },
-        {
-          "label": "format invalide",
-          "type": "exceptionnel"
-        }
-      ]
-    },
-    {
-      "nom": "date1",
-      "type": "int",
-      "partitions": [
-        {
-          "label": "date1 ∈ [1900,2026]",
-          "type": "nominal"
-        },
-        {
-          "label": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
-          "type": "exceptionnel"
-        }
-      ]
-    },
-    {
-      "nom": "date2",
-      "type": "int",
-      "partitions": [
-        {
-          "label": "date2 ∈ [1900,2026]",
-          "type": "nominal"
-        },
-        {
-          "label": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]",
-          "type": "exceptionnel"
+          "label": "distance",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[1, MAX]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, 1[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
         }
       ]
     }
   ],
   "sorties": [
     {
-      "nom": "data",
+      "nom": "Exception",
       "partitions": [
         {
-          "label": "statistiques"
-        }
-      ]
-    },
-    {
-      "nom": "status response",
-      "partitions": [
-        {
-          "label": "200"
-        },
-        {
-          "label": "400"
-        },
-        {
-          "label": "500"
-        }
-      ]
-    },
-    {
-      "nom": "messages",
-      "partitions": [
-        {
-          "label": "Error('bad parameters')",
+          "label": "IllegalArgumentException",
           "type": "exceptionnel"
         },
         {
-          "label": "Error('unregistered zone')",
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BadFormatException",
           "type": "exceptionnel"
         }
       ]
@@ -138,169 +108,93 @@
     {
       "id": 1,
       "entrees": {
-        "zone": "zone non enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
+        "BDconnection": "connexion non établie"
       },
-      "sortie": [
-        "Error('unregistered zone')",
-        "400"
-      ]
+      "sortie": "BdInacException"
     },
     {
       "id": 2,
       "entrees": {
-        "zone": "format invalide (null, vide, ...)",
         "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
+        "mail": "Valide",
+        "latitude": "[-90, 90]",
+        "longitude": "[-180, 180]",
+        "type": "Valide",
+        "description": "[0, MAX]"
       },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
+      "sortie": "200"
     },
     {
       "id": 3,
       "entrees": {
-        "zone": null,
-        "BDconnection": "connexion non établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
+        "BDconnection": "connexion établie",
+        "mail": "Invalide"
       },
-      "sortie": [
-        "500"
-      ]
+      "sortie": "BadFormatException"
     },
     {
       "id": 4,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "dates.length > 2",
-        "date1": null,
-        "date2": null
+        "latitude": "[MIN, -90["
       },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
+      "sortie": "IllegalArgumentException"
     },
     {
       "id": 5,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
-        "date2": null
+        "latitude": "]90, MAX]"
       },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
+      "sortie": "IllegalArgumentException00"
     },
     {
       "id": 6,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+        "longitude": "[MIN, -180["
       },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
+      "sortie": "IllegalArgumentException"
     },
     {
       "id": 7,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "format invalide",
-        "date1": null,
-        "date2": null
+        "longitude": "]180, MAX]"
       },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
+      "sortie": "IllegalArgumentException"
     },
     {
       "id": 8,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 0",
-        "date1": null,
-        "date2": null
+        "type": "Invalide"
       },
-      "sortie": [
-        "statistiques",
-        "200"
-      ]
+      "sortie": "BadFormatException"
     },
     {
       "id": 9,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 1",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": null
+        "description": "Invalide"
       },
-      "sortie": [
-        "statistiques",
-        "200"
-      ]
+      "sortie": "BadFormatException"
     },
     {
       "id": 10,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 1",
-        "date1": null,
-        "date2": "date2 ∈ [1900,2026]"
+        "latitude": "Invalide"
       },
-      "sortie": [
-        "statistiques",
-        "200"
-      ]
+      "sortie": "BadFormatException"
     },
     {
       "id": 11,
       "entrees": {
-        "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
+        "longitude": "Invalide"
       },
-      "sortie": [
-        "statistiques",
-        "200"
-      ]
-    },
-    {
-      "id": 12,
-      "entrees": {
-        "zone": "zone enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
-      },
-      "sortie": [
-        "statistiques",
-        "200"
-      ]
+      "sortie": "BadFormatException"
     }
   ]
 }

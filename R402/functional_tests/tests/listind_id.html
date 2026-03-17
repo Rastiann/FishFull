@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Analyse partitionnelle – findFilterDistance(Object options) : JSON especes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1a1a2e;
+    padding: 2rem;
+  }
+
+  header { margin-bottom: 1.5rem; }
+  header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #c0103a;
+    letter-spacing: 0.02em;
+  }
+  header .subtitle { font-size: 0.85rem; color: #555; margin-top: 0.3rem; }
+  header .func {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    background: #1a1a2e;
+    color: #f0f0f0;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    margin-top: 0.6rem;
+  }
+
+  .table-wrapper { overflow-x: auto; }
+
+  table {
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  td, th {
+    border: 1px solid #d0d4e8;
+    padding: 0.4rem 0.6rem;
+    text-align: center;
+    vertical-align: middle;
+    white-space: pre-line;
+  }
+
+  /* Section labels verticaux */
+  .section-label {
+    background: #1a1a2e;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    width: 32px;
+    padding: 0.6rem 0.3rem;
+  }
+  .sortie-label { background: #c0103a; }
+
+  .var-label {
+    font-weight: 600;
+    background: #eef0f8;
+    color: #1a1a2e;
+    width: 100px;
+  }
+
+  /* Partitions parentes */
+  .partition-nom {
+    background: #fff;
+    text-align: left;
+    padding-left: 0.7rem;
+    font-weight: 500;
+  }
+  .partition-except {
+    background: #fff5f7;
+    color: #b00020;
+    text-align: left;
+    padding-left: 0.7rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* Sous-partitions */
+  .sub-partition-nom {
+    background: #f7f9ff;
+    text-align: left;
+    padding-left: 1.4rem;   /* indentation pour marquer la hiérarchie */
+    font-size: 0.78rem;
+    color: #2a2a50;
+    border-left: 3px solid #b0b8e0;
+  }
+  .sub-partition-except {
+    background: #fff8f8;
+    color: #b00020;
+    text-align: left;
+    padding-left: 1.4rem;
+    font-size: 0.78rem;
+    font-style: italic;
+    border-left: 3px solid #e8a0b0;
+  }
+  /* Colonne sub vide (partition sans sous-partitions) */
+  .sub-partition-empty {
+    color: #bbb;
+    font-size: 0.75rem;
+    background: #fafafa;
+  }
+
+  .case-num {
+    background: #1a1a2e;
+    color: #a8b0d0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 32px;
+  }
+
+  .cell { min-width: 32px; }
+  .cross {
+    color: #c0103a;
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .sortie-val {
+    background: #f0f4ff;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 0.7rem;
+  }
+  .sortie-invalid {
+    background: #fff0f3;
+    color: #b00020;
+    font-style: italic;
+    text-align: left;
+    padding-left: 0.7rem;
+  }
+
+  tr.separator td {
+    padding: 0;
+    height: 4px;
+    background: #c0103a;
+    border: none;
+  }
+
+  .corner {
+    background: #eef0f8;
+    border-color: #d0d4e8;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Analyse Partitionnelle – Table de Décision</h1>
+  <div class="subtitle">Permet d'appliquer le filtre Distance avec les options aux listing des espèces</div>
+  <div class="func">findFilterDistance(Object options) : JSON especes</div>
+</header>
+<div class="table-wrapper">
+<table>
+  <tbody>
+    <tr><td colspan="4" class="corner"></td><td class="case-num">1</td><td class="case-num">2</td><td class="case-num">3</td><td class="case-num">4</td><td class="case-num">5</td><td class="case-num">6</td><td class="case-num">7</td><td class="case-num">8</td><td class="case-num">9</td><td class="case-num">10</td><td class="case-num">11</td></tr>
+<tr><th rowspan="13" class="section-label">Entrées</th><td rowspan="2" class="var-label">BDconnection</td><td class="partition-nom">connexion établie</td><td class="sub-partition-empty">—</td><td class="cell"></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td></tr>
+<tr><td class="partition-except">connexion non établie</td><td class="sub-partition-empty">—</td><td class="cell"><span class="cross">✗</span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td rowspan="11" class="var-label">options</td><td rowspan="4" class="partition-nom">latitude</td><td class="sub-partition-nom">[-90, 90]</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">[MIN, -90[</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">]90, MAX]</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">Invalide</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td rowspan="4" class="partition-nom">longitude</td><td class="sub-partition-nom">[-180, 180]</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">[MIN, -180[</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">]180, MAX]</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">Invalide</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td rowspan="3" class="partition-nom">distance</td><td class="sub-partition-nom">[1, MAX]</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">[MIN, 1[</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td class="sub-partition-except">Invalide</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr class="separator"><td colspan="15"></td></tr>
+<tr><th rowspan="3" class="section-label sortie-label">ORACLE</th><td rowspan="3" class="var-label">Exception</td><td colspan="2" class="sortie-invalid">IllegalArgumentException</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><span class="cross">✗</span></td><td class="cell"></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td colspan="2" class="sortie-invalid">BdInacException</td><td class="cell"><span class="cross">✗</span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+<tr><td colspan="2" class="sortie-invalid">BadFormatException</td><td class="cell"></td><td class="cell"></td><td class="cell"><span class="cross">✗</span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td><td class="cell"><span class="cross">✗</span></td></tr>
+  </tbody>
+</table>
+</div>
+</body>
+</html>
