@@ -1,0 +1,62 @@
+{
+  "fonction": "get /zonegeo : JSON zones",
+  "description": "Retourne la liste complète des zones géographiques reconnues par le système.",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "zones"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "zones",
+        "200"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    }
+  ]
+}

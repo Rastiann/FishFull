@@ -1,26 +1,306 @@
 {
-  "fonction": "get /zonegeo",
-  "description": "Retourne la liste complète des zones géographiques reconnues par le système.",
-  "entrees": [],
+  "fonction": "get /statistique/:zone/[dates] (String zone, int[] dates) : JSON statistique",
+  "description": "Retourne les statistiques des espèces d'une zone géographique donnée, avec une plage de dates optionnelle.",
+  "entrees": [
+    {
+      "nom": "zone",
+      "type": "String",
+      "partitions": [
+        {
+          "label": "zone enregistrée",
+          "type": "nominal"
+        },
+        {
+          "label": "zone non enregistrée",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "format invalide (null, vide, ...)",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "BDconnection",
+      "type": "Boolean",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "dates",
+      "type": "int",
+      "partitions": [
+        {
+          "label": "dates.length == 0",
+          "type": "nominal"
+        },
+        {
+          "label": "dates.length == 1",
+          "type": "nominal"
+        },
+        {
+          "label": "dates.length == 2",
+          "type": "nominal"
+        },
+        {
+          "label": "dates.length > 2",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "date1 > date2",
+          "type": "nominal"
+        },
+        {
+          "label": "date1 <= date2 ",
+          "type": "nominal"
+        },
+        {
+          "label": "format invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "date1",
+      "type": "int",
+      "partitions": [
+        {
+          "label": "date1 ∈ [1900,2026]",
+          "type": "nominal"
+        },
+        {
+          "label": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "date2",
+      "type": "int",
+      "partitions": [
+        {
+          "label": "date2 ∈ [1900,2026]",
+          "type": "nominal"
+        },
+        {
+          "label": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
   "sorties": [
     {
-      "nom": "zones",
+      "nom": "data",
       "partitions": [
-        { "label": "Tableau d'objets zones" }
+        {
+          "label": "statistiques"
+        }
       ]
     },
     {
       "nom": "status response",
       "partitions": [
-        { "label": "200" },
-        { "label": "400" },
-        { "label": "500" }
+        {
+          "label": "200"
+        },
+        {
+          "label": "400"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    },
+    {
+      "nom": "messages",
+      "partitions": [
+        {
+          "label": "Error('bad parameters')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('unregistered zone')",
+          "type": "exceptionnel"
+        }
       ]
     }
   ],
   "cas_de_test": [
-    { "id": 1, "entrees": {}, "sortie": ["Tableau d'objets zones", "200"] },
-    { "id": 2, "entrees": {}, "sortie": ["400"] },
-    { "id": 3, "entrees": {}, "sortie": ["500"] }
+    {
+      "id": 1,
+      "entrees": {
+        "zone": "zone non enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": null,
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "Error('unregistered zone')",
+        "400"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "zone": "format invalide (null, vide, ...)",
+        "BDconnection": "connexion établie",
+        "dates": null,
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "zone": null,
+        "BDconnection": "connexion non établie",
+        "dates": null,
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "500"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length > 2",
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": null,
+        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+        "date2": null
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": null,
+        "date1": null,
+        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "format invalide",
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 0",
+        "date1": null,
+        "date2": null
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 9,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": "date1 ∈ [1900,2026]",
+        "date2": null
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 10,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": null,
+        "date2": "date2 ∈ [1900,2026]"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 11,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date1": "date1 ∈ [1900,2026]",
+        "date2": "date2 ∈ [1900,2026]"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 12,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date1": "date1 ∈ [1900,2026]",
+        "date2": "date2 ∈ [1900,2026]"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    }
   ]
 }

@@ -1,0 +1,402 @@
+{
+  "fonction": "get /listing/filter/:type/[options] (Bool BDconnection, String type, JSON options) : JSON especes",
+  "description": "Permet d'appliquer un filtre au listing des espèces",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "type",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Lieu",
+          "type": "nominal"
+        },
+        {
+          "label": "Cladistque",
+          "type": "nominal"
+        },
+        {
+          "label": "Distance",
+          "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "options",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Array[zone]",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "valid().lenght = 0",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "valid().lenght > 0",
+              "type": "nominal"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "Array[String]",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "valid().lenght = 0",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "valid().lenght > 0",
+              "type": "nominal"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "latitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-90, 90]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -90[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]90, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "longitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-180, 180]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -180[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]180, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "distance",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[1, MAX]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, 1[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "especes"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "400"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    },
+    {
+      "nom": "messages",
+      "partitions": [
+        {
+          "label": "Error('format invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('latitude invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('longitude invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('distance invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('zones invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('latitude invalide')",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Lieu",
+        "options": "Array[zone] > valid().lenght = 0"
+      },
+      "sortie": [
+        "400",
+        "Error('zones invalide')"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Lieu",
+        "options": "Array[zone] > valid().lenght > 0"
+      },
+      "sortie": [
+        "200",
+        "especes"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Lieu",
+        "options": "Array[zone] > null"
+      },
+      "sortie": [
+        "400",
+        "Error('zones invalide')"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Cladistque",
+        "options": "Array[String] > valid().lenght = 0"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Cladistque",
+        "options": "Array[String] > valid().lenght > 0"
+      },
+      "sortie": [
+        "200",
+        "especes"
+      ]
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Cladistque",
+        "options": "Array[String] > null"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "latitude > [-90, 90]",
+        "distance": "[1, MAX]"
+      },
+      "sortie": [
+        "200",
+        "especes"
+      ]
+    },
+    {
+      "id": 9,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "latitude > [MIN, -90["
+      },
+      "sortie": [
+        "400",
+        "Error('latitude invalide')"
+      ]
+    },
+    {
+      "id": 10,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "latitude > ]90, MAX]"
+      },
+      "sortie": [
+        "400",
+        "Error('latitude invalide')"
+      ]
+    },
+    {
+      "id": 11,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "latitude > null"
+      },
+      "sortie": [
+        "400",
+        "Error('latitude invalide')"
+      ]
+    },
+    {
+      "id": 12,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "longitude > [MIN, -180["
+      },
+      "sortie": [
+        "400",
+        "Error('longitude invalide')"
+      ]
+    },
+    {
+      "id": 13,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "longitude > ]180, MAX]"
+      },
+      "sortie": [
+        "400",
+        "Error('longitude invalide')"
+      ]
+    },
+    {
+      "id": 14,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "longitude > null"
+      },
+      "sortie": [
+        "400",
+        "Error('longitude invalide')"
+      ]
+    },
+    {
+      "id": 15,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "distance > [MIN, 1["
+      },
+      "sortie": [
+        "400",
+        "Error('distance invalide')"
+      ]
+    },
+    {
+      "id": 16,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Distance",
+        "options": "distance > null"
+      },
+      "sortie": [
+        "400",
+        "Error('distance invalide')"
+      ]
+    },
+    {
+      "id": 17,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Invalide"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    }
+  ]
+}

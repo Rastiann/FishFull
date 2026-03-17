@@ -1,0 +1,62 @@
+{
+  "fonction": "get /listing : JSON filters",
+  "description": "Renvoie la liste des espèces marines enregistré trié par ordre alphabétique",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "especes"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "especes",
+        "200"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    }
+  ]
+}

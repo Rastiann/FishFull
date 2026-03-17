@@ -1,0 +1,62 @@
+{
+  "fonction": "get /listing/listfilter (Bool BDconnection) : JSON filters",
+  "description": "Permet d’obtenir la liste des filtre applicable au listing des espèce",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "filters"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "filters",
+        "200"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "fonction": "get /signalement/type (Bool BDconnection) : JSON types",
+  "description": "Permet d’obtenir la liste des types de signalement reconnus par le système",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "types"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "types",
+        "200"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    }
+  ]
+}

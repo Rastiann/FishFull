@@ -1,0 +1,134 @@
+{
+  "fonction": "get /listing/id/:id (Int id) : JSON espece",
+  "description": "Renvoie les informations sur l’espèce d’id :id",
+  "entrees": [
+    {
+      "nom": "Id",
+      "type": "int",
+      "partitions": [
+        {
+          "label": "Id existant",
+          "type": "nominal"
+        },
+        {
+          "label": "Id inexistant",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "[-2^31; 0]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Format invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "espece"
+        }
+      ]
+    },
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "500"
+        },
+        {
+          "label": "400"
+        }
+      ]
+    },
+    {
+      "nom": "messages",
+      "partitions": [
+        {
+          "label": "Error('espece not found')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('format invalide')",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "Id": "Id existant",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "espece",
+        "200"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "Id": "Id inexistant",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "400",
+        "Error('espece not found')"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "Id": "[-2^31; 0]",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "Id": "Format invalide",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "400",
+        "Error('bad parameters')"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    }
+  ]
+}

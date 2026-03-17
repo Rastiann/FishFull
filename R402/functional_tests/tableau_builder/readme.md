@@ -1,4 +1,4 @@
-python3 .\generateur_table.py .\analyse_config.json --output salut
+python3 .\generateur_table.py .\analyse_config.json --output fichier
 
 
-salut -> le nom du fichier .html
+#### ***fichier*** -> le nom du fichier .html
