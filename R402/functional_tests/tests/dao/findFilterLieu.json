@@ -1,0 +1,114 @@
+{
+  "fonction": "findFilterLieu(JSON options) : JSON especes",
+  "description": "Permet d'appliquer le filtre Lieu en plus des options au listing des espèces",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "options",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Array[zone]",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "valid().lenght = 0",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "valid().lenght > 0",
+              "type": "nominal"
+            },
+            {
+              "label": "null",
+              "type": "exceptionnel"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "especes"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "IllegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "BdInacException"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "Array[zone] > valid().lenght = 0"
+      },
+      "sortie": [
+        "IllegalArgumentException"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Lieu",
+        "options": "Array[zone] > valid().lenght > 0"
+      },
+      "sortie": [
+        "especes"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Lieu",
+        "options": "Array[zone] > null"
+      },
+      "sortie": [
+        "BadFormatException"
+      ]
+    }
+  ]
+}
