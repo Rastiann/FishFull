@@ -55,14 +55,6 @@
           "type": "exceptionnel"
         },
         {
-          "label": "date1 > date2",
-          "type": "nominal"
-        },
-        {
-          "label": "date1 <= date2 ",
-          "type": "nominal"
-        },
-        {
           "label": "format invalide",
           "type": "exceptionnel"
         }
@@ -79,6 +71,10 @@
         {
           "label": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
           "type": "exceptionnel"
+        },
+         {
+          "label": "date1 == null",
+          "type": "nominal"
         }
       ]
     },
@@ -93,6 +89,10 @@
         {
           "label": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]",
           "type": "exceptionnel"
+        },
+         {
+          "label": "date2 == null",
+          "type": "nominal"
         }
       ]
     }
@@ -238,8 +238,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 0",
-        "date1": null,
-        "date2": null
+        "date1": "null",
+        "date2": "null"
       },
       "sortie": [
         "statistiques",
@@ -253,7 +253,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
         "date1": "date1 ∈ [1900,2026]",
-        "date2": null
+        "date2": "date2 == null"
       },
       "sortie": [
         "statistiques",
@@ -266,7 +266,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": null,
+        "date1": "date1 == null",
         "date2": "date2 ∈ [1900,2026]"
       },
       "sortie": [
