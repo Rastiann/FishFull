@@ -12,7 +12,7 @@
 **DT1** :
 
     BDconnection = false
-    options = [Chordata]
+    options = [43.O,5.0,1]
 
 **Oracle** :
 

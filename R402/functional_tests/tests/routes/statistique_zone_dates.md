@@ -226,7 +226,7 @@
     DBconnection = true
     dates.length = 2
     date1 = 2019
-    date2 = 2026
+    date2 = 2020
 
 **Oracle** :
 
