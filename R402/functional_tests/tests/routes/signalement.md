@@ -37,7 +37,7 @@
 
 **Oracle** :
 
-    status = 500
+    status = 200
 
 ---
 
