@@ -1,0 +1,55 @@
+# Données de tests
+
+    Les données de tests utilisées seront tirées du fichier dataTests.txt
+
+    Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
+
+
+## findFilterCladistique : async (options)
+
+### CT1 bd inactive
+
+**DT** :
+
+    BDconnection = false
+    options = [43.0,5.0,1]
+
+**Oracle** :
+
+    Exception = BdInacException
+
+---
+
+### CT2 Cladistique without options
+
+**DT** :
+
+    BDconnection = true
+    options = []
+
+**Oracle** :
+
+    Exception = IllegalArgumentException
+
+
+### CT3 Cladistique with one option
+
+**DT** :
+
+    BDconnection = true
+    options = [Chordata]
+
+**Oracle** :
+
+    data = dataTests.poisson
+
+### CT4 Cladistique with a bad param
+
+**DT** :
+
+    BDconnection = true
+    options = ["bonjour"]
+
+**Oracle** :
+
+    Exception = BadFormatException
