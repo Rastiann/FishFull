@@ -1,0 +1,208 @@
+{
+  "fonction": "findFilterDistance(Object options) : JSON especes",
+  "description": "Permet d'appliquer le filtre Distance avec les options aux listing des espèces",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "options",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "latitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-90, 90]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -90[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]90, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "longitude",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[-180, 180]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, -180[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "]180, MAX]",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "distance",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "[1, MAX]",
+              "type": "nominal"
+            },
+            {
+              "label": "[MIN, 1[",
+              "type": "exceptionnel"
+            },
+            {
+              "label": "Invalide",
+              "type": "exceptionnel"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "type": "nominal",
+      "partitions": [
+        {
+          "label": "especes",
+          "type": "nominal"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "IllegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "BdInacException"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": [
+          "latitude > [-90, 90]",
+          "longitude > [-180, 180]",
+          "distance > [1, MAX]"
+        ]
+      },
+      "sortie": "especes"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "latitude > [MIN, -90["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "latitude > ]90, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "latitude > Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "longitude > [MIN, -180["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "longitude > ]180, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "options": "longitude > Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 9,
+      "entrees": {
+        "options": "distance > [MIN, 1[",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "IllegalArgumentException"
+      ]
+    },
+    {
+      "id": 10,
+      "entrees": {
+        "options": "distance > Invalide",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "BdInacException"
+      ]
+    }
+  ]
+}

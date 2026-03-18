@@ -55,7 +55,7 @@
               "type": "nominal"
             },
             {
-              "label": "null",
+              "label": "Invalide",
               "type": "exceptionnel"
             }
           ]
@@ -73,7 +73,7 @@
               "type": "nominal"
             },
             {
-              "label": "null",
+              "label": "Invalide",
               "type": "exceptionnel"
             }
           ]
@@ -95,7 +95,7 @@
               "type": "exceptionnel"
             },
             {
-              "label": "null",
+              "label": "Invalide",
               "type": "exceptionnel"
             }
           ]
@@ -117,7 +117,7 @@
               "type": "exceptionnel"
             },
             {
-              "label": "null",
+              "label": "Invalide",
               "type": "exceptionnel"
             }
           ]
@@ -135,7 +135,7 @@
               "type": "exceptionnel"
             },
             {
-              "label": "null",
+              "label": "Invalide",
               "type": "exceptionnel"
             }
           ]
@@ -174,23 +174,7 @@
           "type": "exceptionnel"
         },
         {
-          "label": "Error('latitude invalide')",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "Error('longitude invalide')",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "Error('distance invalide')",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "Error('zones invalide')",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "Error('latitude invalide')",
+          "label": "Error('illegal argument')",
           "type": "exceptionnel"
         }
       ]
@@ -215,7 +199,7 @@
       },
       "sortie": [
         "400",
-        "Error('zones invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -235,11 +219,11 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Lieu",
-        "options": "Array[zone] > null"
+        "options": "Array[zone] > Invalide"
       },
       "sortie": [
         "400",
-        "Error('zones invalide')"
+        "Error('format invalide')"
       ]
     },
     {
@@ -251,7 +235,7 @@
       },
       "sortie": [
         "400",
-        "Error('format invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -271,7 +255,7 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Cladistque",
-        "options": "Array[String] > null"
+        "options": "Array[String] > Invalide"
       },
       "sortie": [
         "400",
@@ -283,8 +267,11 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Distance",
-        "options": "latitude > [-90, 90]",
-        "distance": "[1, MAX]"
+        "options": [
+          "latitude > [-90, 90]",
+          "longitude > [-180, 180]",
+          "distance > [1, MAX]"
+        ]
       },
       "sortie": [
         "200",
@@ -300,7 +287,7 @@
       },
       "sortie": [
         "400",
-        "Error('latitude invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -312,7 +299,7 @@
       },
       "sortie": [
         "400",
-        "Error('latitude invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -320,11 +307,11 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Distance",
-        "options": "latitude > null"
+        "options": "latitude > Invalide"
       },
       "sortie": [
         "400",
-        "Error('latitude invalide')"
+        "Error('format invalide')"
       ]
     },
     {
@@ -336,7 +323,7 @@
       },
       "sortie": [
         "400",
-        "Error('longitude invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -348,7 +335,7 @@
       },
       "sortie": [
         "400",
-        "Error('longitude invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -356,11 +343,11 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Distance",
-        "options": "longitude > null"
+        "options": "longitude > Invalide"
       },
       "sortie": [
         "400",
-        "Error('longitude invalide')"
+        "Error('format invalide')"
       ]
     },
     {
@@ -372,7 +359,7 @@
       },
       "sortie": [
         "400",
-        "Error('distance invalide')"
+        "Error('illegal argument')"
       ]
     },
     {
@@ -380,11 +367,11 @@
       "entrees": {
         "BDconnection": "connexion établie",
         "type": "Distance",
-        "options": "distance > null"
+        "options": "distance > Invalide"
       },
       "sortie": [
         "400",
-        "Error('distance invalide')"
+        "Error('format invalide')"
       ]
     },
     {

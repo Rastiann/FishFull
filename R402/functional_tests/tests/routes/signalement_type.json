@@ -1,6 +1,6 @@
 {
-  "fonction": "get /signalement/type (Bool BDconnection) : JSON types",
-  "description": "Permet d’obtenir la liste des types de signalement reconnus par le système",
+  "fonction": "post /signalement (Bool BDconnection, String mail, Float latitude, Float longitude, String type, String description)",
+  "description": "Permet de faire un signalement",
   "entrees": [
     {
       "nom": "BDconnection",
@@ -15,17 +15,95 @@
           "type": "exceptionnel"
         }
       ]
-    }
-  ],
-  "sorties": [
+    },
     {
-      "nom": "data",
+      "nom": "mail",
+      "type": "partition",
       "partitions": [
         {
-          "label": "types"
+          "label": "Valide",
+          "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
         }
       ]
     },
+    {
+      "nom": "latitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-90, 90]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -90[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]90, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "null",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "longitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-180, 180]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -180[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]180, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "null",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "type",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Valide",
+          "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "description",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "null",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "[0, MAX]",
+          "type": "nominal"
+        }
+      ]
+    }
+  ],
+  "sorties": [
     {
       "nom": "status response",
       "partitions": [
@@ -33,7 +111,23 @@
           "label": "200"
         },
         {
+          "label": "400"
+        },
+        {
           "label": "500"
+        }
+      ]
+    },
+    {
+      "nom": "message",
+      "partitions": [
+        {
+          "label": "Error('format invalide')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('illegal argument')",
+          "type": "exceptionnel"
         }
       ]
     }
@@ -42,20 +136,119 @@
     {
       "id": 1,
       "entrees": {
-        "BDconnection": "connexion établie"
+        "BDconnection": "connexion non établie"
       },
-      "sortie": [
-        "types",
-        "200"
-      ]
+      "sortie": "500"
     },
     {
       "id": 2,
       "entrees": {
-        "BDconnection": "connexion non établie"
+        "BDconnection": "connexion établie",
+        "mail": "Valide",
+        "latitude": "[-90, 90]",
+        "longitude": "[-180, 180]",
+        "type": "Valide",
+        "description": "[0, MAX]"
+      },
+      "sortie": "200"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "mail": "Invalide"
       },
       "sortie": [
-        "500"
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "[MIN, -90["
+      },
+      "sortie": [
+        "400",
+        "Error('illegal argument')"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "]90, MAX]"
+      },
+      "sortie": [
+        "400",
+        "Error('illegal argument')"
+      ]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "[MIN, -180["
+      },
+      "sortie": [
+        "400",
+        "Error('illegal argument')"
+      ]
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "]180, MAX]"
+      },
+      "sortie": [
+        "400",
+        "Error('illegal argument')"
+      ]
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Invalide"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 9,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "description": "null"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 10,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "null"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 11,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "null"
+      },
+      "sortie": [
+        "400",
+        "Error('format invalide')"
       ]
     }
   ]

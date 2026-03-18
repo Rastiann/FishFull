@@ -22,7 +22,8 @@ Structure JSON étendue — une partition peut contenir des sub_partitions :
 }
 
 Dans les cas de test, référencer une sub_partition comme :
-  "options": "Lieu > Array[zone]"
+  "options": "Lieu > Array[zone]"          ← valeur unique
+  "options": ["Lieu > Array[zone]", ...]   ← valeurs multiples
   (syntaxe : "<label_parent> > <label_sub>")
 """
 
@@ -55,6 +56,16 @@ def cellule(contenu: str, rowspan: int = 1, colspan: int = 1,
 
 def croix(active: bool) -> str:
     return '<span class="cross">✗</span>' if active else ""
+
+
+def est_actif(valeur, expected: str) -> bool:
+    """
+    Vérifie si 'expected' correspond à la valeur d'entrée,
+    que celle-ci soit une chaîne ou une liste de chaînes.
+    """
+    if isinstance(valeur, list):
+        return expected in valeur
+    return valeur == expected
 
 
 # ── Comptage des lignes ───────────────────────────────────────────────────────
@@ -99,7 +110,7 @@ def lignes_entree(entree: dict, cas: list,
             cellules_cas = []
             for cas_test in cas:
                 valeur = cas_test["entrees"].get(entree["nom"], "")
-                active = (valeur == partition["label"])
+                active = est_actif(valeur, partition["label"])
                 cellules_cas.append(cellule(croix(active), css="cell"))
 
             col_var = (cellule(entree["nom"], rowspan=total_lignes_var,
@@ -128,7 +139,7 @@ def lignes_entree(entree: dict, cas: list,
                     valeur = cas_test["entrees"].get(entree["nom"], "")
                     # Syntaxe attendue : "ParentLabel > SubLabel"
                     expected = f"{partition['label']} > {sub['label']}"
-                    active = (valeur == expected)
+                    active = est_actif(valeur, expected)
                     cellules_cas.append(cellule(croix(active), css="cell"))
 
                 col_var = (cellule(entree["nom"], rowspan=total_lignes_var,
@@ -338,7 +349,7 @@ def generer_html(config: dict) -> str:
   .sub-partition-nom {{
     background: #f7f9ff;
     text-align: left;
-    padding-left: 1.4rem;   /* indentation pour marquer la hiérarchie */
+    padding-left: 1.4rem;
     font-size: 0.78rem;
     color: #2a2a50;
     border-left: 3px solid #b0b8e0;
