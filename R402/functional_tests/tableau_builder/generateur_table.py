@@ -41,7 +41,7 @@ def charger_config(chemin: str) -> dict:
 
 
 def cellule(contenu: str, rowspan: int = 1, colspan: int = 1,
-            css: str = "", header: bool = False) -> str:
+            css: str = "", header: bool = False, style: str = "") -> str:
     tag = "th" if header else "td"
     attrs = []
     if rowspan > 1:
@@ -50,6 +50,8 @@ def cellule(contenu: str, rowspan: int = 1, colspan: int = 1,
         attrs.append(f'colspan="{colspan}"')
     if css:
         attrs.append(f'class="{css}"')
+    if style:
+        attrs.append(f'style="{style}"')
     attr_str = (" " + " ".join(attrs)) if attrs else ""
     return f"<{tag}{attr_str}>{contenu}</{tag}>"
 
@@ -66,6 +68,14 @@ def est_actif(valeur, expected: str) -> bool:
     if isinstance(valeur, list):
         return expected in valeur
     return valeur == expected
+
+
+def dont_care_par_cas(entree: dict, cas: list) -> list[bool]:
+    """
+    Retourne une liste de booléens (un par cas) indiquant si la variable
+    est totalement absente des entrées du cas → affichage "don't care".
+    """
+    return [entree["nom"] not in cas_test["entrees"] for cas_test in cas]
 
 
 # ── Comptage des lignes ───────────────────────────────────────────────────────
@@ -90,37 +100,72 @@ def lignes_entree(entree: dict, cas: list,
     """
     Génère les <tr> pour une entrée (variable).
     col_entrees_html : cellule "Entrées" fusionnée (déjà rendue, ou "" si déjà émise).
+
+    Pour chaque cas où la variable n'apparaît pas dans les entrées,
+    une cellule "don't care" (—) est émise en rowspan sur toutes les lignes
+    de la variable (première ligne seulement, les suivantes sont sautées).
     """
     lignes = []
     partitions = entree["partitions"]
     total_lignes_var = nb_lignes_entree(entree)
+    dc = dont_care_par_cas(entree, cas)   # dc[i] = True → cas i est "don't care"
 
     premiere_ligne_var = True
+    ligne_index = 0   # ligne courante dans le bloc de la variable (0-based)
 
     for pi, partition in enumerate(partitions):
         subs = partition.get("sub_partitions", [])
-        nb_sub = max(1, len(subs))  # lignes occupées par cette partition
+        nb_sub = max(1, len(subs))
 
         css_p = ("partition-except"
                  if partition.get("type") == "exceptionnel"
                  else "partition-nom")
 
-        if not subs:
-            # ── Partition simple (pas de sous-partitions) ──────────────────
+        sub_iter = [None] if not subs else subs
+
+        for si, sub in enumerate(sub_iter):
             cellules_cas = []
-            for cas_test in cas:
-                valeur = cas_test["entrees"].get(entree["nom"], "")
-                active = est_actif(valeur, partition["label"])
-                cellules_cas.append(cellule(croix(active), css="cell"))
+            for ci, cas_test in enumerate(cas):
+                if dc[ci]:
+                    # Don't-care : cellule fusionnée émise uniquement sur la 1re ligne
+                    if ligne_index == 0:
+                        cellules_cas.append(
+                            cellule('<span class="dont-care"></span>',
+                                    rowspan=total_lignes_var, css="cell dont-care-cell",
+                                    style="border-bottom: 2px solid #7a82b0;")
+                        )
+                    # lignes suivantes : rien (rowspan couvre déjà)
+                else:
+                    if sub is None:
+                        active = est_actif(cas_test["entrees"].get(entree["nom"], ""),
+                                           partition["label"])
+                    else:
+                        expected = f"{partition['label']} > {sub['label']}"
+                        active = est_actif(cas_test["entrees"].get(entree["nom"], ""),
+                                           expected)
+                    cellules_cas.append(cellule(croix(active), css="cell"))
 
             col_var = (cellule(entree["nom"], rowspan=total_lignes_var,
                                css="var-label")
                        if premiere_ligne_var else "")
-            col_part = cellule(partition["label"], css=css_p)
-            col_sub  = cellule("—", css="sub-partition-empty")   # colonne sub vide
 
+            if sub is None:
+                # Partition simple
+                col_part = cellule(partition["label"], css=css_p)
+                col_sub  = cellule("—", css="sub-partition-empty")
+            else:
+                # Partition avec sous-partitions
+                col_part = (cellule(partition["label"], rowspan=nb_sub, css=css_p)
+                            if si == 0 else "")
+                css_sub = ("sub-partition-except"
+                           if sub.get("type") == "exceptionnel"
+                           else "sub-partition-nom")
+                col_sub = cellule(sub["label"], css=css_sub)
+
+            is_last = (ligne_index == total_lignes_var - 1)
+            tr_class = ' class="var-last-row"' if is_last else ""
             lignes.append(
-                f"<tr>"
+                f"<tr{tr_class}>"
                 + col_entrees_html
                 + col_var
                 + col_part
@@ -130,42 +175,7 @@ def lignes_entree(entree: dict, cas: list,
             )
             col_entrees_html = ""
             premiere_ligne_var = False
-
-        else:
-            # ── Partition avec sous-partitions ────────────────────────────
-            for si, sub in enumerate(subs):
-                cellules_cas = []
-                for cas_test in cas:
-                    valeur = cas_test["entrees"].get(entree["nom"], "")
-                    # Syntaxe attendue : "ParentLabel > SubLabel"
-                    expected = f"{partition['label']} > {sub['label']}"
-                    active = est_actif(valeur, expected)
-                    cellules_cas.append(cellule(croix(active), css="cell"))
-
-                col_var = (cellule(entree["nom"], rowspan=total_lignes_var,
-                                   css="var-label")
-                           if premiere_ligne_var else "")
-
-                # Cellule de la partition parente : fusionnée sur nb_sub lignes
-                col_part = (cellule(partition["label"], rowspan=nb_sub, css=css_p)
-                            if si == 0 else "")
-
-                css_sub = ("sub-partition-except"
-                           if sub.get("type") == "exceptionnel"
-                           else "sub-partition-nom")
-                col_sub = cellule(sub["label"], css=css_sub)
-
-                lignes.append(
-                    f"<tr>"
-                    + col_entrees_html
-                    + col_var
-                    + col_part
-                    + col_sub
-                    + "".join(cellules_cas)
-                    + "</tr>"
-                )
-                col_entrees_html = ""
-                premiere_ligne_var = False
+            ligne_index += 1
 
     return lignes
 
@@ -386,6 +396,23 @@ def generer_html(config: dict) -> str:
     line-height: 1;
   }}
 
+  /* Don't care */
+  .dont-care-cell {{
+    background: #fff;
+    vertical-align: middle;
+    position: relative;
+  }}
+  .dont-care {{
+    display: block;
+    position: absolute;
+    top: 6px; bottom: 6px;
+    left: 50%;
+    width: 2px;
+    background: #c0103a;
+    transform: translateX(-50%);
+    border-radius: 1px;
+  }}
+
   .sortie-val {{
     background: #f0f4ff;
     font-weight: 600;
@@ -405,6 +432,10 @@ def generer_html(config: dict) -> str:
     height: 4px;
     background: #c0103a;
     border: none;
+  }}
+
+  tr.var-last-row td, tr.var-last-row th {{
+    border-bottom: 2px solid #7a82b0;
   }}
 
   .corner {{
