@@ -1,0 +1,52 @@
+# Données de tests
+
+Les données de tests utilisées seront tirées du fichier dataTests.txt .
+Dans le reste du document, ce jeu de données sera nommé dataTests afin faciliter la représentation de l'accès à celle-ci.
+
+## DELETE /signalement/:password
+
+### CT1 DELETE /signalement/secret-pass-sae-fish
+
+**DT1** : 
+
+    MicroserviceConnection = False
+    password = secret-pass-sae-fish
+
+**oracle** :
+
+    status = 500
+
+### CT2 DELETE /signalement/secret-pass-sae-fish
+
+**DT2** : 
+
+    MicroserviceConnection = True
+    password = secret-pass-sae-fish
+
+**oracle** :
+
+    status = 200
+
+### CT3 DELETE /signalement/salutjexistepas
+
+**DT3** : 
+
+    MicroserviceConnection = True
+    password = salutjexistepas
+
+**oracle** :
+
+    status = 400
+    message = Error('invalid password')
+
+### CT4 DELETE /signalement
+
+**DT4** : 
+
+    MicroserviceConnection = True
+    password = null
+
+**oracle** :
+
+    status = 400
+    message = Error('illegal argument')

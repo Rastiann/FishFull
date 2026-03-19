@@ -11,8 +11,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT1** : 
 
     BDconnexion = False
-    type : Lieu
-    options : [france-mediterranee]
+    type = Lieu
+    options = [france-mediterranee]
 
 **oracle** : 
 
@@ -23,8 +23,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT2** : 
 
     BDconnexion = True
-    type : Lieu
-    options : [salutjexistepas]
+    type = Lieu
+    options = [salutjexistepas]
 
 **oracle** : 
 
@@ -36,8 +36,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT3** : 
 
     BDconnexion = True
-    type : Lieu
-    options : [france-mediterranee]
+    type = Lieu
+    options = [france-mediterranee]
 
 **oracle** : 
 
@@ -49,8 +49,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT4** : 
 
     BDconnexion = True
-    type : Lieu
-    options : bonjour
+    type = Lieu
+    options = bonjour
 
 **oracle** : 
 
@@ -62,8 +62,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT5** : 
 
     BDconnexion = True
-    type : Cladistique
-    options : []
+    type = Cladistique
+    options = []
 
 **oracle** : 
 
@@ -75,8 +75,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT6** : 
 
     BDconnexion = True
-    type : Cladistique
-    options : [Chordata]
+    type = Cladistique
+    options = [Chordata]
 
 **oracle** : 
 
@@ -88,8 +88,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT7** : 
 
     BDconnexion = True
-    type : Cladistique
-    options : "bonjour"
+    type = Cladistique
+    options = "bonjour"
 
 **oracle** : 
 
@@ -101,8 +101,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT8** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.0,5.0,1]
+    type = Distance
+    options = [43.0,5.0,1]
 
 **oracle** : 
 
@@ -114,8 +114,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT9** : 
 
     BDconnexion = True
-    type : Distance
-    options : [-91.O,5.0,1]
+    type = Distance
+    options = [-91.O,5.0,1]
 
 **oracle** : 
 
@@ -127,8 +127,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT10** : 
 
     BDconnexion = True
-    type : Distance
-    options : [91.O,5.0,1]
+    type = Distance
+    options = [91.O,5.0,1]
 
 **oracle** : 
 
@@ -140,8 +140,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT11** : 
 
     BDconnexion = True
-    type : Distance
-    options : [" ",5.0,1]
+    type = Distance
+    options = [" ",5.0,1]
 
 **oracle** : 
 
@@ -153,8 +153,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT12** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.O,-181.0,1]
+    type = Distance
+    options = [43.O,-181.0,1]
 
 **oracle** : 
 
@@ -166,8 +166,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT13** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.O,181.0,1]
+    type = Distance
+    options = [43.O,181.0,1]
 
 **oracle** : 
 
@@ -179,8 +179,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT14** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.O," ",1]
+    type = Distance
+    options = [43.O," ",1]
 
 **oracle** : 
 
@@ -192,8 +192,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT15** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.O,5.0,0]
+    type = Distance
+    options = [43.O,5.0,0]
 
 **oracle** : 
 
@@ -205,8 +205,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT16** : 
 
     BDconnexion = True
-    type : Distance
-    options : [43.O,5.0," "]
+    type = Distance
+    options = [43.O,5.0," "]
 
 **oracle** : 
 
@@ -218,8 +218,8 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT17** : 
 
     BDconnexion = True
-    type : salut
-    options : [43.O,5.0,1]
+    type = salut
+    options = [43.O,5.0,1]
 
 **oracle** : 
 

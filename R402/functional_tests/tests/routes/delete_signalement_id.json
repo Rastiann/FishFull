@@ -1,0 +1,159 @@
+{
+  "fonction": "DELETE /signalement/:id/:password (Int id, String password)",
+  "description": "Delete le signalement ayant l'id donné en paramètre :id",
+  "entrees": [
+    {
+      "nom": "MicroserviceConnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "id",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[1,MAX]",
+          "type": "nominal",
+          "sub_partitions": [
+            {
+              "label": "id found",
+              "type": "nominal"
+            },
+            {
+              "label": "id_not_found",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "[MIN,0]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Format invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "password",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Password existant",
+          "type": "nominal"
+        },
+        {
+          "label": "Password inexistant",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Format invalide (null)",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "status response",
+      "partitions": [
+        {
+          "label": "200"
+        },
+        {
+          "label": "400"
+        },
+        {
+          "label": "500"
+        }
+      ]
+    },
+    {
+      "nom": "message",
+      "partitions": [
+        {
+          "label": "Error('invalid password')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('illegal argument')",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Error('id not found')",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "MicroserviceConnection": "connexion non établie"
+      },
+      "sortie": "500"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": "[1,MAX] > id found",
+        "password": "Password existant"
+      },
+      "sortie": "200"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": "[1,MAX] > id_not_found"
+      },
+      "sortie": ["400", "Error('id not found')"]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": "[MIN,0]"
+      },
+      "sortie": ["400", "Error('illegal argument')"]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": "Format invalide"
+      },
+      "sortie": ["400", "Error('illegal argument')"]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": null,
+        "password": "Format invalide (null)"
+      },
+      "sortie": ["400", "Error('illegal argument')"]
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "MicroserviceConnection": "connexion établie",
+        "id": null,
+        "password": "Password inexistant"
+      },
+      "sortie": ["400", "Error('invalid password')"]
+    }
+  ]
+}
