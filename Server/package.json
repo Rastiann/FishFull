@@ -1,0 +1,26 @@
+{
+  "name": "04-mvc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "nodemon server.mjs",
+    "test": "node --test --experimental-test-coverage --test-force-exit test/*",
+    "start-gendoc": "node swagger-autogen.mjs",
+    "seed": "node database/seed.mjs"
+  },
+  "type": "module",
+  "author": "jub",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "mongodb": "^6.3.0",
+    "mongodb-memory-server": "^9.1.6",
+    "mongoose": "^7.8.9",
+    "nodemon": "^3.0.3",
+    "supertest": "^6.3.4",
+    "swagger-autogen": "^2.23.7",
+    "swagger-ui-express": "^5.0.0"
+  }
+}

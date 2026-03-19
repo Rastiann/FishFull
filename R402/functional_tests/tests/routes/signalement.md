@@ -37,6 +37,7 @@
 
 **Oracle** :
 
+    json = object // nouvel objet crée (voir DT2)
     status = 200
 
 ---
