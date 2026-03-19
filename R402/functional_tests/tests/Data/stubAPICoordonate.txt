@@ -1,2 +1,6 @@
-Ce fichier répertorie ce les données du stub de l'API geonames.org
+Ce fichier répertorie les données du stub de l'API geonames.org
 Cette API permet de donner 2 paramètres, latitude et longitude, et de récupérer la zone géographique liée à ces coordonnées.
+
+ce stub ne renvoie qu'une seul valeur, q'importe la latitude et longitude données:
+
+"Bay of Biscay"

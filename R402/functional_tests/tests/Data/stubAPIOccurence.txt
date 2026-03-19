@@ -1,2 +1,88 @@
-Ce fichier répertorie ce les données du stub de l'API obis.org
+Ce fichier répertorie les données du stub de l'API obis.org
 Cette API permet d'obtenir toute les occurences d'espèce marine recensé à travère le monde.
+
+La méthode réécrite est celle appellée par l'URL https://api.obis.org/v3/occurrence,
+qui renvoie la liste des occurences de recenssement d'espèce marine à travers le monde.
+
+Ci-après la liste des élément que ce stub renverra:
+
+[
+    
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "decimalLatitude": -18.6,
+        "decimalLongitude": 146.49,
+        "family": "Epinephelidae",
+        "genus": "Plectropomus",
+        "kingdom": "Animalia",
+        "marine": true,
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Plectropomus leopardus",
+        "species": "Plectropomus leopardus",
+        "speciesid": 218261
+    },
+    {
+        "class": "Aves",
+        "date_year": 1980,
+        "decimalLatitude": -38.4151,
+        "decimalLongitude": 145.0846,
+        "family": "Pelecanidae",
+        "genus": "Pelecanus",
+        "kingdom": "Animalia",
+        "marine": true,
+        "order": "Pelecaniformes",
+        "phylum": "Chordata",
+        "scientificName": "Pelecanus conspicillatus",
+        "species": "Pelecanus conspicillatus",
+        "speciesid": 343934,
+        "taxonRank": "species"
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "decimalLatitude": 43.7685,
+        "decimalLongitude": -59.163333,
+        "family": "Cottidae",
+        "genus": "Myoxocephalus",
+        "kingdom": "Animalia",
+        "marine": true,
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Myoxocephalus octodecemspinosus",
+        "species": "Myoxocephalus octodecemspinosus",
+        "speciesid": 159520,
+        "taxonRank": "species"
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2010,
+        "decimalLatitude": 58.2212,
+        "decimalLongitude": -0.536,
+        "family": "Clupeidae",
+        "genus": "Clupea",
+        "kingdom": "Animalia",
+        "marine": true,
+        "order": "Clupeiformes",
+        "phylum": "Chordata",
+        "scientificName": "Clupea harengus",
+        "species": "Clupea harengus",
+        "speciesid": 126417,
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2020,
+        "decimalLatitude": 55.8828,
+        "decimalLongitude": 15.5672,
+        "family": "Clupeidae",
+        "genus": "Clupea",
+        "kingdom": "Animalia",
+        "marine": true,
+        "order": "Clupeiformes",
+        "phylum": "Chordata",
+        "scientificName": "Clupea harengus",
+        "species": "Clupea harengus",
+        "speciesid": 126417,
+    }
+]

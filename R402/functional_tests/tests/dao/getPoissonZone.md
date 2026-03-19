@@ -1,6 +1,7 @@
 # Données de tests
 
     Les données de tests utilisées seront tirées du fichier dataTests.txt
+    Il est également supposé qu'au lieu d'utiliser l'API normale, un stub est utilisé à la place, en l'occurrence précisé dans le dossier stubAPICoordonate.txt
 
     Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
 
@@ -22,8 +23,6 @@
 
 ---
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 ### CT2 Valide
 
 **DT2** :
@@ -34,9 +33,7 @@
 
 **Oracle** :
 
-    Exception = ApiInacException
-
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    data = "Bay of Biscay"
 
 ---
 

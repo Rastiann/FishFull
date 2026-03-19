@@ -1,6 +1,7 @@
 # Données de tests
 
-    Les données de tests utilisées seront tirées du fichier dataTests.txt
+    Les données de tests utilisées seront tirées du fichier dataTestsAPI.txt
+    Il est également supposé qu'au lieu d'utiliser l'API normale, un stub est utilisé à la place, en l'occurrence précisé dans le dossier stubAPIOccurence.txt
 
     Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
 
@@ -37,9 +38,9 @@
 
 ---
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 ### CT3 BD déjà maj
+
+Utilise dataTests.Poisson1 comme BD de départ.
 
 **DT3** :
 
@@ -49,11 +50,14 @@
 
 **Oracle** :
 
-    Exception = IllegalArgumentException
+    res.addCount = 0
+    bd.ZoneGeo.findAll() = dataTests.Poisson1
 
 ---
 
 ### CT4 BD pas encore maj
+
+Utilise dataTests.Poisson2 comme BD de départ.
 
 **DT4** :
 
@@ -63,6 +67,22 @@
 
 **Oracle** :
 
-    Exception = IllegalArgumentException
+    res.addCount = 2
+    bd.ZoneGeo.findAll() = dataTests.Poisson1
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+---
+
+### CT5 BD vide
+
+Utilise dataTests.Poisson3 comme BD de départ.
+
+**DT4** :
+
+    APIStatus = Enabled
+    BDAccessible = TRUE
+    BDStatus = empty
+
+**Oracle** :
+
+    res.addCount = 5
+    bd.ZoneGeo.findAll() = dataTests.Poisson1

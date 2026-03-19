@@ -1,0 +1,272 @@
+Ce fichier contient les BD nécessairent au tests des méthodes du DAO APIs.
+
+Collection ZoneGeo1
+
+[
+  {
+    "name": "OceanWorld",
+    "parent": null,
+    "Children": ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Baltic Sea"]
+  },
+  {
+    "name": "Atlantic Ocean",
+    "parent": "OceanWorld",
+    "Children": ["North Atlantic Ocean", "South Atlantic Ocean"]
+  },
+  {
+    "name": "Pacific Ocean",
+    "parent": "OceanWorld",
+    "Children": ["North Pacific Ocean", "South Pacific Ocean"]
+  },
+  {
+    "name": "Indian Ocean",
+    "parent": "OceanWorld",
+    "Children": []
+  },
+  {
+    "name": "Baltic Sea",
+    "parent": "OceanWorld",
+    "Children": ["Baelt Sea"]
+  },
+  {
+    "name": "North Atlantic Ocean",
+    "parent": "Atlantic Ocean",
+    "Children": ["Bay of Biscay"]
+  },
+  {
+    "name": "South Atlantic Ocean",
+    "parent": "Atlantic Ocean",
+    "Children": []
+  },
+  {
+    "name": "North Pacific Ocean",
+    "parent": "Pacific Ocean",
+    "Children": []
+  },
+  {
+    "name": "South Pacific Ocean",
+    "parent": "Pacific Ocean",
+    "Children": ["Bass Strait"]
+  },
+  {
+    "name": "Baelt Sea",
+    "parent": "Baltic Sea",
+    "Children": []
+  },
+  {
+    "name": "Bay of Biscay",
+    "parent": "North Atlantic Ocean",
+    "Children": []
+  },
+  {
+    "name": "Bass Strait",
+    "parent": "South Pacific Ocean",
+    "Children": []
+  }
+]
+
+Collection ZoneGeo2 :
+
+[
+  {
+    "name": "OceanWorld",
+    "parent": null,
+    "Children": ["Atlantic Ocean", "Pacific Ocean", "Baltic Sea"]
+  },
+  {
+    "name": "Atlantic Ocean",
+    "parent": "OceanWorld",
+    "Children": ["North Atlantic Ocean", "South Atlantic Ocean"]
+  },
+  {
+    "name": "Pacific Ocean",
+    "parent": "OceanWorld",
+    "Children": ["North Pacific Ocean", "South Pacific Ocean"]
+  },
+  {
+    "name": "Baltic Sea",
+    "parent": "OceanWorld",
+    "Children": ["Baelt Sea"]
+  },
+  {
+    "name": "North Atlantic Ocean",
+    "parent": "Atlantic Ocean",
+    "Children": []
+  },
+  {
+    "name": "South Atlantic Ocean",
+    "parent": "Atlantic Ocean",
+    "Children": []
+  },
+  {
+    "name": "North Pacific Ocean",
+    "parent": "Pacific Ocean",
+    "Children": []
+  },
+  {
+    "name": "South Pacific Ocean",
+    "parent": "Pacific Ocean",
+    "Children": ["Bass Strait"]
+  },
+  {
+    "name": "Baelt Sea",
+    "parent": "Baltic Sea",
+    "Children": []
+  },
+  {
+    "name": "Bass Strait",
+    "parent": "South Pacific Ocean",
+    "Children": []
+  }
+]
+
+Collection ZoneGeo3 :
+
+[ ]
+
+Collection Poisson1 :
+[
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "coordonate": {
+            "decimalLatitude": -18.6,
+            "decimalLongitude": 146.49
+        },
+        "family": "Epinephelidae",
+        "genus": "Plectropomus",
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Plectropomus leopardus",
+        "vernacularName": null,
+        "species": "Plectropomus leopardus",
+        "speciesid": 218261
+        "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
+    },
+    {
+        "class": "Aves",
+        "date_year": 1980,
+        "coordonate": {
+            "decimalLatitude": -38.4151,
+            "decimalLongitude": 145.0846
+        },
+        "family": "Pelecanidae",
+        "genus": "Pelecanus",
+        "order": "Pelecaniformes",
+        "phylum": "Chordata",
+        "scientificName": "Pelecanus conspicillatus",
+        "vernacularName": null,
+        "species": "Pelecanus conspicillatus",
+        "speciesid": 343934,
+        "zoneGeo": ["Bass Strait"]
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "coordonate": {
+            "decimalLatitude": 43.7685,
+            "decimalLongitude": -59.163333
+        },
+        "family": "Cottidae",
+        "genus": "Myoxocephalus",
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Myoxocephalus octodecemspinosus",
+        "vernacularName": null,
+        "species": "Myoxocephalus octodecemspinosus",
+        "speciesid": 159520,
+        "zoneGeo": ["North Atlantic Ocean"]
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2010,
+        "coordonate": {
+            "decimalLatitude": 58.2212,
+            "decimalLongitude": -0.536
+        },
+        "family": "Clupeidae",
+        "genus": "Clupea",
+        "order": "Clupeiformes",
+        "phylum": "Chordata",
+        "scientificName": "Clupea harengus",
+        "vernacularName": null,
+        "species": "Clupea harengus",
+        "speciesid": 126417,
+        "zoneGeo": ["North Sea"]
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2020,
+        "coordonate": {
+            "decimalLatitude": 55.8828,
+            "decimalLongitude": 15.5672
+        },
+        "family": "Clupeidae",
+        "genus": "Clupea",
+        "order": "Clupeiformes",
+        "phylum": "Chordata",
+        "scientificName": "Clupea harengus",
+        "vernacularName": null,
+        "species": "Clupea harengus",
+        "speciesid": 126417,
+        "zoneGeo": ["Baltic Sea"]
+    }
+]
+
+
+Collection Poisson2 :
+[
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "coordonate": {
+            "decimalLatitude": -18.6,
+            "decimalLongitude": 146.49
+        },
+        "family": "Epinephelidae",
+        "genus": "Plectropomus",
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Plectropomus leopardus",
+        "vernacularName": null,
+        "species": "Plectropomus leopardus",
+        "speciesid": 218261
+        "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2014,
+        "coordonate": {
+            "decimalLatitude": 43.7685,
+            "decimalLongitude": -59.163333
+        },
+        "family": "Cottidae",
+        "genus": "Myoxocephalus",
+        "order": "Perciformes",
+        "phylum": "Chordata",
+        "scientificName": "Myoxocephalus octodecemspinosus",
+        "vernacularName": null,
+        "species": "Myoxocephalus octodecemspinosus",
+        "speciesid": 159520,
+        "zoneGeo": ["North Atlantic Ocean"]
+    },
+    {
+        "class": "Teleostei",
+        "date_year": 2010,
+        "coordonate": {
+            "decimalLatitude": 58.2212,
+            "decimalLongitude": -0.536
+        },
+        "family": "Clupeidae",
+        "genus": "Clupea",
+        "order": "Clupeiformes",
+        "phylum": "Chordata",
+        "scientificName": "Clupea harengus",
+        "vernacularName": null,
+        "species": "Clupea harengus",
+        "speciesid": 126417,
+        "zoneGeo": ["North Sea"]
+    }
+]
+
+Colelction Poisson3

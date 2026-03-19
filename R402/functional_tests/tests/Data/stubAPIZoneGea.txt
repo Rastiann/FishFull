@@ -1,3 +1,0 @@
-Ce fichier répertorie ce les données du stub de l'API marineregions.org
-Cette API permet d'obtenir une liste des zones géographiques maritimes du monde à diverses échelles.
-

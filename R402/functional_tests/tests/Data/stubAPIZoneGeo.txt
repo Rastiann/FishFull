@@ -1,0 +1,29 @@
+Ce fichier répertorie les données du stub de l'API marineregions.org
+Cette API permet d'obtenir une liste des zones géographiques maritimes du monde, à diverses échelles.
+
+La méthode réécrite est celle appellée par l'URL https://marineregions.org/gazetteer.php?p=webservices&type=rest/getGazetteerRelationsByMRGID.json/{id}/,
+qui prend un id de zone en paramètre et renvoie la liste de ces zones enfants.
+
+
+Ci-après, la liste des zone qui constitue le jeu de données pour les tests :
+
+(le chiffre avant chaque nom de zone est l'id de la zone)
+(la mention entre () est l'échelle de la zone)
+
+1901 OceanWorld
+    1 Atlantic Ocean (General Sea Area)
+        11 North Atlantic Ocean (IHO Sea Area)
+            111 Bay of Biscay (IHO Sea Area)
+        12 South Atlantic Ocean (IHO Sea Area)
+
+    2 Pacific Ocean (Ocean)
+        21 North Pacific Ocean (IHO Sea Area)
+        22 South Pacific Ocean (IHO Sea Area)
+            221 Bass Strait (IHO Sea Area)
+
+    3 Indian Ocean (IHO Sea Area)
+        31 Amirantes (Archipelago)
+
+    4 Baltic Sea (IHO Sea Area)
+        41 Baelt Sea (Sea)
+            411 Als (Island)
