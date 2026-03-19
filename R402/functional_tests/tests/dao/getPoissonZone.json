@@ -1,0 +1,157 @@
+{
+  "fonction": "getPoissonZone(localisation : {lat, long}) : JSON PoissonZone",
+  "description": "Permet d'obtenir les données de l'API Geonames/Ocean",
+  "entrees": [
+    {
+      "nom": "APIstatus",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "enabled",
+          "type": "nominal"
+        },
+        {
+          "label": "disabled",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "latitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-90, 90]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -90[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]90, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "null",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "longitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-180, 180]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -180[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]180, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "null",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "Results",
+      "partitions": [
+        {
+          "label": "JSON PoissonZone"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "IllegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "ApiInacException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "APIstatus": "disabled"
+      },
+      "sortie": "ApiInacException"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "APIstatus": "enabled",
+        "latitude": "[-90, 90]",
+        "longitude": "[-180, 180]"
+      },
+      "sortie": "JSON PoissonZone"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "APIstatus": "enabled",
+        "latitude": "[MIN, -90["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "APIstatus": "enabled",
+        "latitude": "]90, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "APIstatus": "enabled",
+        "latitude": "null"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "APIstatus": "enabled",
+        "longitude": "[MIN, -180["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "APIstatus": "enabled",
+        "longitude": "]180, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "APIstatus": "enabled",
+        "longitude": "null"
+      },
+      "sortie": "BadFormatException"
+    }
+  ]
+}

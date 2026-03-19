@@ -1,0 +1,58 @@
+{
+  "fonction": "findAllReportTypes : ReportTypes",
+  "description": "Permet de récupérer la liste des types d’événements reconnus par le système",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "ReportTypes"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BDInacException"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "ReportTypes"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "BDInacException"
+      ]
+    }
+  ]
+}

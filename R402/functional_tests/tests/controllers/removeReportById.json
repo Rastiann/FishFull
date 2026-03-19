@@ -1,0 +1,121 @@
+{
+  "fonction": "removeReportById(Int id) : Int DeletedCount",
+  "description": "Delete le signalement ayant l'id donné en paramètre :id",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "id",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[1,MAX]",
+          "type": "nominal",
+          "sub_partitions": [ 
+            {
+              "label": "id found",
+              "type": "nominal"
+            },
+            {
+              "label": "id_not_found",
+              "type": "exceptionnel"
+            }
+          ]
+        },
+        {
+          "label": "[MIN,0]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Format invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "DeletedCount",
+      "partitions": [
+        {
+          "label": "deletedCount = 1",
+          "type": "nominal"
+        },
+        {
+          "label": "deletedCount = 0",
+          "type": "nominal"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "IlegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": "BdInacException"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "id": "[1,MAX] > id found"
+      },
+      "sortie": "deletedCount = 1"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "id": "[1,MAX] > id_not_found"
+      },
+      "sortie": ["deletedCount = 0"]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "id": "[MIN,0]"
+      },
+      "sortie": ["IlegalArgumentException"]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "id": "Format invalide"
+      },
+      "sortie": ["BadFormatException"]
+    }
+  ]
+}

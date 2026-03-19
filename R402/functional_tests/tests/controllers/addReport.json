@@ -1,0 +1,227 @@
+{
+  "fonction": "addReport(String mail, Object localisation, Srting type, String description)",
+  "description": "Permet de faire un signalement",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "mail",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Valide",
+          "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "latitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-90, 90]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -90[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]90, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "longitude",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "[-180, 180]",
+          "type": "nominal"
+        },
+        {
+          "label": "[MIN, -180[",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "]180, MAX]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "type",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Valide",
+          "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "description",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "[0, MAX]",
+          "type": "nominal"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "Object",
+          "type": "nominal"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "IllegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": "BdInacException"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "mail": "Valide",
+        "latitude": "[-90, 90]",
+        "longitude": "[-180, 180]",
+        "type": "Valide",
+        "description": "[0, MAX]"
+      },
+      "sortie": "Object"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "mail": "Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "[MIN, -90["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "]90, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "[MIN, -180["
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 7,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "]180, MAX]"
+      },
+      "sortie": "IllegalArgumentException"
+    },
+    {
+      "id": 8,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "type": "Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 9,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "description": "Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 10,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "latitude": "Invalide"
+      },
+      "sortie": "BadFormatException"
+    },
+    {
+      "id": 11,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "longitude": "Invalide"
+      },
+      "sortie": "BadFormatException"
+    }
+  ]
+}

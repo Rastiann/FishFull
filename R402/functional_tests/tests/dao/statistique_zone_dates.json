@@ -1,5 +1,5 @@
 {
-  "fonction": "get /statistique/:zone/[dates] (String zone, int[] dates) : JSON statistique",
+  "fonction": "findStatsByZone(String zone, int[] dates = [annéeActuelle,annéeActuelle]) : JSON statistique",
   "description": "Retourne les statistiques des espèces d'une zone géographique donnée, avec une plage de dates optionnelle.",
   "entrees": [
     {

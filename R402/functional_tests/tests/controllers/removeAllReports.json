@@ -1,0 +1,67 @@
+{
+  "fonction": "removeAllReports : Int DeletedCount",
+  "description": "Delete tous les signalements stockés",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "DeletedCount",
+      "partitions": [
+        {
+          "label": "deletedCount > 0"
+        },
+        {
+          "label": "deletedCount = 0"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BdInacException"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": "BdInacException"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "DeletedCount": "deletedCount > 0"
+      },
+      "sortie": "deletedCount > 0"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "deletedCount = 0"
+      ]
+    }
+  ]
+}

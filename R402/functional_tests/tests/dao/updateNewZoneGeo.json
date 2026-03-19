@@ -1,0 +1,125 @@
+{
+  "fonction": "updateNewZoneGeo : Boolean",
+  "description": "Permet d'update la collection ZoneGeo",
+  "entrees": [
+    {
+      "nom": "APIstatus",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "enabled",
+          "type": "nominal"
+        },
+        {
+          "label": "disabled",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "BDaccessible",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "True",
+          "type": "nominal"
+        },
+        {
+          "label": "False",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "BDstatus",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "up to date",
+          "type": "nominal"
+        },
+        {
+          "label": "not up to date",
+          "type": "nominal"
+        },
+        {
+          "label": "empty",
+          "type": "nominal"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "Results",
+      "partitions": [
+        {
+          "label": "res.addCount > 0"
+        },
+        {
+          "label": "res.addCount == 0"
+        }
+      ]
+    },
+    {
+      "nom": "Exception",
+      "partitions": [
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "ApiInacException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "APIstatus": "disabled"
+      },
+      "sortie": "ApiInacException"
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "APIstatus": "enabled",
+        "BDaccessible": "False"
+      },
+      "sortie": "BdInacException"
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "APIstatus": "enabled",
+        "BDaccessible": "True",
+        "BDstatus": "up to date",
+        "lastUpdate": "{date quelconque}"
+      },
+      "sortie": "res.addCount == 0"
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "APIstatus": "enabled",
+        "BDaccessible": "True",
+        "BDstatus": "not up to date",
+        "lastUpdate": "{date quelconque}"
+      },
+      "sortie": "res.addCount > 0"
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "APIstatus": "enabled",
+        "BDaccessible": "True",
+        "BDstatus": "empty",
+        "lastUpdate": "null"
+      },
+      "sortie": "res.addCount > 0"
+    }
+  ]
+}
