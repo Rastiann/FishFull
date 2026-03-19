@@ -1,0 +1,31 @@
+{
+  "name": "service-signalement",
+  "version": "1.0.0",
+  "description": "Traite les requetes concernant les signalements utilisateur",
+  "keywords": [
+    "microservice",
+    "signalement"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.univ-nantes.fr/pub/but/but2/sae4/groupe4/eq_4_05_cochard-bastian_grillet-nolan_monnin-damien_poirier-alex.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.mjs",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongodb-memory-server": "^11.0.1",
+    "mongoose": "^9.3.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
