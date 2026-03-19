@@ -5,7 +5,7 @@
     Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
 
 
-## updateZoneGeo : async ()
+## updateNewZoneGeo : async ()
 
 
 ### CT1 API inactive

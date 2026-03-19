@@ -1,0 +1,2 @@
+Ce fichier répertorie ce les données du stub de l'API obis.org
+Cette API permet d'obtenir toute les occurences d'espèce marine recensé à travère le monde.
