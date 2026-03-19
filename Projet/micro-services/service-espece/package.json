@@ -1,0 +1,25 @@
+{
+  "name": "service-espece",
+  "version": "1.0.0",
+  "description": "Traite les requetes concernant le listing/statistique des espèces marines",
+  "keywords": [
+    "listing",
+    "statistiques",
+    "especes",
+    "microservice"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.univ-nantes.fr/pub/but/but2/sae4/groupe4/eq_4_05_cochard-bastian_grillet-nolan_monnin-damien_poirier-alex.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.mjs",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
