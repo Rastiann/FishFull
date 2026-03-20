@@ -5,7 +5,7 @@ const router = express.Router()
 
 // Listing
 router
-    .route('/listing')
+    .route('/')
     .get(async (req, res) => {
         // TODO
         res.status(200).send({ message: 'dans listing' })

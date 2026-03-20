@@ -5,7 +5,7 @@ const router = express.Router()
 
 // Zones géographiques
 router
-    .route('/zonegeo')
+    .route('/')
     .get(async (req, res) => {
         // TODO
         res.status(200).send({ message: 'dans zonegeo' })

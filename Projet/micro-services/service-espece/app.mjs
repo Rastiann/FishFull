@@ -31,10 +31,10 @@ const { default: zonegeoRoute } = await import('./api/route/zonegeoRoute.mjs')
 const { default: statsRoute } = await import('./api/route/statistiqueRoute.mjs')
 
 
-app.use(APIPATH + '/statistique', statsRoute)
-app.use(APIPATH + '/listing', especeRoute)
-app.use(APIPATH + '/zonegeo', zonegeoRoute)
-
+app.use('/statistique', statsRoute)
+app.use('/listing', especeRoute)
+app.use('/zonegeo', zonegeoRoute)
+    
 
 //message par defaut
 app.use((error, req, res, next) => {
