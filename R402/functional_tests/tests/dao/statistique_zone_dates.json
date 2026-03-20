@@ -65,11 +65,11 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date1 ∈ [1900,2026]",
+          "label": "date1 ∈ [1900,annéeActuelle]",
           "type": "nominal"
         },
         {
-          "label": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "label": "date1 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]",
           "type": "exceptionnel"
         },
         {
@@ -87,11 +87,11 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date2 ∈ [1900,2026]",
+          "label": "date2 ∈ [1900,annéeActuelle]",
           "type": "nominal"
         },
         {
-          "label": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "label": "date2 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]",
           "type": "exceptionnel"
         },
         {
@@ -165,7 +165,7 @@
         "zone": "enregistrée",
         "BDconnection": "connexion non établie",
         "dates": "dates.length == 1",
-        "date1": "date1 ∈ [1900,2026]",
+        "date1": "date1 ∈ [1900,annéeActuelle]",
         "date2": "date2 == null"
       },
       "sortie": [
@@ -179,7 +179,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
         "date1": "date1 == null",
-        "date2": "date2 ∈ [1900,2026]"
+        "date2": "date2 ∈ [1900,annéeActuelle]"
       },
       "sortie": [
         "statistiques"
@@ -191,8 +191,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
+        "date1": "date1 ∈ [1900,annéeActuelle]",
+        "date2": "date2 ∈ [1900,annéeActuelle]"
       },
       "sortie": [
         "statistiques"
@@ -224,7 +224,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+        "date1": "date1 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]",
         "date2": "date2 == null"
       },
       "sortie": [
@@ -238,7 +238,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
         "date1": "date1 == null",
-        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+        "date2": "date2 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -250,7 +250,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+        "date1": "date1 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -262,7 +262,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+        "date2": "date2 ∈ [-2^31,1900[ U ]annéeActuelle,2^31-1]"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -312,7 +312,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
         "date1": "Invalide",
-        "date2": "date2 ∈ [1900,2026]"
+        "date2": "date2 ∈ [1900,annéeActuelle]"
       },
       "sortie": [
         "BadFormatException"
@@ -324,7 +324,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
+        "date1": "date1 ∈ [1900,annéeActuelle]",
         "date2": "Invalide"
       },
       "sortie": [
