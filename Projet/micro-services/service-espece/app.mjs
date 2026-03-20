@@ -26,15 +26,14 @@ app.use(express.json())
 app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))
 
 //chargement des routes
-const { default: especeRoute } = await import('../micro-services/service-espece/api/route/especeRoute.mjs')
-const { default: signalementRoute } = await import('../micro-services/service-signalement/api/route/signalementRoute.mjs')
-const { default: statsRoute } = await import('../micro-services/service-signalement/api/route/statsRoute.mjs')
+const { default: especeRoute } = await import('./api/route/especeRoute.mjs')
+const { default: zonegeoRoute } = await import('./api/route/zonegeoRoute.mjs')
+const { default: statsRoute } = await import('./api/route/statistiqueRoute.mjs')
 
 
 app.use(APIPATH + '/statistique', statsRoute)
-app.use(APIPATH + '/signalement', signalementRoute)
 app.use(APIPATH + '/listing', especeRoute)
-app.use(APIPATH + '/zonegeo', especeRoute)
+app.use(APIPATH + '/zonegeo', zonegeoRoute)
 
 
 //message par defaut
@@ -45,4 +44,4 @@ app.use((error, req, res, next) => {
     res.status(status).json({ message: message })
 })
 
-export default app;
+export default app

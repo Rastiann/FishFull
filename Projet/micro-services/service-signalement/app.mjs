@@ -27,7 +27,7 @@ app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))
 
 //chargement des routes
 const { default: signalementRoute } = await import('./api/route/route.mjs')
-app.use(APIPATH + '/signalement', signalementRoute)
+app.use('/', signalementRoute)
 
 
 //message par defaut

@@ -2,32 +2,32 @@
 import mongoose from 'mongoose'
 
 const schemaSignalement = new mongoose.Schema({
-    id: { type: Number, required: true, unique: true },
-    date: { type: Date },
-    mail: { type: String }, // va falloir match avec un regex
-    type: { type: String }, // Importer l'énumération correspondante
+    date: { type: Date, default: Date.now },
+    mail: { type: String },
+    localisation: {
+        latitude: { type: Number },
+        longitude: { type: Number }
+    },
+    type: { type: String },
     description: { type: String }
 })
 
-const mongoSignalement = new mongoose.model('signalementCollection', schemaSignalement)
-
+const Signalement = mongoose.model('signalements', schemaSignalement)
 
 const signalementDAO = {
-
     addReport: async (mail, localisation, type, description) => {
-        //TODO
+
     },
 
     findAllReports: async () => {
-        //TODO
+        console.log("passer dans le dao")
+        return await Signalement.find()
     },
 
     removeAllReports: async () => {
-        //TODO()
     },
 
     removeReportById: async (id) => {
-        //TODO()
     }
 }
 

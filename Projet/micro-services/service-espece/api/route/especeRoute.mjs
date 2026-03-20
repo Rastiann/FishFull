@@ -1,30 +1,41 @@
-// c'est un exemple de fichier route pour savoir comment les faire
-
 "use strict"
 import express from 'express'
-import userController from '../controller/userController.mjs'
-import userDAO from "../dao/userDAO.mjs";
 const router = express.Router()
 
+
+// Listing
 router
-    .route('/user')
+    .route('/listing')
     .get(async (req, res) => {
-        // #swagger.summary = 'un résumé'
-        // #swagger.description = 'une description'
-        res.status(200).send(await userController.findAll())
+        // TODO
+        res.status(200).send({ message: 'dans listing' })
     })
-    .post(async (req, res) => {
-        res.status(200).send({ message: 'todo' })
-    })
-    .put(async (req, res) => {
-        res.status(200).send({ message: 'todo' })
-    })
+
 router
-    .route('/user/:login')
+    .route('/listing/id/:id')
     .get(async (req, res) => {
+        // TODO
         res.status(200).send({ message: 'todo' })
     })
-    .delete(async (req, res) => {
+
+router
+    .route('/listing/filter/:type')
+    .get(async (req, res) => {
+        // TODO
+        res.status(200).send({ message: 'todo' })
+    })
+
+router
+    .route('/listing/filter/:type/:options')
+    .get(async (req, res) => {
+        // TODO
+        res.status(200).send({ message: 'todo' })
+    })
+
+router
+    .route('/listing/listfilter')
+    .get(async (req, res) => {
+        // TODO
         res.status(200).send({ message: 'todo' })
     })
 

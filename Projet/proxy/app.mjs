@@ -27,12 +27,35 @@ app.use(express.json())
 //route pour swagger
 app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))
 
-// route pour envoyer sur les bons serveurs
-app.use(APIPATH + '/statistique', createProxyMiddleware({ target: process.env.ESPECE_URL, changeOrigin: true }))
-app.use(APIPATH + '/signalement', createProxyMiddleware({ target: process.env.SIGNALEMENT_URL, changeOrigin: true }))
-app.use(APIPATH + '/listing', createProxyMiddleware({ target: process.env.ESPECE_URL, changeOrigin: false }))
-app.use(APIPATH + '/zonegeo', createProxyMiddleware({ target: process.env.ESPECE_URL, changeOrigin: true }))
+app.use((req, res, next) => {
+    console.log('URL reçue :', req.url)
+    next()
+})
 
+
+// route pour envoyer sur les bons serveurs
+app.use(APIPATH + '/statistique', createProxyMiddleware({
+    target: process.env.ESPECE_URL,
+    changeOrigin: true,
+    pathRewrite: { '^/': '/statistique/' },
+}))
+
+app.use(APIPATH + '/signalement', createProxyMiddleware({
+    target: process.env.SIGNALEMENT_URL,
+    changeOrigin: true,
+}))
+
+app.use(APIPATH + '/listing', createProxyMiddleware({
+    target: process.env.ESPECE_URL,
+    changeOrigin: true,
+    pathRewrite: { '^/': '/listing/' },
+}))
+
+app.use(APIPATH + '/zonegeo', createProxyMiddleware({
+    target: process.env.ESPECE_URL,
+    changeOrigin: true,
+    pathRewrite: { '^/': '/zonegeo/' },
+}))
 
 //message par defaut
 app.use((error, req, res, next) => {
