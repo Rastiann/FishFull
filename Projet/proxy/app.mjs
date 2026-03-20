@@ -27,7 +27,7 @@ app.use(express.json())
 //route pour swagger
 app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))
 
-
+// route pour envoyer sur les bons serveurs
 app.use(APIPATH + '/statistique', createProxyMiddleware({ target: process.env.ESPECE_URL, changeOrigin: true }))
 app.use(APIPATH + '/signalement', createProxyMiddleware({ target: process.env.SIGNALEMENT_URL, changeOrigin: true }))
 app.use(APIPATH + '/listing', createProxyMiddleware({ target: process.env.ESPECE_URL, changeOrigin: false }))

@@ -1,5 +1,5 @@
 'use strict'
-import dotenv from 'dotenv'
+import dotenv, { config } from 'dotenv'
 dotenv.config()
 import mongoose from 'mongoose'
 
@@ -16,11 +16,9 @@ if (env === 'TEST') {
     await mongoose.connect(uri)
     console.log("Mongo on memory " + uri)
 } else {
-    const { MongoMemoryServer } = await import('mongodb-memory-server')
-    mongoServer = await MongoMemoryServer.create()
-    const uri = mongoServer.getUri()
+    const uri = config.env.MONGO_URL + '/' + config.env.MONGO_DB
     await mongoose.connect(uri)
-    console.log("Mongo on memory " + uri)
+    console.log("Mongo connected: " + uri)
 }
 
 const { default: app } = await import('./app.mjs')
@@ -30,11 +28,13 @@ const server = app.listen(serverPort, () =>
 
 for (let signal of ["SIGTERM", "SIGINT"])
     process.on(signal, () => {
-    console.info(`${signal} signal received.`)
+        console.info(`${signal} signal received.`)
         server.close(async (err) => {
             console.log("Proxy fermé.")
             await mongoose.connection.close()
             console.log("MongoDB connection closed.")
+
+            // Coupe le memoryServer
             if (mongoServer) {
                 await mongoServer.stop()
                 console.log("MongoMemoryServer stopped.")

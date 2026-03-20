@@ -5,7 +5,7 @@ const schemaSignalement = new mongoose.Schema({
     id: { type: Number, required: true, unique: true },
     date: { type: Date },
     mail: { type: String }, // va falloir match avec un regex
-    type: { type: String }, // Importer le modele correspondant
+    type: { type: String }, // Importer l'énumération correspondante
     description: { type: String }
 })
 
