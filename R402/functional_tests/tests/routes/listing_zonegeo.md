@@ -11,7 +11,8 @@
 
 **DT1** : 
 
-    DBconnection = true
+    BDconnection = true
+    MicroserviceConnection = true
 
 **Oracle** : 
 
@@ -25,7 +26,19 @@
 
 **DT2** :
 
-    DBconnection = false
+    BDconnection = false
+    MicroserviceConnection = true
+
+**Oracle** :
+
+    status = 500
+
+### CT3 get /zonegeo
+
+**DT3** :
+
+    BDconnection = true
+    MicroserviceConnection = false
 
 **Oracle** :
 

@@ -3,6 +3,34 @@
   "description": "Renvoie les informations sur l’espèce d’id :id",
   "entrees": [
     {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "MicroserviceConnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
       "nom": "Id",
       "type": "int",
       "partitions": [
@@ -20,20 +48,6 @@
         },
         {
           "label": "Format invalide",
-          "type": "exceptionnel"
-        }
-      ]
-    },
-    {
-      "nom": "BDconnection",
-      "type": "partition",
-      "partitions": [
-        {
-          "label": "connexion établie",
-          "type": "nominal"
-        },
-        {
-          "label": "connexion non établie",
           "type": "exceptionnel"
         }
       ]
@@ -81,7 +95,8 @@
       "id": 1,
       "entrees": {
         "Id": "Id existant",
-        "BDconnection": "connexion établie"
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie"
       },
       "sortie": [
         "espece",
@@ -92,7 +107,8 @@
       "id": 2,
       "entrees": {
         "Id": "Id inexistant",
-        "BDconnection": "connexion établie"
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie"
       },
       "sortie": [
         "400",
@@ -103,7 +119,8 @@
       "id": 3,
       "entrees": {
         "Id": "[-2^31; 0]",
-        "BDconnection": "connexion établie"
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie"
       },
       "sortie": [
         "400",
@@ -114,17 +131,29 @@
       "id": 4,
       "entrees": {
         "Id": "Format invalide",
-        "BDconnection": "connexion établie"
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie"
       },
       "sortie": [
         "400",
-        "Error('bad parameters')"
+        "Error('format invalide')"
       ]
     },
     {
       "id": 5,
       "entrees": {
-        "BDconnection": "connexion non établie"
+        "BDconnection": "connexion non établie",
+        "MicroserviceConnection": "connexion établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion non établie"
       },
       "sortie": [
         "500"

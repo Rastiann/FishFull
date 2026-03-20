@@ -13,6 +13,7 @@
 **DT1** :
 
     BDconnection = true
+    MicroserviceConnection = true
     password = ""
     
 **Oracle** : 
@@ -27,6 +28,7 @@
 **DT2** : 
 
     BDconnection = true
+    MicroserviceConnection = true
     password = "secret-pass-sae-fish"
 
 **Oracle** : 
@@ -41,6 +43,7 @@
 **DT3** : 
 
     BDconnection = true
+    MicroserviceConnection = true
     password = "secret-pass-sae-phish"
 
 **Oracle** : 
@@ -55,7 +58,20 @@
 **DT4** : 
 
     BDconnection = false
+    MicroserviceConnection = true
     password = "errorbd"
+
+**Oracle** : 
+
+    status = 500
+
+### CT4 get /signalements/errorms
+
+**DT4** : 
+
+    BDconnection = true
+    MicroserviceConnection = false
+    password = "errorms"
 
 **Oracle** : 
 

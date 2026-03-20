@@ -12,6 +12,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     id = 1
     BDconnexion = True
+    MicroserviceConnection = true
 
 **oracle** : 
 
@@ -24,6 +25,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     id = 100
     BDconnexion = True
+    MicroserviceConnection = true
 
 **oracle** : 
 
@@ -36,6 +38,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     id = 0
     BDconnexion = True
+    MicroserviceConnection = true
 
 **oracle** : 
 
@@ -48,6 +51,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     id = coucoubonhomme
     BDconnexion = True
+    MicroserviceConnection = true
 
 **oracle** : 
 
@@ -60,6 +64,19 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     id = 12
     BDconnexion = False
+    MicroserviceConnection = true
+
+**oracle** : 
+
+    status = 500
+
+### CT6 get /listing/id/12
+
+**DT6** :
+
+    id = 12
+    BDconnexion = true
+    MicroserviceConnection = false
 
 **oracle** : 
 

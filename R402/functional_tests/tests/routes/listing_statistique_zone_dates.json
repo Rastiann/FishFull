@@ -3,19 +3,15 @@
   "description": "Retourne les statistiques des espèces d'une zone géographique donnée, avec une plage de dates optionnelle.",
   "entrees": [
     {
-      "nom": "zone",
-      "type": "String",
+      "nom": "MicroserviceConnection",
+      "type": "Boolean",
       "partitions": [
         {
-          "label": "zone enregistrée",
+          "label": "connexion établie",
           "type": "nominal"
         },
         {
-          "label": "zone non enregistrée",
-          "type": "exceptionnel"
-        },
-        {
-          "label": "format invalide (null, vide, ...)",
+          "label": "connexion non établie",
           "type": "exceptionnel"
         }
       ]
@@ -30,6 +26,24 @@
         },
         {
           "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "zone",
+      "type": "String",
+      "partitions": [
+        {
+          "label": "zone enregistrée",
+          "type": "nominal"
+        },
+        {
+          "label": "zone non enregistrée",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "format invalide (null, vide, ...)",
           "type": "exceptionnel"
         }
       ]
@@ -65,16 +79,24 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date1 ∈ [1900,2026]",
+          "label": "date1 ∈ [1900,dateActuelle]",
           "type": "nominal"
         },
         {
-          "label": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "label": "date1 ∈ [-2^31,1900[",
           "type": "exceptionnel"
         },
-         {
+        {
+          "label": "date1 ∈ ]dateActuelle,2^31-1]",
+          "type": "exceptionnel"
+        },
+        {
           "label": "date1 == null",
           "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
         }
       ]
     },
@@ -83,29 +105,29 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date2 ∈ [1900,2026]",
+          "label": "date2 ∈ [1900,dateActuelle]",
           "type": "nominal"
         },
         {
-          "label": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+          "label": "date2 ∈ [-2^31,1900[",
           "type": "exceptionnel"
         },
-         {
+        {
+          "label": "date2 ∈ ]dateActuelle,2^31-1]",
+          "type": "exceptionnel"
+        },
+        {
           "label": "date2 == null",
           "type": "nominal"
+        },
+        {
+          "label": "Invalide",
+          "type": "exceptionnel"
         }
       ]
     }
   ],
   "sorties": [
-    {
-      "nom": "data",
-      "partitions": [
-        {
-          "label": "statistiques"
-        }
-      ]
-    },
     {
       "nom": "status response",
       "partitions": [
@@ -121,6 +143,14 @@
       ]
     },
     {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "statistiques"
+        }
+      ]
+    },
+    {
       "nom": "messages",
       "partitions": [
         {
@@ -130,6 +160,10 @@
         {
           "label": "Error('unregistered zone')",
           "type": "exceptionnel"
+        },
+        {
+          "label": "Error('illegal argument')",
+          "type": "exceptionnel"
         }
       ]
     }
@@ -138,11 +172,78 @@
     {
       "id": 1,
       "entrees": {
-        "zone": "zone non enregistrée",
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
+        "dates": "dates.length == 0",
+        "date1": "date1 == null",
+        "date2": "date2 == null"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "zone": "enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": "date1 ∈ [1900,dateActuelle]",
+        "date2": "date2 == null"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": "date1 == null",
+        "date2": "date2 ∈ [1900,dateActuelle]"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date1": "date1 ∈ [1900,dateActuelle]",
+        "date2": "date2 ∈ [1900,dateActuelle]"
+      },
+      "sortie": [
+        "statistiques",
+        "200"
+      ]
+    },
+    {
+      "id": 6,
+      "entrees": {
+        "zone": "zone non enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie"
       },
       "sortie": [
         "Error('unregistered zone')",
@@ -150,82 +251,11 @@
       ]
     },
     {
-      "id": 2,
-      "entrees": {
-        "zone": "format invalide (null, vide, ...)",
-        "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
-      },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
-    },
-    {
-      "id": 3,
-      "entrees": {
-        "zone": null,
-        "BDconnection": "connexion non établie",
-        "dates": null,
-        "date1": null,
-        "date2": null
-      },
-      "sortie": [
-        "500"
-      ]
-    },
-    {
-      "id": 4,
-      "entrees": {
-        "zone": "zone enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": "dates.length > 2",
-        "date1": null,
-        "date2": null
-      },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
-    },
-    {
-      "id": 5,
-      "entrees": {
-        "zone": "zone enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
-        "date2": null
-      },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
-    },
-    {
-      "id": 6,
-      "entrees": {
-        "zone": "zone enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": null,
-        "date1": null,
-        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
-      },
-      "sortie": [
-        "Error('bad parameters')",
-        "400"
-      ]
-    },
-    {
       "id": 7,
       "entrees": {
-        "zone": "zone enregistrée",
-        "BDconnection": "connexion établie",
-        "dates": "format invalide",
-        "date1": null,
-        "date2": null
+        "zone": "format invalide (null, vide, ...)",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie"
       },
       "sortie": [
         "Error('bad parameters')",
@@ -236,70 +266,168 @@
       "id": 8,
       "entrees": {
         "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 0",
-        "date1": "null",
-        "date2": "null"
+        "dates": "dates.length == 1",
+        "date1": "Invalide",
+        "date2": "date2 == null"
       },
       "sortie": [
-        "statistiques",
-        "200"
+        "Error('illegal argument')",
+        "400"
       ]
     },
     {
       "id": 9,
       "entrees": {
         "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 == null"
+        "date1": "date1 == null",
+        "date2": "Invalide"
       },
       "sortie": [
-        "statistiques",
-        "200"
+        "Error('illegal argument')",
+        "400"
       ]
     },
     {
       "id": 10,
       "entrees": {
         "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
-        "dates": "dates.length == 1",
-        "date1": "date1 == null",
-        "date2": "date2 ∈ [1900,2026]"
+        "dates": "dates.length == 2",
+        "date1": "date1 ∈ [-2^31,1900["
       },
       "sortie": [
-        "statistiques",
-        "200"
+        "Error('illegal argument')",
+        "400"
       ]
     },
     {
       "id": 11,
       "entrees": {
         "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
+        "date1": "date1 ∈ ]dateActuelle,2^31-1]"
       },
       "sortie": [
-        "statistiques",
-        "200"
+        "Error('illegal argument')",
+        "400"
       ]
     },
     {
       "id": 12,
       "entrees": {
         "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
+        "date2": "date2 ∈ [-2^31,1900["
       },
       "sortie": [
-        "statistiques",
-        "200"
+        "Error('illegal argument')",
+        "400"
+      ]
+    },
+    {
+      "id": 13,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date2": "date2 ∈ ]dateActuelle,2^31-1]"
+      },
+      "sortie": [
+        "Error('illegal argument')",
+        "400"
+      ]
+    },
+    {
+      "id": 14,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length > 2"
+      },
+      "sortie": [
+        "Error('illegal argument')",
+        "400"
+      ]
+    },
+    {
+      "id": 15,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": "date1 == null",
+        "date2": "Invalide"
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 16,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 1",
+        "date1": "Invalide",
+        "date2": "date2 == null"
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 17,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date1": "date1 ∈ [1900,dateActuelle]",
+        "date2": "Invalide"
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 18,
+      "entrees": {
+        "zone": "zone enregistrée",
+        "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
+        "dates": "dates.length == 2",
+        "date1": "Invalide",
+        "date2": "date2 ∈ [1900,dateActuelle]"
+      },
+      "sortie": [
+        "Error('bad parameters')",
+        "400"
+      ]
+    },
+    {
+      "id": 19,
+      "entrees": {
+        "MicroserviceConnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
       ]
     }
   ]

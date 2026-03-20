@@ -11,6 +11,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT1** : 
 
     BDconnexion = False
+    MicroserviceConnection = true
     type = Lieu
     options = [france-mediterranee]
 
@@ -23,6 +24,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT2** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Lieu
     options = [salutjexistepas]
 
@@ -36,6 +38,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT3** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Lieu
     options = [france-mediterranee]
 
@@ -49,6 +52,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT4** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Lieu
     options = bonjour
 
@@ -62,6 +66,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT5** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Cladistique
     options = []
 
@@ -75,6 +80,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT6** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Cladistique
     options = [Chordata]
 
@@ -88,6 +94,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT7** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Cladistique
     options = "bonjour"
 
@@ -101,6 +108,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT8** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.0,5.0,1]
 
@@ -114,6 +122,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT9** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [-91.O,5.0,1]
 
@@ -127,6 +136,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT10** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [91.O,5.0,1]
 
@@ -140,6 +150,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT11** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [" ",5.0,1]
 
@@ -153,6 +164,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT12** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.O,-181.0,1]
 
@@ -166,6 +178,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT13** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.O,181.0,1]
 
@@ -179,6 +192,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT14** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.O," ",1]
 
@@ -192,6 +206,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT15** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.O,5.0,0]
 
@@ -205,6 +220,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT16** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = Distance
     options = [43.O,5.0," "]
 
@@ -218,6 +234,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT17** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
     type = salut
     options = [43.O,5.0,1]
 
@@ -225,3 +242,14 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     status = 400
     messages = Error('format invalide')
+
+### CT18 get /listing/filter/salut/[43.O,5.0,1]
+
+**DT18** :
+
+    MicroserviceConnection = False
+    DBconnection = True
+
+**Oracle** :
+
+    status = 500

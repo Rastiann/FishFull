@@ -17,6 +17,20 @@
       ]
     },
     {
+      "nom": "MicroserviceConnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
       "nom": "type",
       "type": "partition",
       "partitions": [
@@ -184,7 +198,8 @@
     {
       "id": 1,
       "entrees": {
-        "BDconnection": "connexion non établie"
+        "BDconnection": "connexion non établie",
+        "MicroserviceConnection": "connexion établie"
       },
       "sortie": [
         "500"
@@ -194,6 +209,7 @@
       "id": 2,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Lieu",
         "options": "Array[zone] > valid().lenght = 0"
       },
@@ -206,6 +222,7 @@
       "id": 3,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Lieu",
         "options": "Array[zone] > valid().lenght > 0"
       },
@@ -218,6 +235,7 @@
       "id": 4,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Lieu",
         "options": "Array[zone] > Invalide"
       },
@@ -230,6 +248,7 @@
       "id": 5,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Cladistque",
         "options": "Array[String] > valid().lenght = 0"
       },
@@ -242,6 +261,7 @@
       "id": 6,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Cladistque",
         "options": "Array[String] > valid().lenght > 0"
       },
@@ -254,6 +274,7 @@
       "id": 7,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Cladistque",
         "options": "Array[String] > Invalide"
       },
@@ -266,6 +287,7 @@
       "id": 8,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": [
           "latitude > [-90, 90]",
@@ -282,6 +304,7 @@
       "id": 9,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "latitude > [MIN, -90["
       },
@@ -294,6 +317,7 @@
       "id": 10,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "latitude > ]90, MAX]"
       },
@@ -306,6 +330,7 @@
       "id": 11,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "latitude > Invalide"
       },
@@ -318,6 +343,7 @@
       "id": 12,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "longitude > [MIN, -180["
       },
@@ -330,6 +356,7 @@
       "id": 13,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "longitude > ]180, MAX]"
       },
@@ -342,6 +369,7 @@
       "id": 14,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "longitude > Invalide"
       },
@@ -354,6 +382,7 @@
       "id": 15,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "distance > [MIN, 1["
       },
@@ -366,6 +395,7 @@
       "id": 16,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Distance",
         "options": "distance > Invalide"
       },
@@ -378,11 +408,22 @@
       "id": 17,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Invalide"
       },
       "sortie": [
         "400",
         "Error('format invalide')"
+      ]
+    },
+    {
+      "id": 18,
+      "entrees": {
+        "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
       ]
     }
   ]

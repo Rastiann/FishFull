@@ -36,6 +36,9 @@
     type = "Pollution"
     description "la description"
 
+**oracle** :
+
+    data = Object
 ---
 
 ### CT3 Mail invalide

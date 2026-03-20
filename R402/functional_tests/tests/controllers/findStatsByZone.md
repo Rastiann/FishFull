@@ -5,7 +5,7 @@
     Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
 
 
-## findStatsByZone : async (zone, dates = [2026, 2026])
+## findStatsByZone : async (zone, dates = [dateActuelle, dateActuelle])
 
 ### CT1 Inactive bd
 
@@ -120,7 +120,7 @@
     DBconnection = true
     zone = "france-mediterranee"
     dates.length = 1
-    date1 = 1899
+    date1 = "jsuisinvalide"
     date2 = null
 
 
@@ -137,7 +137,7 @@
     zone = "france-mediterranee"
     dates.length = 1
     date1 = null
-    date2 = 1899
+    date2 = "jsuisinvalide"
 
 
 **Oracle** :
@@ -167,7 +167,7 @@
     zone = "france-mediterranee"
     dates.length = 2
     date1 = 1901
-    date2 = 2027
+    date2 = dateActuelle+1
 
 
 **Oracle** :
@@ -198,7 +198,7 @@
     zone = "france-mediterranee"
     dates.length = 2
     date1 = 2025
-    date2 = 2027
+    date2 = dateActuelle+1
 
 
 **Oracle** :
@@ -214,6 +214,7 @@
     dates.length = 3
     date1 = 2020
     date2 = 2026
+    date3 = 2026
 
 
 **Oracle** :

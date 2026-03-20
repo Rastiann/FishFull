@@ -10,6 +10,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT1** : 
 
     MicroserviceConnection = False
+    BDconnection = true
     password = secret-pass-sae-fish
 
 **oracle** :
@@ -21,6 +22,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT2** : 
 
     MicroserviceConnection = True
+    BDconnection = true
     password = secret-pass-sae-fish
 
 **oracle** :
@@ -32,6 +34,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT3** : 
 
     MicroserviceConnection = True
+    BDconnection = true
     password = salutjexistepas
 
 **oracle** :
@@ -44,9 +47,22 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT4** : 
 
     MicroserviceConnection = True
+    BDconnection = true
     password = null
 
 **oracle** :
 
     status = 400
     message = Error('illegal argument')
+
+### CT5 DELETE /signalement/secret-pass-sae-fish
+
+**DT5** : 
+
+    MicroserviceConnection = True
+    BDconnection = false
+    password = secret-pass-sae-fish
+
+**oracle** :
+
+    status = 500

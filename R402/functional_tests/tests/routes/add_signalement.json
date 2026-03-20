@@ -17,6 +17,20 @@
       ]
     },
     {
+      "nom": "MicroserviceConnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
       "nom": "mail",
       "type": "partition",
       "partitions": [
@@ -131,6 +145,7 @@
       "id": 2,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "mail": "Valide",
         "latitude": "[-90, 90]",
         "longitude": "[-180, 180]",
@@ -143,6 +158,7 @@
       "id": 3,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "mail": "Invalide"
       },
       "sortie": "400"
@@ -151,6 +167,7 @@
       "id": 4,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "latitude": "[MIN, -90["
       },
       "sortie": "400"
@@ -159,6 +176,7 @@
       "id": 5,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "latitude": "]90, MAX]"
       },
       "sortie": "400"
@@ -167,6 +185,7 @@
       "id": 6,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "longitude": "[MIN, -180["
       },
       "sortie": "400"
@@ -175,6 +194,7 @@
       "id": 7,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "longitude": "]180, MAX]"
       },
       "sortie": "400"
@@ -183,6 +203,7 @@
       "id": 8,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "type": "Invalide"
       },
       "sortie": "400"
@@ -191,6 +212,7 @@
       "id": 9,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "description": "null"
       },
       "sortie": "400"
@@ -199,6 +221,7 @@
       "id": 10,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "latitude": "null"
       },
       "sortie": "400"
@@ -207,9 +230,17 @@
       "id": 11,
       "entrees": {
         "BDconnection": "connexion établie",
+        "MicroserviceConnection": "connexion établie",
         "longitude": "null"
       },
       "sortie": "400"
+    },
+    {
+      "id": 12,
+      "entrees": {
+        "MicroserviceConnection": "connexion non établie"
+      },
+      "sortie": "500"
     }
   ]
 }

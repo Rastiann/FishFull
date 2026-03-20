@@ -1,12 +1,12 @@
 ## delete /signalement/:id/:password
 
-### CT1 delete /signalement/1/secret-pass-sae-fish
+### CT1 delete /signalement/1/microservicepasactive
 
 **DT1** :
 
-    bd = false 
+    MicroserviceConnection = false 
     id = 1
-    password = "bdpasactive"
+    password = "microservicepasactive"
 
 **Oracle** : 
 
@@ -17,7 +17,8 @@
 
 **DT2** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true 
     id = 1
     password = "secret-pass-sae-fish"
 
@@ -31,7 +32,8 @@
 
 **DT3** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true
     id = 67
     password = "secret-pass-sae-fish"
 
@@ -45,7 +47,8 @@
 
 **DT4** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true
     id = 0
     password = "secret-pass-sae-fish"
 
@@ -60,7 +63,8 @@
 
 **DT5** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true
     id = "test"
     password = "secret-pass-sae-fish"
 
@@ -75,7 +79,8 @@
 
 **DT6** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true
     id = 1
     password = ""
 
@@ -89,7 +94,8 @@
 
 **DT7** :
 
-    bd = false 
+    BDconnection = true
+    MicroserviceConnection = true
     id = 1
     password = "bonjour"
 
@@ -97,3 +103,15 @@
 
     status = 400
     message = Error("Invalid password")
+
+### CT8 delete /signalement/1/bdpasactive
+
+**DT8** :
+
+    BDconnection = False
+    id = 1
+    password = "bdpasactive"
+
+**Oracle** :
+
+    status = 500

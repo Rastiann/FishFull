@@ -11,6 +11,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT1** : 
 
     BDconnexion = True
+    MicroserviceConnection = true
 
 **oracle** : 
 
@@ -22,6 +23,18 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **DT2** :
 
     BDconnexion = False
+    MicroserviceConnection = true
+
+**oracle** : 
+
+    status = 500
+
+### CT2 get /listing
+
+**DT2** :
+
+    BDconnexion = true
+    MicroserviceConnection = false
 
 **oracle** : 
 

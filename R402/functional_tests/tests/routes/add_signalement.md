@@ -12,6 +12,7 @@
 **DT1** : 
 
     DBconnection = false
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 54.5
     longitude = 5.6
@@ -29,6 +30,7 @@
 **DT2** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 90
     longitude = 180
@@ -48,6 +50,7 @@
 **DT3** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = 67
     latitude = 45.2 
     longitude = 2.6
@@ -67,6 +70,7 @@
 **DT4** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = -90.1 
     longitude = 2.6
@@ -87,6 +91,7 @@
 **DT5** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 90.1 
     longitude = 2.6
@@ -107,6 +112,7 @@
 **DT6** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 45.2
     longitude = -180.1
@@ -127,6 +133,7 @@
 **DT7** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 45.2
     longitude = 180.1
@@ -147,6 +154,7 @@
 **DT8** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 45.2
     longitude = 2.6
@@ -166,6 +174,7 @@
 **DT9** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 45.2
     longitude = 2.6
@@ -186,6 +195,7 @@
 **DT10** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = null
     longitude = 2.6
@@ -206,6 +216,7 @@
 **DT11** :
 
     DBconnection = true
+    MicroserviceConnection = True
     mail = "alice@example.com"
     latitude = 45.2
     longitude = null
@@ -216,3 +227,14 @@
 
     status = 400
     message = Error("format invalide")
+
+### CT12
+
+**DT12** :
+
+    MicroserviceConnection = False
+    DBconnection = True
+
+**Oracle** :
+
+    status = 500

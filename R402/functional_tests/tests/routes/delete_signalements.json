@@ -17,6 +17,20 @@
       ]
     },
     {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
       "nom": "password",
       "type": "partition",
       "partitions": [
@@ -68,7 +82,8 @@
     {
       "id": 1,
       "entrees": {
-        "MicroserviceConnection": "connexion non établie"
+        "MicroserviceConnection": "connexion non établie",
+        "BDconnection": "connexion établie"
       },
       "sortie": "500"
     },
@@ -76,6 +91,7 @@
       "id": 2,
       "entrees": {
         "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
         "password": "Password existant"
       },
       "sortie": "200"
@@ -84,6 +100,7 @@
       "id": 3,
       "entrees": {
         "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
         "password": "Password inexistant"
       },
       "sortie": [
@@ -95,11 +112,21 @@
       "id": 4,
       "entrees": {
         "MicroserviceConnection": "connexion établie",
+        "BDconnection": "connexion établie",
         "password": "Format invalide (null)"
       },
       "sortie": [
         "400",
         "Error('illegal argument')"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "500"
       ]
     }
   ]

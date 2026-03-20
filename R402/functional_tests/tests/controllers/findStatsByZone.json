@@ -1,5 +1,5 @@
 {
-  "fonction": "findStatsByZone(String zone, int[] dates = [annéeActuelle,annéeActuelle]) : JSON statistique",
+  "fonction": "findStatsByZone(String zone, int[] dates = [dateActuelle,dateActuelle]) : JSON statistique",
   "description": "Retourne les statistiques des espèces d'une zone géographique donnée, avec une plage de dates optionnelle.",
   "entrees": [
     {
@@ -65,7 +65,7 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date1 ∈ [1900,2026]",
+          "label": "date1 ∈ [1900,dateActuelle]",
           "type": "nominal"
         },
         {
@@ -73,7 +73,7 @@
           "type": "exceptionnel"
         },
         {
-          "label": "date1 ∈ ]2026,2^31-1]",
+          "label": "date1 ∈ ]dateActuelle,2^31-1]",
           "type": "exceptionnel"
         },
         {
@@ -91,7 +91,7 @@
       "type": "int",
       "partitions": [
         {
-          "label": "date2 ∈ [1900,2026]",
+          "label": "date2 ∈ [1900,dateActuelle]",
           "type": "nominal"
         },
         {
@@ -99,7 +99,7 @@
           "type": "exceptionnel"
         },
         {
-          "label": "date2 ∈ ]2026,2^31-1]",
+          "label": "date2 ∈ ]dateActuelle,2^31-1]",
           "type": "exceptionnel"
         },
         {
@@ -171,9 +171,9 @@
       "id": 3,
       "entrees": {
         "zone": "enregistrée",
-        "BDconnection": "connexion non établie",
+        "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "date1 ∈ [1900,2026]",
+        "date1": "date1 ∈ [1900,dateActuelle]",
         "date2": "date2 == null"
       },
       "sortie": [
@@ -187,7 +187,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
         "date1": "date1 == null",
-        "date2": "date2 ∈ [1900,2026]"
+        "date2": "date2 ∈ [1900,dateActuelle]"
       },
       "sortie": [
         "statistiques"
@@ -199,8 +199,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "date2 ∈ [1900,2026]"
+        "date1": "date1 ∈ [1900,dateActuelle]",
+        "date2": "date2 ∈ [1900,dateActuelle]"
       },
       "sortie": [
         "statistiques"
@@ -232,7 +232,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "date1 ∈ [-2^31,1900[ U ]2026,2^31-1]",
+        "date1": "Invalide",
         "date2": "date2 == null"
       },
       "sortie": [
@@ -246,7 +246,7 @@
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
         "date1": "date1 == null",
-        "date2": "date2 ∈ [-2^31,1900[ U ]2026,2^31-1]"
+        "date2": "Invalide"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -270,7 +270,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ ]2026,2^31-1]"
+        "date1": "date1 ∈ ]dateActuelle,2^31-1]"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -294,7 +294,7 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date2": "date2 ∈ ]2026,2^31-1]"
+        "date2": "date2 ∈ ]dateActuelle,2^31-1]"
       },
       "sortie": [
         "IllegalArgumentException"
@@ -317,8 +317,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "Invalide",
-        "date2": "date2 == null"
+        "date1": "date1 == null",
+        "date2": "Invalide"
       },
       "sortie": [
         "BadFormatException"
@@ -330,8 +330,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 1",
-        "date1": "date1 == null",
-        "date2": "Invalide"
+        "date1": "Invalide",
+        "date2": "date2 ∈ [1900,dateActuelle]"
       },
       "sortie": [
         "BadFormatException"
@@ -343,8 +343,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "Invalide",
-        "date2": "date2 ∈ [1900,2026]"
+        "date1": "date1 ∈ [1900,dateActuelle]",
+        "date2": "Invalide"
       },
       "sortie": [
         "BadFormatException"
@@ -356,8 +356,8 @@
         "zone": "zone enregistrée",
         "BDconnection": "connexion établie",
         "dates": "dates.length == 2",
-        "date1": "date1 ∈ [1900,2026]",
-        "date2": "Invalide"
+        "date1": "Invalide",
+        "date2": "date2 ∈ [1900,dateActuelle]"
       },
       "sortie": [
         "BadFormatException"

@@ -105,6 +105,15 @@
   ],
   "sorties": [
     {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "Object",
+          "type": "nominal"
+        }
+      ]
+    },
+    {
       "nom": "Exception",
       "partitions": [
         {
@@ -140,7 +149,7 @@
         "type": "Valide",
         "description": "[0, MAX]"
       },
-      "sortie": "200"
+      "sortie": "Object"
     },
     {
       "id": 3,
@@ -164,7 +173,7 @@
         "BDconnection": "connexion établie",
         "latitude": "]90, MAX]"
       },
-      "sortie": "IllegalArgumentException00"
+      "sortie": "IllegalArgumentException"
     },
     {
       "id": 6,
