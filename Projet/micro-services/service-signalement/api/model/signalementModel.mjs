@@ -1,8 +1,7 @@
 "use strict"
 
-export default class Signalement {
+export default class SignalementModel {
     constructor(obj) {
-        this.id = obj.id
         this.date = obj.date
         this.mail = obj.mail
         this.localisation = {
