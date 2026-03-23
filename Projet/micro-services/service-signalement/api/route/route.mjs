@@ -4,36 +4,64 @@ import signalementController from '../controller/signalementController.mjs'
 
 const router = express.Router()
 
-router
-    .route('/')
-    .get(async (req, res) => {
-        console.log("passer dans la route")
-        res.status(200).send(await signalementController.findAllReports())
-    })
+// permet de verif pr toutes les routes juste en le mettant en param
+const checkPassword = (req, res, next) => {
+    const password  = req.params.password
+
+    if (password == null) {
+        return res.status(400).send({ message: "Password is required" })
+    }
+
+    if (password !== "") { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
+        return res.status(400).send({ message: "Invalid password" })
+    }
+
+    next()
+}
 
 router
     .route('/type')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+        try {
+            res.status(200).send(await signalementController.findAllReportTypes())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 router
     .route('/:password')
-    .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+    .get(checkPassword, async (req, res) => {
+        try {
+            res.status(200).send(await signalementController.findAllReports())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
-    .delete(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+    .delete(checkPassword, async (req, res) => {
+        try {
+            res.status(200).send(await signalementController.removeAllReports())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 router
     .route('/:id/:password')
-    .delete(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+    .delete(checkPassword, async (req, res) => {
+        try {
+            res.status(200).send(await signalementController.removeReportById(req.params.id))
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 export default router
