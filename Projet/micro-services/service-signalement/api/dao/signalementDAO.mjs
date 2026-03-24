@@ -1,13 +1,18 @@
 "use strict"
 import mongoose from 'mongoose'
-import 'mongoose-type-email'
 import { IllegalArgumentException, BadFormatException, NotFoundException, BdInacException } from '../../exceptions/Exceptions.mjs'
-import { SignalementModel } from '../model/signalementModel.mjs'
+import SignalementModel from '../model/signalementModel.mjs'
 
 // jsuis pas sur de quoi est required on non...
 const schemaSignalement = new mongoose.Schema({
     date: { type: Date, default: Date.now },
-    mail: { type: mongoose.SchemaTypes.Email },
+    mail: {
+        type: String,
+        validate: {
+            validator: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            message: "email invalide"
+        }
+    },
     localisation: {
         latitude: {
             type: Number,
