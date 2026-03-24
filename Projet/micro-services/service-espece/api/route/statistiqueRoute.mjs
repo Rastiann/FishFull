@@ -1,20 +1,19 @@
 "use strict"
 import express from 'express'
+import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
 // Statistiques
 router
-    .route('/statistique/:zone')
+    .route('/:zone/:dates')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
-    })
-
-router
-    .route('/statistique/:zone/:date1/:date2')
-    .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+        try {
+            res.status(200).send(await especeController.findStatByZone(req.params.zone, req.params.dates))
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 export default router

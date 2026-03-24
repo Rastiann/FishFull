@@ -3,7 +3,7 @@
 
 const especeDAO = {
 
-    findStatsByZone: async (zone, dates = [2026, 2026]) => {
+    findStatsByZone: async (zone, dates) => {
         //TODO
     },
 

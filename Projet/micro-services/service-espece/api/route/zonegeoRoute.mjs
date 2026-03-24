@@ -1,5 +1,6 @@
 "use strict"
 import express from 'express'
+import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
 
@@ -7,8 +8,13 @@ const router = express.Router()
 router
     .route('/')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'dans zonegeo' })
+        try {
+            res.status(200).send(await especeController.findZoneGeo())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 export default router

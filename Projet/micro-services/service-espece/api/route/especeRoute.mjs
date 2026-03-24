@@ -1,5 +1,6 @@
 "use strict"
 import express from 'express'
+import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
 
@@ -7,36 +8,54 @@ const router = express.Router()
 router
     .route('/')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'dans listing' })
+        try {
+            res.status(200).send(await especeController.findAllSpecies())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 router
-    .route('/listing/id/:id')
+    .route('/id/:id')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+        try {
+            const resp = await especeController.findSpeciesById(req.params.id)
+            if (resp) {
+                res.status(200).send(resp)
+            } else {
+                res.status(404).send({ message: "id not found" })
+            }
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 router
-    .route('/listing/filter/:type')
+    .route('/filter/:type/:options')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+         try {
+            res.status(200).send(await especeController.findSingleFilter(req.params.type, req.params.options))
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 router
-    .route('/listing/filter/:type/:options')
+    .route('/listfilter')
     .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
-    })
-
-router
-    .route('/listing/listfilter')
-    .get(async (req, res) => {
-        // TODO
-        res.status(200).send({ message: 'todo' })
+        try {
+            res.status(200).send(await especeController.findListFilters())
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.name
+            })
+        }
     })
 
 export default router
