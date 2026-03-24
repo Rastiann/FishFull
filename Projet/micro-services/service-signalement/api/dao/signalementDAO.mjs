@@ -3,6 +3,7 @@ import mongoose from 'mongoose'
 import { IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import SignalementModel from '../model/signalementModel.mjs'
 
+
 // jsuis pas sur de quoi est required on non...
 const schemaSignalement = new mongoose.Schema({
     date: { type: Date },
