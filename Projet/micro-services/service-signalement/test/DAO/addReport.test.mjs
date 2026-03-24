@@ -36,7 +36,7 @@ describe("addReport DAO Tests", function () {
 
     after(async () => {
         await mongod.stop()
-        maConnexion.close()
+        maConnexion.disconnect()
 
     })
 
