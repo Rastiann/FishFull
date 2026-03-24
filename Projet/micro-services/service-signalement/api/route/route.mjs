@@ -6,10 +6,10 @@ const router = express.Router()
 
 // permet de verif pr toutes les routes juste en le mettant en param
 const checkPassword = (req, res, next) => {
-    const password  = req.params.password
+    const password = req.params.password
 
-    if (password == null) {
-        return res.status(400).send({ message: "Password is required" })
+    if (typeof password == null) {
+        return res.status(400).send({ message: "Illegal Argument" })
     }
 
     if (password !== "") { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
@@ -56,7 +56,12 @@ router
     .route('/:id/:password')
     .delete(checkPassword, async (req, res) => {
         try {
-            res.status(200).send(await signalementController.removeReportById(req.params.id))
+            const resp = await signalementController.removeReportById(req.params.id)
+            if (resp) {
+                res.status(200).send(resp)
+            } else {
+                res.status(404).send({ message: "id not found" })
+            }
         } catch (e) {
             res.status(e.statusCode).send({
                 message: e.name

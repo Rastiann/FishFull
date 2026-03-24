@@ -1,6 +1,6 @@
 "use strict"
 import mongoose from 'mongoose'
-import { IllegalArgumentException, BadFormatException, NotFoundException, BdInacException } from '../../exceptions/Exceptions.mjs'
+import { IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import SignalementModel from '../model/signalementModel.mjs'
 
 // jsuis pas sur de quoi est required on non...
@@ -57,7 +57,7 @@ const signalementDAO = {
                 throw new BadFormatException(first.message)
             }
 
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('Bd inaccessible')
             }
             throw e
@@ -100,10 +100,7 @@ const signalementDAO = {
 
         try {
             const result = await Signalement.deleteOne({ _id: id })
-            if (result.deletedCount == 0) {
-                throw new NotFoundException("id not found")
-            }
-            return true
+            return result.deletedCount == 1
         } catch (e) {
             if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
                 throw new BdInacException('BD inaccessible')

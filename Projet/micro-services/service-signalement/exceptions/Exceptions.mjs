@@ -21,11 +21,3 @@ export class IllegalArgumentException extends Error {
         this.statusCode = 400
     }
 }
-
-export class NotFoundException extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "Not Found Error"
-        this.statusCode = 404
-    }
-}
