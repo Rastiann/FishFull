@@ -16,13 +16,25 @@ const schemaSignalement = new mongoose.Schema({
     localisation: {
         latitude: {
             type: mongoose.Decimal128,
-            min: [-90, 'La latitude doit être >= -90'],
-            max: [90, 'La latitude doit être <= 90']
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -90.0 && val <= 90.0
+                },
+                message: 'La latitude doit être >= -90 et <= 90',
+                require: true
+            }
         },
         longitude: {
             type: mongoose.Decimal128,
-            min: [-180, 'La longitude doit être >= -180'],
-            max: [180, 'La longitude doit être <= 180']
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -180.0 && val <= 180.0
+                },
+                message: 'La longitude doit être >= -180 et <= 180',
+                require: true
+            }
         }
     },
     type: {
@@ -50,7 +62,7 @@ const signalementDAO = {
             if (e.name == 'ValidationError') {
                 const first = Object.values(e.errors)[0]
 
-                if (first.kind == "min" || first.kind == "max") {
+                if (first.kind == "user defined" && first.path.includes('localisation')) {
                     throw new IllegalArgumentException(first.message)
                 }
 
