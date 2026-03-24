@@ -39,8 +39,8 @@
 
 **Oracle** : 
 
-    status = 400
-    message = Error("Id not found")
+    status = 404
+    message = Error("report not found")
     
 
 ### CT4 delete /signalement/0/secret-pass-sae-fish

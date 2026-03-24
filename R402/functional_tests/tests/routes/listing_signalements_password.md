@@ -65,7 +65,7 @@
 
     status = 500
 
-### CT4 get /signalements/errorms
+### CT5 get /signalements/errorms
 
 **DT4** : 
 
