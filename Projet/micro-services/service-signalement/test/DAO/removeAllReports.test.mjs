@@ -5,6 +5,9 @@ import { describe, it, before, beforeEach, after } from "node:test"
 import signalementModel from "../../api/model/signalementModel.mjs"
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
 
+let mongod
+let maConnexion
+let uri
 
 describe("removeAllReports DAO Tests", function () {
 
@@ -13,7 +16,7 @@ describe("removeAllReports DAO Tests", function () {
         await mongoose.connection.close()
         const {MongoMemoryServer} = await import('mongodb-memory-server')
         mongod = await MongoMemoryServer.create();
-        const uri = mongod.getUri();
+        uri = mongod.getUri();
         maConnexion = await mongoose.connect(uri)
     })
 
@@ -37,6 +40,7 @@ describe("removeAllReports DAO Tests", function () {
         } catch (err) {
             assert.equal(err, 'BD Inaccessible Error')
         }
+        maConnexion = await mongoose.connect(uri)
 
     })
 

@@ -4,16 +4,26 @@ import { describe, it, before, beforeEach, after } from "node:test"
 
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
 
+let mongod
+let maConnexion
+let uri
 
 describe("findAllRepors DAO Tests", function () {
 
     before(async () => {
-        
-        await mongoose.connection.close()
-        const {MongoMemoryServer} = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create();
-        const uri = mongod.getUri();
+    
+        if (mongoose.connection.readyState !== 0) {
+            await mongoose.connection.close()
+        }
+        const { MongoMemoryServer } = await import('mongodb-memory-server')
+        mongod = await MongoMemoryServer.create({
+            binary: {
+                version: "6.0.5" // version stable
+            }
+        });
+        uri = mongod.getUri()
         maConnexion = await mongoose.connect(uri)
+        
     })
 
     beforeEach(async () => {
