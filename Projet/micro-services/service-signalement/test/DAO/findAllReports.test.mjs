@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import {mongoose} from "mongoose";
 import { describe, it, before, beforeEach, after } from "node:test"
 
 import signalementDAO from "../../api/dao/signalementDAO.mjs"

@@ -1,25 +1,34 @@
+"use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import {mongoose} from "mongoose";
 import { describe, it, before, beforeEach, after } from "node:test"
 
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
 
 
+let mongod=null
+let maConnexion = null
+let uri = null
+
 describe("addReport DAO Tests", function () {
 
     before(async () => {
-        
         await mongoose.connection.close()
         const {MongoMemoryServer} = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create();
-        const uri = mongod.getUri();
+        mongod = await MongoMemoryServer.create({
+            binary: {
+                version: "6.0.5"
+            }
+        });
+        uri = mongod.getUri();
         maConnexion = await mongoose.connect(uri)
+        
     })
 
     beforeEach(async () => {
         /*await userDAO.removeAll()
         */
+
     })
 
     after(async () => {
@@ -39,6 +48,9 @@ describe("addReport DAO Tests", function () {
         } catch (err) {
             assert.equal(err, 'BD Inaccessible Error')
         }
+        maConnexion = await mongoose.connect(uri)
+        
+
 
         
     })
