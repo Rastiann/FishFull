@@ -5,7 +5,7 @@ import SignalementModel from '../model/signalementModel.mjs'
 
 // jsuis pas sur de quoi est required on non...
 const schemaSignalement = new mongoose.Schema({
-    date: { type: Date, default: Date.now },
+    date: { type: Date },
     mail: {
         type: String,
         validate: {
@@ -15,19 +15,19 @@ const schemaSignalement = new mongoose.Schema({
     },
     localisation: {
         latitude: {
-            type: Number,
+            type: mongoose.Decimal128,
             min: [-90, 'La latitude doit être >= -90'],
             max: [90, 'La latitude doit être <= 90']
         },
         longitude: {
-            type: Number,
+            type: mongoose.Decimal128,
             min: [-180, 'La longitude doit être >= -180'],
             max: [180, 'La longitude doit être <= 180']
         }
     },
     type: {
-        type: String
-        //enum : ['Pollution', 'température'...] C'est pour tout les types
+        type: String,
+        enum: ['Pollution', 'température', 'uhjhj']
     },
     description: { type: String }
 })
@@ -38,13 +38,14 @@ const signalementDAO = {
     addReport: async (mail, localisation, type, description) => {
         try {
             const signalementDoc = new Signalement({
+                date: Date.now(),
                 mail: mail,
                 localisation: localisation,
                 type: type,
                 description: description
             })
-            await signalementDoc.save()
-            return new SignalementModel(signalementDoc)
+            const resp = await signalementDoc.save()
+            return new SignalementModel(resp)
         } catch (e) {
             if (e.name == 'ValidationError') {
                 const first = Object.values(e.errors)[0]
@@ -102,7 +103,7 @@ const signalementDAO = {
             const result = await Signalement.deleteOne({ _id: id })
             return result.deletedCount == 1
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e

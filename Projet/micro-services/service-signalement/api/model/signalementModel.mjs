@@ -5,8 +5,8 @@ export default class SignalementModel {
         this.date = obj.date
         this.mail = obj.mail
         this.localisation = {
-            latitude: obj.localisation?.latitude,
-            longitude: obj.localisation?.longitude
+            latitude: parseFloat(obj.localisation.latitude.toString()),
+            longitude: parseFloat(obj.localisation.longitude.toString())
         }
         this.type = obj.type
         this.description = obj.description

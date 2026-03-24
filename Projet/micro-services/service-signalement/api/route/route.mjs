@@ -8,11 +8,11 @@ const router = express.Router()
 const checkPassword = (req, res, next) => {
     const password = req.params.password
 
-    if (typeof password == null) {
-        return res.status(400).send({ message: "Illegal Argument" })
-    }
+    // if (password == null) {
+    //     return res.status(400).send({ message: "Illegal Argument" })
+    // }
 
-    if (password !== "") { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
+    if (password !== "sdf") { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
         return res.status(400).send({ message: "Invalid password" })
     }
 
@@ -48,6 +48,16 @@ router
         } catch (e) {
             res.status(e.statusCode).send({
                 message: e.name
+            })
+        }
+    })
+    .post(checkPassword, async (req, res) => {
+        try {
+            const { mail, localisation, type, description } = req.body
+            res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
+        } catch (e) {
+            res.status(e.statusCode).send({
+                message: e.message
             })
         }
     })

@@ -2,7 +2,8 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 
-import { describe, it, before, beforeEach, after } from "node:test"
+import { describe, it, before, beforeEach, after, mock } from "node:test"
+import SignalementModel from '../../api/model/signalementModel.mjs';
 
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
 
@@ -24,8 +25,7 @@ describe("addReport DAO Tests", function () {
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
-        
+        maConnexion = await mongoose.connect(mongod.getUri())
     })
 
     beforeEach(async () => {
@@ -52,26 +52,30 @@ describe("addReport DAO Tests", function () {
             assert.equal(err.name, 'BD Inaccessible Error')
         }
         maConnexion = await mongoose.connect(uri)
-        
+
 
 
 
     })
 
     it("CT2 Ajout OK", async () => {
+        const fakeDate = new Date("2026-01-01T00:00:00.000Z")
+        mock.method(Date, 'now', () => fakeDate.getTime())
 
-        const obj = {
+        const obj = new SignalementModel({
+            date: fakeDate,       // ← date et non data
             mail: "alice@example.com",
-            localisation: { latitude: 90, longitude: 180 },
+            localisation: { latitude: 90.0, longitude: 180.0 },
             type: "Pollution",
             description: "la description"
-        }
+        })
 
-        const obj_dao = await signalementDAO.addReport(obj)
-        assert.equal(obj_dao, obj)
+        const obj_dao = await signalementDAO.addReport(obj.mail, obj.localisation, obj.type, obj.description)
+        mock.restoreAll()
 
-
+        assert.deepEqual(obj_dao, obj)  // ← deepEqual
     })
+
 
     it("CT3 mail invalide", async () => {
 
