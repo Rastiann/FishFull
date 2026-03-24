@@ -8,7 +8,7 @@ import signalementDAO from "../../api/dao/signalementDAO.mjs"
 
 let mongod
 let maConnexion
-
+let uri
 
 describe("addReport DAO Tests", function () {
 
@@ -18,8 +18,12 @@ describe("addReport DAO Tests", function () {
             await mongoose.connection.close()
         }
         const { MongoMemoryServer } = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create()         // ✅ sans let
-        const uri = mongod.getUri()
+        mongod = await MongoMemoryServer.create({
+            binary: {
+                version: "6.0.5" // version stable
+            }
+        });
+        uri = mongod.getUri()
         maConnexion = await mongoose.connect(uri)
         
     })
