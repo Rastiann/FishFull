@@ -4,8 +4,14 @@ import { IllegalArgumentException, BadFormatException, BdInacException } from '.
 import SignalementModel from '../model/signalementModel.mjs'
 
 
+const getNextId = async () => {
+    const last = await Signalement.findOne().sort({ _id: -1 }).select('_id')
+    return last ? last._id + 1 : 1
+}
+
 // jsuis pas sur de quoi est required on non...
 const schemaSignalement = new mongoose.Schema({
+    _id: { type: Number },
     date: { type: Date },
     mail: {
         type: String,
@@ -42,6 +48,7 @@ const schemaSignalement = new mongoose.Schema({
         type: String,
         enum: ['Pollution', 'température', 'uhjhj']
     },
+<<<<<<< HEAD
     description: { 
         type: String, 
         validate: {
@@ -53,6 +60,10 @@ const schemaSignalement = new mongoose.Schema({
         }
     }
 })
+=======
+    description: { type: String }
+}, { _id: false })
+>>>>>>> ec3d19c (test signalement DAO/ 100% pass)
 
 const Signalement = mongoose.model('signalements', schemaSignalement)
 
@@ -71,6 +82,7 @@ const signalementDAO = {
 
         try {
             const signalementDoc = new Signalement({
+                _id: await getNextId(),
                 date: Date.now(),
                 mail: mail,
                 localisation: localisation,
@@ -91,7 +103,7 @@ const signalementDAO = {
                 throw new BadFormatException("format invalide")
             }
 
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
+            if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('Bd inaccessible')
             }
             throw e
@@ -99,11 +111,16 @@ const signalementDAO = {
     },
 
     findAllReports: async () => {
+
         try {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
+<<<<<<< HEAD
             if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
+=======
+            if (e.name == "MongoNotConnectedError") {
+>>>>>>> ec3d19c (test signalement DAO/ 100% pass)
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -112,10 +129,14 @@ const signalementDAO = {
 
     removeAllReports: async () => {
         try {
-            await Signalement.deleteMany({})
-            return true
+            const resp = await Signalement.deleteMany({})
+            return resp.deletedCount
         } catch (e) {
+<<<<<<< HEAD
             if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
+=======
+            if (e.name == "MongoNotConnectedError") {
+>>>>>>> ec3d19c (test signalement DAO/ 100% pass)
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -136,7 +157,7 @@ const signalementDAO = {
             const result = await Signalement.deleteOne({ _id: id })
             return result.deletedCount === 1
         } catch (e) {
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
+            if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e

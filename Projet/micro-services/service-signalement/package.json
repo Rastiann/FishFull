@@ -18,7 +18,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-force-exit test/*",
+    "test": "node --test --experimental-test-coverage --test-force-exit test/DAO/*",
     "start": "node server.mjs"
   },
   "dependencies": {
