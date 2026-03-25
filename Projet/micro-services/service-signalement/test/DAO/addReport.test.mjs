@@ -60,6 +60,7 @@ describe("addReport DAO Tests", function () {
             type: "Pollution",
             description: "la description"
         })
+        
 
         const obj_dao = await signalementDAO.addReport(obj.mail, obj.localisation, obj.type, obj.description)
         mock.restoreAll()

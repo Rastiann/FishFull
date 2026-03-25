@@ -11,7 +11,7 @@ const schemaSignalement = new mongoose.Schema({
         type: String,
         validate: {
             validator: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-            message: "email invalide"
+            message: "format invalide"
         }
     },
     localisation: {
@@ -22,7 +22,7 @@ const schemaSignalement = new mongoose.Schema({
                     const val = parseFloat(v.toString())
                     return val >= -90.0 && val <= 90.0
                 },
-                message: 'La latitude doit être >= -90 et <= 90',
+                message: 'illegal argument',
                 require: true
             }
         },
@@ -33,7 +33,7 @@ const schemaSignalement = new mongoose.Schema({
                     const val = parseFloat(v.toString())
                     return val >= -180.0 && val <= 180.0
                 },
-                message: 'La longitude doit être >= -180 et <= 180',
+                message: 'illegal argument',
                 require: true
             }
         }
@@ -48,7 +48,7 @@ const schemaSignalement = new mongoose.Schema({
             validator: (v) => {
                 return !(v === undefined)
             },
-            message: 'La longitude doit être >= -180 et <= 180',
+            message: 'illegal argument',
             require: true
         }
     }
@@ -61,12 +61,12 @@ const signalementDAO = {
 
         if (mail === undefined || localisation === undefined || type === undefined || description === undefined) {
 
-            throw new BadFormatException("données invalides")
+            throw new BadFormatException("format invalide")
         }
 
         if (localisation.latitude === undefined || localisation.longitude === undefined) {
 
-            throw new BadFormatException("données invalides")
+            throw new BadFormatException("format invalide")
         }
 
         try {
@@ -84,11 +84,11 @@ const signalementDAO = {
                 const first = Object.values(e.errors)[0]
 
                 if (first.kind === "user defined" && first.path.includes('localisation')) {
-                    throw new IllegalArgumentException(first.message)
+                    throw new IllegalArgumentException("illegal argument")
                 }
 
-                // first.message ici c'est le nom du type attendue
-                throw new BadFormatException(first.message)
+                
+                throw new BadFormatException("format invalide")
             }
 
             if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
@@ -125,11 +125,11 @@ const signalementDAO = {
     removeReportById: async (id) => {
 
         if (!Number.isInteger(Number(id))) {
-            throw new BadFormatException("l'id doit être un Number")
+            throw new BadFormatException("format invalide")
         }
 
         if (Number(id) <= 0) {
-            throw new IllegalArgumentException("l'id doit être > 0")
+            throw new IllegalArgumentException("illegal argument")
         }
 
         try {

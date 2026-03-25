@@ -25,14 +25,12 @@ describe("get signalements Type Route Tests", function () {
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
-        
+        await mongoose.connect(uri)
     })
 
     after(async () => {
+        await mongoose.connection.close()
         await mongod.stop()
-        maConnexion.disconnect()
-
     })
 
     it("CT1  get /signalement/type", async ()=> {

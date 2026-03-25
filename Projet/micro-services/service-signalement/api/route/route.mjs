@@ -4,6 +4,8 @@ import signalementController from '../controller/signalementController.mjs'
 
 const router = express.Router()
 
+const PASSWORD = "secret-pass-sae-fish"
+
 // permet de verif pr toutes les routes juste en le mettant en param
 const checkPassword = (req, res, next) => {
     const password = req.params.password
@@ -12,12 +14,25 @@ const checkPassword = (req, res, next) => {
     //     return res.status(400).send({ message: "Illegal Argument" })
     // }
 
-    if (password !== "sdf") { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
+    if (password !== PASSWORD) { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
         return res.status(400).send({ message: "Invalid password" })
     }
 
     next()
 }
+
+router
+    .route('/')
+    .post(async (req, res) => {
+        try {
+            const { mail, localisation, type, description } = req.body
+            res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
+        } catch (e) {            
+            res.status(e.statusCode).send({
+                message: e.message
+            })
+        }
+    })
 
 router
     .route('/type')
@@ -51,16 +66,6 @@ router
             })
         }
     })
-    .post(checkPassword, async (req, res) => {
-        try {
-            const { mail, localisation, type, description } = req.body
-            res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
-        } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.message
-            })
-        }
-    })
 
 router
     .route('/:id/:password')
@@ -78,5 +83,8 @@ router
             })
         }
     })
+
+
+
 
 export default router

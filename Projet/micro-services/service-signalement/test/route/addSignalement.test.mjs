@@ -1,9 +1,11 @@
 "use strict"
-import { describe, it, before, beforeEach, after } from "node:test"
+import { describe, it, before, beforeEach, after, mock } from "node:test"
 import supertest from "supertest"
 import server from "../../server.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
+
+
 
 let mongod=null
 let maConnexion = null
@@ -12,8 +14,8 @@ const requestWithSupertest = supertest(server)
 
 describe("addSignalement Route Tests", function () {
 
-    before(async () => {
-
+     before(async () => {
+    
         if (mongoose.connection.readyState !== 0) {
             await mongoose.connection.close()
         }
@@ -24,15 +26,13 @@ describe("addSignalement Route Tests", function () {
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
-        
+        await mongoose.connect(uri)
     })
 
     after(async () => {
+        await mongoose.connection.close()
         await mongod.stop()
-        maConnexion.disconnect()
-        
-
+    
     })
 
     it("CT1 POST /signalement bd pas active", async ()=> {
@@ -49,7 +49,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,500)
@@ -58,7 +58,12 @@ describe("addSignalement Route Tests", function () {
 
     it("CT2 POST /signalement OK", async ()=> {
         
+
+        const fakeDate = new Date("2026-01-01T00:00:00.000Z")
+        mock.method(Date, 'now', () => fakeDate.getTime())
+
         const obj = {
+            date: "2026-01-01T00:00:00.000Z",
             mail: "alice@example.com",
                 localisation: {
                     latitude: 54.5,
@@ -68,11 +73,16 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
+        mock.restoreAll()
+
+        
+
         assert.equal(response.status,200)
         assert.deepEqual(response.body, obj)
+        
 
     });
 
@@ -88,7 +98,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -109,7 +119,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -129,7 +139,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -149,7 +159,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -169,7 +179,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -190,7 +200,7 @@ describe("addSignalement Route Tests", function () {
                 description: "la description"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -209,7 +219,7 @@ describe("addSignalement Route Tests", function () {
                 type: "Pollution"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -227,7 +237,7 @@ describe("addSignalement Route Tests", function () {
                 type: "Pollution"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)
@@ -245,7 +255,7 @@ describe("addSignalement Route Tests", function () {
                 type: "Pollution"
         }
 
-        const response = await requestWithSupertest.post("/fishfull/signalement")
+        const response = await requestWithSupertest.post("/")
             .set('Content-type', 'application/json')
             .send(obj)
         assert.equal(response.status,400)

@@ -16,7 +16,7 @@ const PASSWORD = "secret-pass-sae-fish"
 describe("get signalements Route Tests", function () {
 
     before(async () => {
-
+    
         if (mongoose.connection.readyState !== 0) {
             await mongoose.connection.close()
         }
@@ -27,14 +27,12 @@ describe("get signalements Route Tests", function () {
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
-        
+        await mongoose.connect(uri)
     })
-
+    
     after(async () => {
+        await mongoose.connection.close()
         await mongod.stop()
-        maConnexion.disconnect()
-
     })
 
     it("CT1 get /signalement/", async ()=> {

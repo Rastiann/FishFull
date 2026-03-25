@@ -16,7 +16,7 @@ const PASSWORD = "secret-pass-sae-fish"
 describe("deleteSignalementId Route Tests", function () {
 
     before(async () => {
-
+    
         if (mongoose.connection.readyState !== 0) {
             await mongoose.connection.close()
         }
@@ -27,16 +27,14 @@ describe("deleteSignalementId Route Tests", function () {
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
-        
+        await mongoose.connect(uri)
     })
 
     after(async () => {
+        await mongoose.connection.close()
         await mongod.stop()
-        maConnexion.disconnect()
-
     })
-
+    
     it("CT1 delete /signalement/1/microservicepasactive", async ()=> {
         
         //TODO
@@ -44,7 +42,7 @@ describe("deleteSignalementId Route Tests", function () {
 
     it("CT2 delete /signalement/1/password", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/1/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/1/${PASSWORD}`)
 
         assert.equal(response.status,200)
         
@@ -53,7 +51,7 @@ describe("deleteSignalementId Route Tests", function () {
 
     it("CT3 delete /signalement/67/password", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/67/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/67/${PASSWORD}`)
 
         assert.equal(response.status,404)
         assert.deepEqual(response.body,{message: "report not found"})
@@ -64,7 +62,7 @@ describe("deleteSignalementId Route Tests", function () {
 
     it("CT4 delete /signalement/0/password", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/0/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/0/${PASSWORD}`)
 
         assert.equal(response.status,400)
         assert.deepEqual(response.body,{message: "illegal argument"})
@@ -74,7 +72,7 @@ describe("deleteSignalementId Route Tests", function () {
 
     it("CT5 delete /signalement/test/password", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/test/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/test/${PASSWORD}`)
 
         assert.equal(response.status,400)
         assert.deepEqual(response.body,{message: "illegal argument"})
@@ -85,7 +83,7 @@ describe("deleteSignalementId Route Tests", function () {
     //Je sais pas si la route est appelée si y'a pas de password
     it("CT6 delete /signalement/1/", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/1/`)
+        const response = await requestWithSupertest.delete(`/1/`)
 
         assert.equal(response.status,400)
         assert.deepEqual(response.body,{message: "illegal argument"})
@@ -96,7 +94,7 @@ describe("deleteSignalementId Route Tests", function () {
 
     it("CT7 delete /signalement/1/bonjour", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/1/bonjour`)
+        const response = await requestWithSupertest.delete(`/1/bonjour`)
 
         assert.equal(response.status,400)
         assert.deepEqual(response.body,{message: "invalid password"})
@@ -108,7 +106,7 @@ describe("deleteSignalementId Route Tests", function () {
     it("CT8 delete /signalement/1/bdpasactive", async ()=> {
         
         await mongoose.connection.close()
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/1/bdpasactive`)
+        const response = await requestWithSupertest.delete(`/1/bdpasactive`)
 
         assert.equal(response.status,500)
         maConnexion = await mongoose.connect(uri)
