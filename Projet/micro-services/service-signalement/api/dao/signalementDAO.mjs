@@ -103,7 +103,7 @@ const signalementDAO = {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -115,7 +115,7 @@ const signalementDAO = {
             await Signalement.deleteMany({})
             return true
         } catch (e) {
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e

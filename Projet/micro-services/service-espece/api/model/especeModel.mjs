@@ -2,7 +2,9 @@
 
 export default class Espece {
 
-    static TYPES = ["Lieu", "Cladistique", "Distance"];
+    static get TYPES() {
+        return ["Lieu", "Cladistique", "Distance"]
+    }
 
     constructor(obj) {
         this.speciesid = obj.speciesid

@@ -21,9 +21,9 @@ const checkPassword = (req, res, next) => {
 
 router
     .route('/type')
-    .get(async (req, res) => {
+    .get((req, res) => {
         try {
-            res.status(200).send(await signalementController.findAllReportTypes())
+            res.status(200).send(signalementController.findAllReportTypes())
         } catch (e) {
             res.status(e.statusCode).send({
                 message: e.name
