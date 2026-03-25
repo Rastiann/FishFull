@@ -30,6 +30,7 @@
 **DT2** :
 
     DBconnection = true
+    date= "2026-01-01T00:00:00.000Z"
     mail = "alice@example.com"
     latitude = 90
     longitude = 180

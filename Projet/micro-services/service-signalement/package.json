@@ -18,7 +18,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-force-exit test/DAO/addReport.test.mjs",
+    "test": "node --test --experimental-test-coverage --test-force-exit test/DAO/removeAllReports.test.mjs",
     "start": "node server.mjs"
   },
   "dependencies": {

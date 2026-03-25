@@ -14,7 +14,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
 **oracle** : 
 
-    data = ["allReportTypes"]
+    data = ["Pollution", "Autre", "Espèce Inhabituelle", "Concentration Inhabituelle"]
 
 ### CT2 BD inactive
 

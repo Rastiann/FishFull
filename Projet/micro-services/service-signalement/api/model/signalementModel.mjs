@@ -1,6 +1,11 @@
 "use strict"
 
 export default class SignalementModel {
+
+    static get TYPES() {
+        return ["Pollution", "Autre", "Espèce Inhabituelle", "Concentration Inhabituelle"]
+    }
+
     constructor(obj) {
         this.date = obj.date
         this.mail = obj.mail

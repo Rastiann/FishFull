@@ -48,9 +48,9 @@ router
 
 router
     .route('/listfilter')
-    .get(async (req, res) => {
+    .get((req, res) => {
         try {
-            res.status(200).send(await especeController.findListFilters())
+            res.status(200).send(especeController.findListFilters())
         } catch (e) {
             res.status(e.statusCode).send({
                 message: e.name

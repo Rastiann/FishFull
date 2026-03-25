@@ -42,13 +42,33 @@ const schemaSignalement = new mongoose.Schema({
         type: String,
         enum: ['Pollution', 'température', 'uhjhj']
     },
-    description: { type: String }
+    description: { 
+        type: String, 
+        validate: {
+            validator: (v) => {
+                return !(v === undefined)
+            },
+            message: 'La longitude doit être >= -180 et <= 180',
+            require: true
+        }
+    }
 })
 
 const Signalement = mongoose.model('signalements', schemaSignalement)
 
 const signalementDAO = {
     addReport: async (mail, localisation, type, description) => {
+
+        if (mail === undefined || localisation === undefined || type === undefined || description === undefined) {
+
+            throw new BadFormatException("données invalides")
+        }
+
+        if (localisation.latitude === undefined || localisation.longitude === undefined) {
+
+            throw new BadFormatException("données invalides")
+        }
+
         try {
             const signalementDoc = new Signalement({
                 date: Date.now(),
@@ -83,7 +103,7 @@ const signalementDAO = {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -95,7 +115,7 @@ const signalementDAO = {
             await Signalement.deleteMany({})
             return true
         } catch (e) {
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
+            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e

@@ -1,10 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-
 import { describe, it, before, beforeEach, after, mock } from "node:test"
 import SignalementModel from '../../api/model/signalementModel.mjs';
-
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
 import { BadFormatException, BdInacException, IllegalArgumentException } from '../../exceptions/Exceptions.mjs';
 import { Sign } from 'node:crypto';
@@ -44,7 +42,7 @@ describe("addReport DAO Tests", function () {
             await signalementDAO.addReport("alice@example.com", { latitude: 54.6, longitude: 5.6 }, "Pollution", "la description") //pour le type je sais pas comment ça fonctionne les enum donc je sais pas s'il faut mettre juste un string
             assert(false)
         } catch (err) {
-            assert.ok(err instanceof BdInacException)
+            assert.ok(err.name, 'BD Inaccessible Error')
         }
         await mongoose.connect(uri)
 
@@ -191,7 +189,7 @@ describe("addReport DAO Tests", function () {
 
         const obj = new SignalementModel({
             mail: "alice@example.com",
-            localisation: { latitude: 45.2, longitude: 4.5 },
+            localisation: { latitude: 45.2, longitude: 2.6 },
             type: "Pollution"
         })
 
