@@ -1,6 +1,7 @@
 'use strict'
 
 
+
 //pour lire le .env
 import dotenv from 'dotenv'
 dotenv.config()
@@ -22,6 +23,8 @@ console.log(`env : ${env}`)
 
 let mongoServer
 
+
+
 if (env === 'TEST') {
     const { MongoMemoryServer } = await import('mongodb-memory-server')
     mongoServer = await MongoMemoryServer.create()
@@ -29,9 +32,11 @@ if (env === 'TEST') {
     await mongoose.connect(uri)
     console.log("Mongo on memory " + uri)
 } else {
+
     const { MongoMemoryServer } = await import('mongodb-memory-server')
-    mongoServer = await MongoMemoryServer.create()
-    /*mongoServer = await MongoMemoryServer.create({
+    // mongoServer = await MongoMemoryServer.create()
+
+    mongoServer = await MongoMemoryServer.create({
         instance: {
             dbPath: './database/mongodb-data',
             storageEngine: 'wiredTiger',
@@ -40,7 +45,7 @@ if (env === 'TEST') {
             ip: '127.0.0.1',
             dbName: process.env.MONGO_DB
         }
-    })*/
+    })
     const uri = mongoServer.getUri() + process.env.MONGO_DB
     await mongoose.connect(uri)
     console.log("Mongo persistent: " + uri)
