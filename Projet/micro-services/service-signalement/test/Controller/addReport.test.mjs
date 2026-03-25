@@ -63,6 +63,8 @@ describe("addReport Controller Tests", function () {
 
         const obj_dao = await signalementController.addReport(obj.mail,obj.localisation,obj.type,obj.description)
         mock.restoreAll()
+
+        console.log(obj_dao)
         
         assert.deepEqual(obj_dao, obj)
 
