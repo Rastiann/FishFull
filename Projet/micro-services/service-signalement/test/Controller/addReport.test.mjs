@@ -196,9 +196,6 @@ describe("addReport Controller Tests", function () {
 
         try{
             let res = await signalementController.addReport(obj.mail,obj.localisation,obj.type,obj.description)
-            console.log(res)
-            console.log("eeeeeeeeee")
-            
             assert(false)
         } catch(err){
             assert.equal(err.name, "Bad Format Error")
@@ -218,8 +215,6 @@ describe("addReport Controller Tests", function () {
 
         try{
             let res = await signalementController.addReport(obj.mail,obj.localisation,obj.type,obj.description)
-            console.log(res)
-            console.log("eeeeeeeeee")
             assert(false)
         } catch(err){
             assert.equal(err.name, "Bad Format Error")
@@ -239,7 +234,6 @@ describe("addReport Controller Tests", function () {
 
         try{
             await signalementController.addReport(obj.mail,obj.localisation,obj.type,obj.description)
-            console.log("eeeeeeeeee")
             assert(false)
         } catch(err){
             assert.equal(err.name, "Bad Format Error")

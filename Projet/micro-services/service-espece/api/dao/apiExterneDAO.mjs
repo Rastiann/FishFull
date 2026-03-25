@@ -1,6 +1,6 @@
 "use strict"
 import mongoose from 'mongoose'
-import { IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
+import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -61,8 +61,8 @@ const schemaEspece = new mongoose.Schema({
 })
 
 const schemaZoneGeo = new mongoose.Schema({
-    name: { type: String,
-
+    name: { 
+        type: String,
         validate: {
             validator: (v) => v.lenght > 0,
             message: "le nom ne peut pas être vide",
@@ -73,13 +73,15 @@ const schemaZoneGeo = new mongoose.Schema({
     children: { type: [String],
 
         validate: {
+            validator: (v) => !(v === undefined),
+            message: "il doit y avoir un tableau, même s'il est vide",
             require: true
         }
     }
 })
 
 const Espece = mongoose.model('especes', schemaEspece)
-const ZoneGeo = mongoose.model('zoneGeo', schemaZoneGeo)
+const ZoneGeo = mongoose.model('zonegeo', schemaZoneGeo)
 
 
 const apiExterneDAO = {
@@ -92,19 +94,63 @@ const apiExterneDAO = {
         //TODO
     },
 
-    getPoissonZone: async (latitude, longitude) => {
+    getPoissonZone: async (latitude, longitude, contactAPI = Contact.contactAPI) => {
         
         if (latitude === undefined || longitude === undefined) {
             
             throw new BadFormatException("format invalide")
         }
 
-        let url = "http://api.geonames.org/oceanJSON?lat="+ latitude +".0&lng="+ longitude +".0&radius=1&username=nomi"
+        if (typeof(parseFloat(latitude)) === NaN || typeof(parseFloat(longitude)) === NaN) {
+            
+            throw new BadFormatException("format invalide")
+        }
 
-        let res = await fetch(url)
+        if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+    
+            throw new IllegalArgumentException("Illegal Argument Error")
+        }
 
-        return res
+        let url = "http://api.geonames.org/oceanJSON?lat="+ latitude.toString() +".0&lng="+ longitude.toString() +".0&radius=1&username=nomi"
+        
+        try {
+
+            let res = await contactAPI(url)
+            
+            let name = res.ocean.name
+
+            if (name === undefined) {
+                throw new ApiInacException("PB API")
+            }
+
+            return name
+        }
+        catch(err) {
+
+            if (err.name === "API Inaccessible") {
+
+                throw new ApiInacException("PB API")
+            }
+            else if (err.name === "TypeError") {
+
+                throw new ApiInacException("PB API")
+            }
+        }
     }
 }
+
+const Contact = {contactAPI: async(url) => {
+
+    const reponse = await fetch(url)
+
+    if (!reponse.ok) {
+        throw new ApiInacException("PB API");
+    }
+
+    const res = await reponse.json()
+
+    return res
+}}
+
 
 export default apiExterneDAO

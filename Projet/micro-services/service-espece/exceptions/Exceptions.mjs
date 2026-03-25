@@ -29,3 +29,11 @@ export class ZoneNotRegisteredException extends Error {
         this.statusCode = 404
     }
 }
+
+export class ApiInacException extends Error {
+    constructor(message) {
+        super(message)
+        this.name = "API Inaccessible"
+        this.statusCode = 500
+    }
+}
