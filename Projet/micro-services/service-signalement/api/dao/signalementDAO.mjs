@@ -48,9 +48,8 @@ const schemaSignalement = new mongoose.Schema({
         type: String,
         enum: ['Pollution', 'température', 'uhjhj']
     },
-<<<<<<< HEAD
-    description: { 
-        type: String, 
+    description: {
+        type: String,
         validate: {
             validator: (v) => {
                 return !(v === undefined)
@@ -58,12 +57,9 @@ const schemaSignalement = new mongoose.Schema({
             message: 'illegal argument',
             require: true
         }
-    }
-})
-=======
-    description: { type: String }
+    },
 }, { _id: false })
->>>>>>> ec3d19c (test signalement DAO/ 100% pass)
+
 
 const Signalement = mongoose.model('signalements', schemaSignalement)
 
@@ -99,7 +95,7 @@ const signalementDAO = {
                     throw new IllegalArgumentException("illegal argument")
                 }
 
-                
+
                 throw new BadFormatException("format invalide")
             }
 
@@ -116,11 +112,7 @@ const signalementDAO = {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
-<<<<<<< HEAD
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
-=======
             if (e.name == "MongoNotConnectedError") {
->>>>>>> ec3d19c (test signalement DAO/ 100% pass)
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -132,11 +124,7 @@ const signalementDAO = {
             const resp = await Signalement.deleteMany({})
             return resp.deletedCount
         } catch (e) {
-<<<<<<< HEAD
-            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
-=======
             if (e.name == "MongoNotConnectedError") {
->>>>>>> ec3d19c (test signalement DAO/ 100% pass)
                 throw new BdInacException('BD inaccessible')
             }
             throw e
