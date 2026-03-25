@@ -1,5 +1,8 @@
 "use strict"
-
+import mongoose from 'mongoose'
+import { IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
+import EspeceModel from '../model/especeModel.mjs'
+import ZoneGeoModel from '../model/zoneGeoModel.mjs'
 
 const especeDAO = {
 
