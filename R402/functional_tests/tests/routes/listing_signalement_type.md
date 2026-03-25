@@ -16,7 +16,7 @@
 
 **Oracle** : 
 
-    data = ["Pollution", "Poisson mort", "Espèce invasive"]
+    data = ["Pollution", "Autre", "Espèce Inhabituelle", "Concentration Inhabituelle"]
     status = 200
 
 
