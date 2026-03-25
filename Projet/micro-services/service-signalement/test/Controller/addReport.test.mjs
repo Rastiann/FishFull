@@ -7,7 +7,6 @@ import SignalementModel from '../../api/model/signalementModel.mjs';
 
 
 let mongod
-let maConnexion
 let uri
 
 describe("addReport Controller Tests", function () {
@@ -20,11 +19,11 @@ describe("addReport Controller Tests", function () {
         const { MongoMemoryServer } = await import('mongodb-memory-server')
         mongod = await MongoMemoryServer.create({
             binary: {
-                version: "6.0.5" // version stable
+                version: "6.0.5"
             }
         });
         uri = mongod.getUri()
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
         
     })
 
@@ -45,7 +44,9 @@ describe("addReport Controller Tests", function () {
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
         }
-        maConnexion = await mongoose.connect(uri)
+        finally {
+            await mongoose.connect(uri)
+        }
     })
 
     it("CT2 Ajout OK", async () => {
@@ -63,8 +64,6 @@ describe("addReport Controller Tests", function () {
 
         const obj_dao = await signalementController.addReport(obj.mail,obj.localisation,obj.type,obj.description)
         mock.restoreAll()
-
-        console.log(obj_dao)
         
         assert.deepEqual(obj_dao, obj)
 

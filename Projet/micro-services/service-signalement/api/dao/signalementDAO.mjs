@@ -46,7 +46,7 @@ const schemaSignalement = new mongoose.Schema({
     },
     type: {
         type: String,
-        enum: ['Pollution', 'température', 'uhjhj']
+        enum: SignalementModel.TYPES
     },
     description: {
         type: String,

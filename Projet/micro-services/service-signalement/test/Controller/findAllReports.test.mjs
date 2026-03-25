@@ -56,5 +56,8 @@ describe("findAllRepors Controller Tests", function () {
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
         }
+        finally {
+            await mongoose.connect(uri)
+        }
     })
 })
