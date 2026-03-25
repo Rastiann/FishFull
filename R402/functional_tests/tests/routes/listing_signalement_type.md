@@ -7,7 +7,7 @@
 
 ## get /signalement/type
 
-### CT1 get /signalement/type
+### CT1 get /signalement/type 
 
 **DT1** : 
 
@@ -22,7 +22,7 @@
 
 ---
 
-### CT2 get /signalement/type
+### CT2 get /signalement/type pas besoin de bd pour ce test car on a notre enumeration en local
 
 **DT2** :
 
@@ -33,7 +33,7 @@
 
     status = 500
 
-### CT3 get /signalement/type
+### CT3 get /signalement/type TEST PROXY
 
 **DT3** :
 

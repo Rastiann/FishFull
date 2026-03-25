@@ -12,7 +12,7 @@
 **DT** :
 
     BDconnection = false
-    options = [43.0,5.0,1]
+    options = ["Chordata""]
 
 **Oracle** :
 
@@ -37,7 +37,7 @@
 **DT** :
 
     BDconnection = true
-    options = [Chordata]
+    options = ["Chordata"]
 
 **Oracle** :
 
