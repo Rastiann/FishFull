@@ -1,5 +1,7 @@
 "use strict"
+import { BadFormatException } from '../../../service-signalement/exceptions/Exceptions.mjs'
 import especeDAO from '../dao/especeDAO.mjs'
+import especeModel from '../model/especeModel.mjs'
 
 const especeController = {
     // statistiques
@@ -12,9 +14,21 @@ const especeController = {
     findAllSpecies: async () => await especeDAO.findAllSpecies(),
     findSpeciesById: async (id) => await especeDAO.findSpeciesById(id),
     findSingleFilter: async (type, options) => {
-        //TODO() y a de la logique
+        switch(type) {
+            case "Lieu":
+                await especeDAO.findFilterLieu(options)
+                return
+            case "Cladistique":
+                await especeDAO.findFilterCladistique(options)
+                return
+            case "Distance":
+                await especeDAO.findFilterDistance(options)
+                return
+            default:
+                throw new BadFormatException('Format Invalide')
+        }
     },
-    findListFilters: async () => await especeDAO.findListFilters(), //pas d'await il va chercher la liste dans le modèle
+    findListFilters: () => { return especeModel.TYPES },
 
 }
 

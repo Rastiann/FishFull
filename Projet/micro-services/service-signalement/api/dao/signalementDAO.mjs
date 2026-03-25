@@ -3,6 +3,7 @@ import mongoose from 'mongoose'
 import { IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import SignalementModel from '../model/signalementModel.mjs'
 
+
 // jsuis pas sur de quoi est required on non...
 const schemaSignalement = new mongoose.Schema({
     date: { type: Date },
@@ -16,13 +17,25 @@ const schemaSignalement = new mongoose.Schema({
     localisation: {
         latitude: {
             type: mongoose.Decimal128,
-            min: [-90, 'La latitude doit être >= -90'],
-            max: [90, 'La latitude doit être <= 90']
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -90.0 && val <= 90.0
+                },
+                message: 'La latitude doit être >= -90 et <= 90',
+                require: true
+            }
         },
         longitude: {
             type: mongoose.Decimal128,
-            min: [-180, 'La longitude doit être >= -180'],
-            max: [180, 'La longitude doit être <= 180']
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -180.0 && val <= 180.0
+                },
+                message: 'La longitude doit être >= -180 et <= 180',
+                require: true
+            }
         }
     },
     type: {
@@ -47,10 +60,10 @@ const signalementDAO = {
             const resp = await signalementDoc.save()
             return new SignalementModel(resp)
         } catch (e) {
-            if (e.name == 'ValidationError') {
+            if (e.name === 'ValidationError') {
                 const first = Object.values(e.errors)[0]
 
-                if (first.kind == "min" || first.kind == "max") {
+                if (first.kind === "user defined" && first.path.includes('localisation')) {
                     throw new IllegalArgumentException(first.message)
                 }
 
@@ -58,7 +71,7 @@ const signalementDAO = {
                 throw new BadFormatException(first.message)
             }
 
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
                 throw new BdInacException('Bd inaccessible')
             }
             throw e
@@ -70,7 +83,7 @@ const signalementDAO = {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -82,7 +95,7 @@ const signalementDAO = {
             await Signalement.deleteMany({})
             return true
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -101,9 +114,9 @@ const signalementDAO = {
 
         try {
             const result = await Signalement.deleteOne({ _id: id })
-            return result.deletedCount == 1
+            return result.deletedCount === 1
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e

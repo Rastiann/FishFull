@@ -1,6 +1,9 @@
 "use strict"
 
 export default class Espece {
+
+    static TYPES = ["Lieu", "Cladistique", "Distance"];
+
     constructor(obj) {
         this.speciesid = obj.speciesid
         this.scientificName = obj.scientificName
