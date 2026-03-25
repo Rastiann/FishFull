@@ -43,8 +43,9 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'BD Inaccessible Error')
+        } finally {
+            await mongoose.connect(uri)
         }
-        await mongoose.connect(uri)
 
     })
 
