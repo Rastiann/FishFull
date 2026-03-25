@@ -52,6 +52,9 @@ describe("findAllRepors DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
+        } finally {
+            await mongoose.connect(uri)
         }
+        
     })
 })

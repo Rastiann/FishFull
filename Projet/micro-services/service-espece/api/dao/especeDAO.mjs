@@ -65,9 +65,12 @@ const especeDAO = {
     },
 
     findAllSpecies: async () => {
+        
+        const especes = mongoose.connection.collection('especes') 
+        
         try {
-            const zones = zoneGeo.find({})
-            return zones.map(zone => new ZoneGeoModel(zone))
+            const species = especes.find({})
+            return species.map(espece => new EspeceModel(espece))
         } catch (e) {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
