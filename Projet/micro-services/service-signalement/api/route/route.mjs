@@ -10,12 +10,14 @@ const PASSWORD = "secret-pass-sae-fish"
 const checkPassword = (req, res, next) => {
     const password = req.params.password
 
-    // if (password == null) {
-    //     return res.status(400).send({ message: "Illegal Argument" })
-    // }
+    console.log(req.params)
+
+    if (!req.params) {
+        return res.status(400).send({ message: "illegal argument" })
+    }
 
     if (password !== PASSWORD) { //METTRE LE BON MDP UNE FOIS MIS DANS LE CODE
-        return res.status(400).send({ message: "Invalid password" })
+        return res.status(400).send({ message: "invalid password" })
     }
 
     next()
@@ -41,7 +43,7 @@ router
             res.status(200).send(signalementController.findAllReportTypes())
         } catch (e) {
             res.status(e.statusCode).send({
-                message: e.name
+                message: e.message
             })
         }
     })
@@ -53,7 +55,7 @@ router
             res.status(200).send(await signalementController.findAllReports())
         } catch (e) {
             res.status(e.statusCode).send({
-                message: e.name
+                message: e.message
             })
         }
     })
@@ -62,7 +64,7 @@ router
             res.status(200).send(await signalementController.removeAllReports())
         } catch (e) {
             res.status(e.statusCode).send({
-                message: e.name
+                message: e.message
             })
         }
     })
@@ -75,11 +77,11 @@ router
             if (resp) {
                 res.status(200).send(resp)
             } else {
-                res.status(404).send({ message: "id not found" })
+                res.status(404).send({ message: "report not found" })
             }
         } catch (e) {
             res.status(e.statusCode).send({
-                message: e.name
+                message: e.message
             })
         }
     })

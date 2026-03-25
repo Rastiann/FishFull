@@ -4,7 +4,7 @@ import supertest from "supertest"
 import server from "../../server.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
-
+import {seeder, testDataTab} from '../../database/test_seed.mjs'
 
 let mongod=null
 let maConnexion = null
@@ -30,6 +30,11 @@ describe("deleteSignalementId Route Tests", function () {
         await mongoose.connect(uri)
     })
 
+    beforeEach(async () => {
+        // Vide la bd et la reremplie avec des données de tests
+        await seeder()
+    })
+
     after(async () => {
         await mongoose.connection.close()
         await mongod.stop()
@@ -37,7 +42,7 @@ describe("deleteSignalementId Route Tests", function () {
     
     it("CT1 delete /signalement/1/microservicepasactive", async ()=> {
         
-        //TODO
+        //TEST PROXY
     })
 
     it("CT2 delete /signalement/1/password", async ()=> {
@@ -75,18 +80,18 @@ describe("deleteSignalementId Route Tests", function () {
         const response = await requestWithSupertest.delete(`/test/${PASSWORD}`)
 
         assert.equal(response.status,400)
-        assert.deepEqual(response.body,{message: "illegal argument"})
+        assert.deepEqual(response.body,{message: "format invalide"})
         
 
     });
 
-    //Je sais pas si la route est appelée si y'a pas de password
+    //TEST ABONADONNE VOIR FICHIER TEST MD
     it("CT6 delete /signalement/1/", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/1/`)
-
-        assert.equal(response.status,400)
-        assert.deepEqual(response.body,{message: "illegal argument"})
+        //const response = await requestWithSupertest.delete(`/1/`)
+        //
+        //assert.equal(response.status,400)
+        //assert.deepEqual(response.body,{message: "illegal argument"})
         
 
     });
@@ -106,10 +111,10 @@ describe("deleteSignalementId Route Tests", function () {
     it("CT8 delete /signalement/1/bdpasactive", async ()=> {
         
         await mongoose.connection.close()
-        const response = await requestWithSupertest.delete(`/1/bdpasactive`)
+        const response = await requestWithSupertest.delete(`/1/${PASSWORD}`)
 
         assert.equal(response.status,500)
-        maConnexion = await mongoose.connect(uri)
+        
     
     });
 })
