@@ -21,3 +21,11 @@ export class IllegalArgumentException extends Error {
         this.statusCode = 400
     }
 }
+
+export class ZoneNotRegisteredException extends Error {
+    constructor(message) {
+        super(message)
+        this.name = "Zone Not Found"
+        this.statusCode = 404
+    }
+}

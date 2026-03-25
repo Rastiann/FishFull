@@ -5,7 +5,7 @@ import especeModel from '../model/especeModel.mjs'
 
 const especeController = {
     // statistiques
-    findStatByZone: async (zone, dates = [new Date().getFullYear(), new Date().getFullYear()]) => await especeDAO.findStatByZone(zone, dates),
+    findStatByZone: async (zone, dates = [new Date().getFullYear(), new Date().getFullYear()]) => await especeDAO.findStatsByZone(zone, dates),
 
     // zonegeo
     findZoneGeo: async () => especeDAO.findZoneGeo(),
