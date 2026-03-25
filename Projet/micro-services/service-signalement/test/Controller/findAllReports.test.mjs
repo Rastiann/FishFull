@@ -2,59 +2,48 @@ import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after } from "node:test"
 
-import signalementDAO from "../../api/dao/signalementDAO.mjs"
+import signalementController from "../../api/controller/signalementController.mjs"
+import {seeder, testDataTab} from '../../database/test_seed.mjs'
+import SignalementModel from '../../api/model/signalementModel.mjs';
 
+let mongod
+let uri
 
-describe("findAllRepors DAO Tests", function () {
+describe("findAllRepors Controller Tests", function () {
 
     before(async () => {
         
-        await mongoose.connection.close()
-        const {MongoMemoryServer} = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create();
-        const uri = mongod.getUri();
-        maConnexion = await mongoose.connect(uri)
+        if (mongoose.connection.readyState !== 0) {
+                    await mongoose.connection.close()
+        }
+        const { MongoMemoryServer } = await import('mongodb-memory-server')
+        mongod = await MongoMemoryServer.create({
+            binary: {
+                version: "6.0.5"
+            }
+        });
+        uri = mongod.getUri()
+        await mongoose.connect(uri)
     })
 
     beforeEach(async () => {
-        /*await userDAO.removeAll()
-        */
+        // Vide la bd et la reremplie avec des données de tests
+        await seeder()
     })
 
     after(async () => {
+        await mongoose.connection.close()
         await mongod.stop()
-        maConnexion.disconnect()
         
     })
 
     it("CT1 All reports with an active bd", async () => {
         
-        //TEMPORAIRE 
-        const reports = [
-            {
-              "mail": "alice@example.com",
-              "localisation": { "latitude": 48.8566, "longitude": 2.3522 },
-              "type": "Pollution",
-              "description": "Eau trouble avec présence de déchets plastiques"
-            },
-            {
-              "mail": "bob@example.com",
-              "localisation": { "latitude": 43.2965, "longitude": 5.3698 },
-              "type": "Poisson mort",
-              "description": "Plusieurs poissons morts observés près du port"
-            },
-            {
-              "mail": "charlie@example.com",
-              "localisation": { "latitude": 45.7640, "longitude": 4.8357 },
-              "type": "Espèce invasive",
-              "description": "Observation d'une espèce inhabituelle"
-            }
-        ]
+        const reports = []
+        testDataTab.map(sign => {reports.push(new SignalementModel(sign))})
 
-        const res = await signalementDAO.findAllReports()
+        const res = await signalementController.findAllReports()
         assert.deepEqual(res, reports)
-
-    
         
     })
 
@@ -62,14 +51,10 @@ describe("findAllRepors DAO Tests", function () {
 
         await mongoose.connection.close()
         try {
-            await signalementDAO.findAllReports()
+            await signalementController.findAllReports()
             assert(false)
         } catch (err) {
-            assert.equal(err, 'BD Inaccessible Error')
+            assert.equal(err.name, 'BD Inaccessible Error')
         }
-
-
     })
-
-
 })

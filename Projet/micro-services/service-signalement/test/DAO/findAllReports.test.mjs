@@ -3,7 +3,7 @@ import assert from "node:assert"
 import { describe, it, before, beforeEach, after } from "node:test"
 
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
-import seeder from '../../database/test_seed.mjs'
+import {seeder, testDataTab} from '../../database/test_seed.mjs'
 import SignalementModel from '../../api/model/signalementModel.mjs';
 
 let mongod
@@ -38,30 +38,8 @@ describe("findAllRepors DAO Tests", function () {
 
     it("CT1 All reports with an active bd", async () => {
 
-        //TEMPORAIRE 
-        const reports = [
-            new SignalementModel({
-                date: new Date("2026-01-01T00:00:00.000Z"),
-                mail: "alice@example.com",
-                localisation: { latitude: 48.8566, longitude: 2.3522 },
-                type: "Pollution",
-                description: "Eau trouble avec présence de déchets plastiques"
-            }),
-            new SignalementModel({
-                date: new Date("2026-01-01T00:00:00.000Z"),
-                mail: "bob@example.com",
-                localisation: { latitude: 43.2965, longitude: 5.3698 },
-                type: "Poisson mort",
-                description: "Plusieurs poissons morts observés près du port"
-            }),
-            new SignalementModel({
-                date: new Date("2026-01-01T00:00:00.000Z"),
-                mail: "charlie@example.com",
-                localisation: { latitude: 45.7640, longitude: 4.8357 },
-                type: "Espèce invasive",
-                description: "Observation d'une espèce inhabituelle"
-            })
-        ]
+        const reports = []
+        testDataTab.map(sign => {reports.push(new SignalementModel(sign))})
 
         const res = await signalementDAO.findAllReports()
         assert.deepEqual(res, reports)
@@ -76,7 +54,5 @@ describe("findAllRepors DAO Tests", function () {
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
         }
-
     })
-
 })
