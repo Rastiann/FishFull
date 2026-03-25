@@ -60,10 +60,10 @@ const signalementDAO = {
             const resp = await signalementDoc.save()
             return new SignalementModel(resp)
         } catch (e) {
-            if (e.name == 'ValidationError') {
+            if (e.name === 'ValidationError') {
                 const first = Object.values(e.errors)[0]
 
-                if (first.kind == "user defined" && first.path.includes('localisation')) {
+                if (first.kind === "user defined" && first.path.includes('localisation')) {
                     throw new IllegalArgumentException(first.message)
                 }
 
@@ -71,7 +71,7 @@ const signalementDAO = {
                 throw new BadFormatException(first.message)
             }
 
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
                 throw new BdInacException('Bd inaccessible')
             }
             throw e
@@ -83,7 +83,7 @@ const signalementDAO = {
             const reports = await Signalement.find()
             return reports.map(report => new SignalementModel(report))
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -95,7 +95,7 @@ const signalementDAO = {
             await Signalement.deleteMany({})
             return true
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
@@ -114,9 +114,9 @@ const signalementDAO = {
 
         try {
             const result = await Signalement.deleteOne({ _id: id })
-            return result.deletedCount == 1
+            return result.deletedCount === 1
         } catch (e) {
-            if (e.name == "MongoNetworkError" || e.name == "MongoServerSelectionError" || e.name == "MongoNotConnectedError") {
+            if (e.name === "MongoNetworkError" || e.name === "MongoServerSelectionError" || e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
             throw e
