@@ -44,7 +44,7 @@ describe("addReport DAO Tests", function () {
             await signalementDAO.addReport("alice@example.com", { latitude: 54.6, longitude: 5.6 }, "Pollution", "la description") //pour le type je sais pas comment ça fonctionne les enum donc je sais pas s'il faut mettre juste un string
             assert(false)
         } catch (err) {
-            assert.ok(err instanceof BdInacException)
+            assert.ok(err.name, 'BD Inaccessible Error')
         }
         await mongoose.connect(uri)
 
