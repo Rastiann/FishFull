@@ -7,7 +7,7 @@
 
 ## findAllSpecies : async ()
 
-### CT1 All reports with an active bd
+### CT1 All reports bd active
 
 
 **DT** :
@@ -16,11 +16,11 @@
 
 **Oracle** :
 
-    data = ["salar", "morhua", "thynnus", "labrax", "lucius", "scombrus", "lalandi", "encrasicolus"]
+    data = testDataTab
 
 ---    
 
-### CT2 get /signalements/secret-pass-sae-fish
+### CT2 All reports bd pas active
 
 **DT** :
 

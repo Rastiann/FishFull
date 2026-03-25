@@ -1,6 +1,6 @@
 ## delete /signalement/:id/:password
 
-### CT1 delete /signalement/1/microservicepasactive
+### CT1 delete /signalement/1/microservicepasactive TEST PROXY
 
 **DT1** :
 
@@ -75,7 +75,7 @@
 
 
 
-### CT6 delete /signalement/1/
+### CT6 delete /signalement/1/ TEST IMPOSSIBLE CAR SI ON NE MET PAS DE PASSWORD C'EST LA ROUTE /signalement/:password QUI EST APPELLE DONC ON RETIRE CE TEST
 
 **DT6** :
 

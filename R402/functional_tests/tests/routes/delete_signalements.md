@@ -1,15 +1,15 @@
 # Données de tests
 
-Les données de tests utilisées seront tirées du fichier dataTests.txt .
+Les données de tests utilisées seront tirées du fichier dataTests.txt.
 Dans le reste du document, ce jeu de données sera nommé dataTests afin faciliter la représentation de l'accès à celle-ci.
 
 ## DELETE /signalement/:password
 
-### CT1 DELETE /signalement/secret-pass-sae-fish
+### CT1 DELETE /signalement/secret-pass-sae-fish TEST PROXY DONC RETIRE
 
 **DT1** : 
 
-    MicroserviceConnection = False
+    MicroserviceConnection = False 
     BDconnection = true
     password = secret-pass-sae-fish
 
@@ -42,7 +42,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
     status = 400
     message = Error('invalid password')
 
-### CT4 DELETE /signalement
+### CT4 DELETE /signalement SI PAS DE PASSWORD ALORS ROUTE DELETE /signalement/ PAS APPELE DONC PAS DE TEST
 
 **DT4** : 
 

@@ -8,7 +8,7 @@
 ## get /signalements/:password
 
 
-### CT1 get/signalements/
+### CT1 get/signalements/ ROUTE PAS APPELEE CAR CHAMP PASSWORD VIDE
 
 **DT1** :
 
@@ -65,7 +65,7 @@
 
     status = 500
 
-### CT5 get /signalements/errorms
+### CT5 get /signalements/errorms TEST PROXY
 
 **DT4** : 
 
