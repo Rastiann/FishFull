@@ -2,65 +2,34 @@
 import { describe, it, before, beforeEach, after } from "node:test"
 import supertest from "supertest"
 import server from "../../server.mjs"
-import mongoose from "mongoose";
 import assert from "node:assert";
+import signalementModel from "../../api/model/signalementModel.mjs"
 
-
-let mongod=null
-let maConnexion = null
-let uri
 const requestWithSupertest = supertest(server)
 
 describe("get signalements Type Route Tests", function () {
 
-    before(async () => {
-
-        if (mongoose.connection.readyState !== 0) {
-            await mongoose.connection.close()
-        }
-        const { MongoMemoryServer } = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create({
-            binary: {
-                version: "6.0.5" // version stable
-            }
-        });
-        uri = mongod.getUri()
-        await mongoose.connect(uri)
-    })
-
-    after(async () => {
-        await mongoose.connection.close()
-        await mongod.stop()
-    })
-
     it("CT1  get /signalement/type", async ()=> {
         
-        const response = await requestWithSupertest.get("/fishfull/signalement/type")
+        const response = await requestWithSupertest.get("/type")
         
-
-        data = ["Pollution", "Autre", "Espece Inhabituelle", "Concentration Inhabituelle"]
+        const data = signalementModel.TYPES
 
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, data)
 
     })
 
-    it("CT2 get /signalement/type bd pas active", async ()=> {
+    it("CT2 get /type bd pas active", async ()=> {
         
-
-        const response = await requestWithSupertest.get(`/fishfull/signalement/type`)
-
-        assert.equal(response.status,500)
+        //pas besoin de bd pour ce test car on a notre enumeration en local
         
-        maConnexion = await mongoose.connect(uri)
-
-
     });
 
      it("CT3 get /signalement/type micro service pas actif", async ()=> {
         
 
-        //TODO
+        //TEST PROXY
 
 
     });

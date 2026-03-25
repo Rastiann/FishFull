@@ -2,9 +2,9 @@ import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after } from "node:test"
 
-import signalementModel from "../../api/model/signalementModel.mjs"
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
-import seeder from '../../database/test_seed.mjs'
+import { seeder } from '../../database/test_seed.mjs'
+
 
 
 let mongod

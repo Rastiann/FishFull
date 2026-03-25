@@ -4,7 +4,7 @@ import supertest from "supertest"
 import server from "../../server.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
-
+import {seeder, testDataTab} from '../../database/test_seed.mjs'
 
 let mongod=null
 let maConnexion = null
@@ -30,6 +30,11 @@ describe("deleteSignalements Route Tests", function () {
         await mongoose.connect(uri)
     })
 
+    beforeEach(async () => {
+        // Vide la bd et la reremplie avec des données de tests
+        await seeder()
+    })
+
     after(async () => {
         await mongoose.connection.close()
         await mongod.stop()
@@ -37,12 +42,12 @@ describe("deleteSignalements Route Tests", function () {
 
     it("CT1 delete /signalement/password  microservice pas actif", async ()=> {
         
-        //TODO
+        //TEST PROXY
     })
 
     it("CT2 delete /signalement/password", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/${PASSWORD}`)
 
         assert.equal(response.status,200)
         
@@ -51,7 +56,7 @@ describe("deleteSignalements Route Tests", function () {
 
     it("CT3 delete /signalement/salutjexistepas", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/salutjexistepas`)
+        const response = await requestWithSupertest.delete(`/salutjexistepas`)
 
         assert.equal(response.status,400)
         assert.deepEqual(response.body,{message: "invalid password"})
@@ -62,10 +67,12 @@ describe("deleteSignalements Route Tests", function () {
 
     it("CT4 delete /signalement/", async ()=> {
         
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/`)
+        //SI PAS DE PASSWORD ALORS ROUTE DELETE /signalement/ PAS APPELE DONC PAS DE TEST
 
-        assert.equal(response.status,400)
-        assert.deepEqual(response.body,{message: "illegal argument"})
+        //const response = await requestWithSupertest.delete(`/`)
+        //
+        //assert.equal(response.status,400)
+        //assert.deepEqual(response.body,{message: "illegal argument"})
         
 
     });
@@ -74,7 +81,7 @@ describe("deleteSignalements Route Tests", function () {
         
         await mongoose.connection.close()
 
-        const response = await requestWithSupertest.delete(`/fishfull/signalement/${PASSWORD}`)
+        const response = await requestWithSupertest.delete(`/${PASSWORD}`)
 
         assert.equal(response.status,500)
 

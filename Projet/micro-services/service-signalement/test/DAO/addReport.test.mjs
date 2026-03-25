@@ -1,11 +1,9 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, beforeEach, after, mock } from "node:test"
+import { describe, it, before, after, mock } from "node:test"
 import SignalementModel from '../../api/model/signalementModel.mjs';
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
-import { BadFormatException, BdInacException, IllegalArgumentException } from '../../exceptions/Exceptions.mjs';
-import { Sign } from 'node:crypto';
 
 let mongod
 let uri
@@ -21,7 +19,7 @@ describe("addReport DAO Tests", function () {
         const { MongoMemoryServer } = await import('mongodb-memory-server')
         mongod = await MongoMemoryServer.create({
             binary: {
-                version: "6.0.5" // version stable
+                version: "6.0.5"
             }
         });
         uri = mongod.getUri()
@@ -61,7 +59,7 @@ describe("addReport DAO Tests", function () {
             type: "Pollution",
             description: "la description"
         })
-        
+
 
         const obj_dao = await signalementDAO.addReport(obj.mail, obj.localisation, obj.type, obj.description)
         mock.restoreAll()

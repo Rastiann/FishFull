@@ -1,9 +1,8 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after } from "node:test"
-import { BadFormatException, BdInacException, IllegalArgumentException } from '../../exceptions/Exceptions.mjs';
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
-import {seeder, testDataTab} from '../../database/test_seed.mjs'
+import { seeder, testDataTab } from '../../database/test_seed.mjs'
 import SignalementModel from '../../api/model/signalementModel.mjs';
 
 let mongod
@@ -39,7 +38,7 @@ describe("findAllRepors DAO Tests", function () {
     it("CT1 All reports with an active bd", async () => {
 
         const reports = []
-        testDataTab.map(sign => {reports.push(new SignalementModel(sign))})
+        testDataTab.map(sign => { reports.push(new SignalementModel(sign)) })
 
         const res = await signalementDAO.findAllReports()
         assert.deepEqual(res, reports)

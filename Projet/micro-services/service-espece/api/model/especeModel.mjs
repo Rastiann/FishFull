@@ -17,8 +17,8 @@ export default class Espece {
         this.genus = obj.genus
         this.species = obj.species
         this.coordonate = {
-            decimalLatitude: obj.coordonate?.decimalLatitude,
-            decimalLongitude: obj.coordonate?.decimalLongitude
+            decimalLatitude: parseFloat(obj.coordonate?.decimalLatitude.toString()),
+            decimalLongitude: parseFloat(obj.coordonate?.decimalLongitude.toString())
         }
         this.zoneGeo = obj.zoneGeo ?? []
         this.date_year = obj.date_year
