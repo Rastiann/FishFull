@@ -1,16 +1,14 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after } from "node:test"
-
 import signalementDAO from "../../api/dao/signalementDAO.mjs"
-import { seeder } from '../../database/test_seed.mjs'
-
+import seeder from '../../database/test_seed.mjs'
 
 
 let mongod
 let uri
 
-describe("findAllRepors DAO Tests", function () {
+describe("removeReportById DAO Tests", function () {
 
     before(async () => {
 

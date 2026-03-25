@@ -1,0 +1,124 @@
+{
+  "fonction": "findSpeciesById(Int id) : JSON espece",
+  "description": "Renvoie les informations sur l’espèce d’id correspondant",
+  "entrees": [
+    {
+      "nom": "BDconnection",
+      "type": "partition",
+      "partitions": [
+        {
+          "label": "connexion établie",
+          "type": "nominal"
+        },
+        {
+          "label": "connexion non établie",
+          "type": "exceptionnel"
+        }
+      ]
+    },
+    {
+      "nom": "Id",
+      "type": "int",
+      "partitions": [
+        {
+          "label": "Id existant",
+          "type": "nominal"
+        },
+        {
+          "label": "Id inexistant",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "[-2^31; 0]",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "Format invalide",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "nom": "data",
+      "partitions": [
+        {
+          "label": "espece"
+        }
+      ]
+    },
+    {
+      "nom": "exception",
+      "partitions": [
+        {
+          "label": "BadFormatException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "IllegalArgumentException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "BdInacException",
+          "type": "exceptionnel"
+        },
+        {
+          "label": "NotFoundException",
+          "type": "exceptionnel"
+        }
+      ]
+    }
+  ],
+  "cas_de_test": [
+    {
+      "id": 1,
+      "entrees": {
+        "BDconnection": "connexion non établie"
+      },
+      "sortie": [
+        "BdInacException"
+      ]
+    },
+    {
+      "id": 2,
+      "entrees": {
+        "Id": "Id existant",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "espece"
+      ]
+    },
+    {
+      "id": 3,
+      "entrees": {
+        "Id": "Id inexistant",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "NotFoundException"
+      ]
+    },
+    {
+      "id": 4,
+      "entrees": {
+        "Id": "[-2^31; 0]",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "IllegalArgumentException"
+      ]
+    },
+    {
+      "id": 5,
+      "entrees": {
+        "Id": "Format invalide",
+        "BDconnection": "connexion établie"
+      },
+      "sortie": [
+        "BadFormatException"
+      ]
+    }
+  ]
+}

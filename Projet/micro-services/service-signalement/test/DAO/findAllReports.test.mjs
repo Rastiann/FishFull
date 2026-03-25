@@ -8,7 +8,7 @@ import SignalementModel from '../../api/model/signalementModel.mjs';
 let mongod
 let uri
 
-describe("findAllRepors DAO Tests", function () {
+describe("findAllReports DAO Tests", function () {
 
     before(async () => {
 
@@ -38,7 +38,7 @@ describe("findAllRepors DAO Tests", function () {
     it("CT1 All reports with an active bd", async () => {
 
         const reports = []
-        testDataTab.map(sign => { reports.push(new SignalementModel(sign)) })
+        testDataTab.map(sign => {reports.push(new SignalementModel(sign))})
 
         const res = await signalementDAO.findAllReports()
         assert.deepEqual(res, reports)
