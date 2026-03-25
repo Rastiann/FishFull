@@ -37,7 +37,7 @@ app.use((req, res, next) => {
 app.use(APIPATH + '/statistique', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
-    pathRewrite: { '^/': '/statistique' },
+    pathRewrite: { '^/': '/statistique/' },
 }))
 
 app.use(APIPATH + '/signalement', createProxyMiddleware({
@@ -48,13 +48,13 @@ app.use(APIPATH + '/signalement', createProxyMiddleware({
 app.use(APIPATH + '/listing', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
-    pathRewrite: { '^/': '/listing' },
+    pathRewrite: { '^/': '/listing/' },
 }))
 
 app.use(APIPATH + '/zonegeo', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
-    pathRewrite: { '^/': '/zonegeo' },
+    pathRewrite: { '^/': '/zonegeo/' },
 }))
 
 //message par defaut
