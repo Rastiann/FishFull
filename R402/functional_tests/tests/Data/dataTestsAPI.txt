@@ -140,7 +140,7 @@ Collection Poisson1 :
         "scientificName": "Plectropomus leopardus",
         "vernacularName": null,
         "species": "Plectropomus leopardus",
-        "speciesid": 218261
+        "speciesid": 218261,
         "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
     },
     {
@@ -230,7 +230,7 @@ Collection Poisson2 :
         "scientificName": "Plectropomus leopardus",
         "vernacularName": null,
         "species": "Plectropomus leopardus",
-        "speciesid": 218261
+        "speciesid": 218261,
         "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
     },
     {
@@ -269,4 +269,5 @@ Collection Poisson2 :
     }
 ]
 
-Colelction Poisson3
+Colelction Poisson3 :
+[]

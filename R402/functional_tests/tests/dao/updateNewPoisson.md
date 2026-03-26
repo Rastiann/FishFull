@@ -2,6 +2,7 @@
 
     Les données de tests utilisées seront tirées du fichier dataTestsAPI.txt
     Il est également supposé qu'au lieu d'utiliser l'API normale, un stub est utilisé à la place, en l'occurrence précisé dans le dossier stubAPIOccurence.txt
+    Par ailleurs, le stub du fichier stubAPICoordonate.txt sera utilisé à la place de l'appelle à la methode getPoissonZone du DAO APIs.
 
     Dans le reste du document, ce jeu de données sera nommé dataTests afin de faciliter la représentation de l'accès à celle-ci. 
 

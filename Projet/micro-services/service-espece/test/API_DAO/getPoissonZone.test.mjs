@@ -1,7 +1,7 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
+import { describe, it, before, after} from "node:test"
 
 import EspeceModel from "../../api/model/especeModel.mjs"
 import ZoneGeoModel from "../../api/model/zoneGeoModel.mjs"
@@ -66,7 +66,8 @@ describe("getPoissonZone DAO API", function () {
         }
         catch(err) {
 
-            console.log(err)
+            //console.log(err)
+            assert(false)
         }
     })
 

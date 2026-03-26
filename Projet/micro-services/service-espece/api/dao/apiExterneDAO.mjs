@@ -1,6 +1,7 @@
 "use strict"
 import mongoose from 'mongoose'
 import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
+import ZoneGeoModel from "../model/zoneGeoModel.mjs"
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -63,11 +64,11 @@ const schemaEspece = new mongoose.Schema({
 const schemaZoneGeo = new mongoose.Schema({
     name: { 
         type: String,
-        validate: {
-            validator: (v) => v.lenght > 0,
+        /*validate: {
+            validator: (v) => v.lenght < 0,
             message: "le nom ne peut pas être vide",
             require: true
-        }
+        }*/
     },
     parent: { type: String },
     children: { type: [String],
@@ -86,8 +87,158 @@ const ZoneGeo = mongoose.model('zonegeo', schemaZoneGeo)
 
 const apiExterneDAO = {
 
-    updateZoneGeo: async () => {
-        //TODO
+    updateNewZoneGeo: async (contactAPI = Contact.contactAPI) => {
+
+        //
+        //permet de tester si la BD est connectée
+        //
+
+        let BDZones = []
+
+        //récupération des zones de la BD
+        try {
+            BDZones = (await ZoneGeo.find()).map(elem => new ZoneGeoModel(elem))
+        } catch (e) {
+            if (e.name == "MongoNotConnectedError") {
+                throw new BdInacException('BD inaccessible')
+            }
+            throw e
+        }
+
+        //
+        //données du fetch
+        //
+
+        let baseUrl = ["https://marineregions.org/rest/getGazetteerRelationsByMRGID.json/", "/?direction=lower&type=partof"]
+
+        let options = {
+            headers: {
+                "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
+                "Accept" : 'application/json'
+            }
+        }
+
+        //
+        //récupération des zones valide à ajouter à la BD
+        //
+
+        let zoneTypes = ["IHO Sea Area", "General Sea Area", "Sea", "Ocean"]
+
+        //liste des zone à enregistrer
+        let zones = [new ZoneGeoModel({name : "OceanWorld"})]
+        //file d'attente
+        let attente = [{name : "OceanWorld", id : 1901}]
+
+        while (attente.length > 0) {
+
+            try {
+                //récupère le prémier élément de la file d'attente
+                let next = attente.shift()
+
+                let url = baseUrl[0] + next.id + baseUrl[1]
+
+                let reponse = await contactAPI(url, options)
+
+                if (!reponse.ok) {
+                    throw new ApiInacException("PB API");
+                }
+                
+                let res = []
+
+                try {
+                    res = await reponse.json()
+                }catch(err) {
+
+                    throw new ApiInacException("PB API")
+                }
+                
+
+                res.forEach(elem => {
+                    
+                    let obj = {name : elem.preferredGazetteerName, id : elem.MRGID}
+
+                    //si est zone du bon type et pas déjà dans le file d'atente
+                    if (zoneTypes.includes(elem.placeType) && !(attente.includes(obj))) {                        
+
+                        //ajout à la file d'attente
+                        attente.push(obj)
+
+                        //ajout dans la liste des zones
+                        zones.push(new ZoneGeoModel({
+                            name : elem.preferredGazetteerName,
+                            parent : next.name
+                        }))
+
+                        //ajout en tant qu'enfant de next.name (son parent)
+                        zones.forEach(elem2 => {
+
+                            if (elem2.name == next.name) {
+
+                                elem2.children.push(elem.preferredGazetteerName)
+                            }
+                        })
+                    }
+                })
+            }
+            catch(err) {
+                
+                //en ca de PB API
+                if (err.name === "API Inaccessible") {
+
+                    throw new ApiInacException("PB API")
+                }
+                
+                /*else, pass to the next zone*/
+            }
+        }
+
+        //
+        //Remplissage de la BD avec les zones qui n'y sont pas déjà
+        //
+
+        //voir BDZones plus haut
+
+        let zonesToAdd = []
+
+        //garde uniquement les zones non présente dans la BD
+        zones.forEach(elem => {
+
+            let verif = true
+
+            for (let i=0; i<BDZones.length; i++) {
+
+                if (elem.name == BDZones[i].name) {
+
+                    verif = false
+                    break
+                }
+            }
+
+            if (verif) {
+
+                zonesToAdd.push(elem.toObj())
+            }
+        })
+
+        if (zonesToAdd.length > 0) {
+
+            //ajoute les zones dans la BD
+            try {
+                
+                let res = await ZoneGeo.insertMany(zonesToAdd)
+
+                return res.length
+
+            } catch (e) {
+                if (e.name == "MongoNotConnectedError") {
+                    throw new BdInacException('BD inaccessible')
+                }
+                throw e
+            }
+        }
+        else {
+            return 0
+        }
     },
 
     updateNewPoisson: async () => {
@@ -112,12 +263,32 @@ const apiExterneDAO = {
         }
 
         let url = "http://api.geonames.org/oceanJSON?lat="+ latitude.toString() +"&lng="+ longitude.toString() +"&radius=1&username=nomi"
-        let api = "http://api.geonames.org/"
+
+        let options = {
+            headers: {
+                "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
+                "Accept" : 'application/json',
+                "Origin" : "http://api.geonames.org/",
+                "Referer" : "http://api.geonames.org/"
+            }
+        }
 
         try {
 
-            let res = await contactAPI(url, api)
-            
+            let reponse = await contactAPI(url, options)
+
+            if (!reponse.ok) {
+                throw new ApiInacException("PB API");
+            }
+
+            let res = {}
+
+            try {
+                res = await reponse.json()
+            }catch(err) {
+                throw new ApiInacException("PB API")
+            }
+
             let name = res.ocean.name
 
             if (name === undefined) {
@@ -140,28 +311,17 @@ const apiExterneDAO = {
     }
 }
 
-const Contact = {contactAPI: async(url, api) => {
+const Contact = {contactAPI: async(url, options) => {
 
-    let timeout = 30000
+    try {
 
-    const reponse = await fetch(url/*, {
-        timeout,
-        headers: {
-            "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
-            "Accept" : 'application/json',
-            "Origin" : api,
-            "Referer" : api
-        }
-    }*/)
-
-    if (!reponse.ok) {
-        throw new ApiInacException("PB API");
+        return await fetch(url, options)
     }
+    catch(e) {
 
-    const res = await reponse.json()
-
-    return res
+        throw new ApiInacException("PB API")
+    }
 }}
 
 
-export default apiExterneDAO
+export {apiExterneDAO, schemaEspece, schemaZoneGeo}

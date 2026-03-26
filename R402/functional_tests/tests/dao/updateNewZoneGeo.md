@@ -39,7 +39,7 @@
 
 ### CT3 BD déjà maj
 
-Utilise dataTests.ZoneGea1 comme BD de départ.
+Utilise dataTests.ZoneGeo1 comme BD de départ.
 
 **DT3** :
 
@@ -56,7 +56,7 @@ Utilise dataTests.ZoneGea1 comme BD de départ.
 
 ### CT4 BD pas encore maj
 
-Utilise dataTests.ZoneGea2 comme BD de départ.
+Utilise dataTests.ZoneGeo2 comme BD de départ.
 
 **DT4** :
 
@@ -73,7 +73,7 @@ Utilise dataTests.ZoneGea2 comme BD de départ.
 
 ### CT5 BD vide
 
-Utilise dataTests.ZoneGea3 comme BD de départ.
+Utilise dataTests.ZoneGeo3 comme BD de départ.
 
 **DT4** :
 

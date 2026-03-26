@@ -6,4 +6,13 @@ export default class ZoneGeo {
         this.parent = obj.parent ?? null
         this.children = obj.children ?? []
     }
+
+    toObj() {
+
+        return {
+            name : this.name,
+            parent : this.parent,
+            children : this.children
+        }
+    }
 }

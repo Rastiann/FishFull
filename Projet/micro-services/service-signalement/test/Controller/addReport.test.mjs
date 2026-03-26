@@ -39,7 +39,7 @@ describe("addReport Controller Tests", function () {
 
         await mongoose.connection.close()
         try {
-            await signalementController.addReport("alice@example.com", { latitude: 54.6, longitude: 5.6 }, "Pollution", "la description") //pour le type je sais pas comment ça fonctionne les enum donc je sais pas s'il faut mettre juste un string
+            await signalementController.addReport("alice@example.com", { latitude: 54.6, longitude: 5.6 }, "Pollution", "la description") 
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')

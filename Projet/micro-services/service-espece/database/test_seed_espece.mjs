@@ -118,7 +118,7 @@ const testDataTab = [
 
 const seeder = async () => {
 
-    const collection = mongoose.connection.collection('signalements')
+    const collection = mongoose.connection.collection('especes')
 
     await collection.deleteMany({})
 
