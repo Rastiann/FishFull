@@ -29,7 +29,7 @@ router
         try {
             const { mail, localisation, type, description } = req.body
             res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
-        } catch (e) {            
+        } catch (e) {
             res.status(e.statusCode).send({
                 message: e.message
             })
