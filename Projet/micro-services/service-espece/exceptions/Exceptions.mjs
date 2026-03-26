@@ -22,10 +22,18 @@ export class IllegalArgumentException extends Error {
     }
 }
 
+export class NotFoundException extends Error {
+    constructor(message) {
+        super(message)
+        this.name = "Not Found Error"
+        this.statusCode = 404
+    }
+}
+
 export class ZoneNotRegisteredException extends Error {
     constructor(message) {
         super(message)
-        this.name = "Zone Not Found"
+        this.name = "Zone Not Registered Error"
         this.statusCode = 404
     }
 }
