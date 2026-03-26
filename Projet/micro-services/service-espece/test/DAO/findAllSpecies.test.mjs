@@ -42,7 +42,7 @@ describe("findAllSpecies DAO Tests", function () {
     it("CT1 All reports bd active", async () => {
 
         const species = []
-        species.map(espece => { species.push(new EspeceModel(espece)) })
+        testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         const res = await especesDAO.findAllSpecies()
         assert.deepEqual(res, species)
 

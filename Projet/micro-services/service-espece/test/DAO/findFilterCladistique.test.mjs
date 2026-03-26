@@ -68,7 +68,7 @@ describe("findFilterCladistique DAO Tests", function () {
     it("CT3 Cladistique with one option", async () => {
         
         const species = []
-        species.map(espece => { species.push(new EspeceModel(espece)) })
+        testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         const res = await especesDAO.findFilterCladistique(["Chordata"])
         assert.deepEqual(res, species)
 

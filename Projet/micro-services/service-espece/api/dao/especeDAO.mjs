@@ -50,7 +50,7 @@ const especeDAO = {
     },
 
     findZoneGeo: async () => {
-        const zoneGeo = mongoose.connection.especes('zonegeo')
+        const zoneGeo = mongoose.connection.collection('zonegeo')
 
         try {
             const zones = zoneGeo.find({})

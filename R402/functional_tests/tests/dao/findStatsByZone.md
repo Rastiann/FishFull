@@ -197,8 +197,8 @@
     DBconnection = true
     zone = "france-mediterranee"
     dates.length = 2
-    date1 = 2025
-    date2 = dateActuelle+1
+    date1 = dateActuelle+1
+    date2 = 2025
 
 
 **Oracle** :

@@ -115,6 +115,80 @@ const testDataTab = [
     }
 ]
 
+const testZoneGeoData = [
+    {
+        "name": "monde",
+        "parent": null,
+        "Children": ["europe", "amerique"]
+    },  
+    {   
+        "name": "europe",
+        "parent": "monde",
+        "Children": ["france", "espagne"]
+    },  
+    {   
+        "name": "france",
+        "parent": "europe",
+        "Children": ["france-atlantique-nord", "france-mediterranee"]
+    },  
+    {   
+        "name": "espagne",
+        "parent": "europe",
+        "Children": ["espagne-atlantique-nord", "espagne-mediterranee"]
+    },  
+    {   
+        "name": "amerique",
+        "parent": "monde",
+        "Children": ["etats-unis", "canada"]
+    },  
+    {   
+        "name": "etats-unis",
+        "parent": "amerique",
+        "Children": ["usa-cote-est", "usa-cote-ouest"]
+    },  
+    {   
+        "name": "canada",
+        "parent": "amerique",
+        "Children": ["canada-atlantique-nord"]
+    },  
+    {   
+        "name": "france-atlantique-nord",
+        "parent": "france",
+        "Children": []
+    },  
+    {   
+        "name": "france-mediterranee",
+        "parent": "france",
+        "Children": []
+    },  
+    {   
+        "name": "espagne-atlantique-nord",
+        "parent": "espagne",
+        "Children": []
+    },  
+    {   
+        "name": "espagne-mediterranee",
+        "parent": "espagne",
+        "Children": []
+    },  
+    {   
+        "name": "usa-cote-est",
+        "parent": "etats-unis",
+        "Children": []
+    },  
+    {   
+        "name": "usa-cote-ouest",
+        "parent": "etats-unis",
+        "Children": []
+    },  
+    {   
+        "name": "canada-atlantique-nord",
+        "parent": "canada",
+        "Children": []
+    }
+]
+
+
 
 const seeder = async () => {
 
@@ -123,6 +197,12 @@ const seeder = async () => {
     await collection.deleteMany({})
 
     await collection.insertMany(testDataTab)
+
+    const zoneGeoCollection = mongoose.connection.collection('zonegeo')
+
+    await zoneGeoCollection.deleteMany({})
+
+    await zoneGeoCollection.insertMany(testZoneGeoData)
 }
 
-export { seeder, testDataTab }
+export { seeder, testDataTab, testZoneGeoData }
