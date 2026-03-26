@@ -16,7 +16,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     data = ["Lieu","Cladistique","Distance"]
 
-### CT2 BD inactive
+### CT2 BD inactive (annulée : pas d'acces à la BD nécessaire, donc pas d'erreur BdInacException)
 
 **DT2** :
 

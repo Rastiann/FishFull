@@ -12,7 +12,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = False
     type = Lieu
-    options = [france-mediterranee]
+    options = ["france-mediterranee"]
 
 **oracle** : 
 
@@ -24,7 +24,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = True
     type = Lieu
-    options = [salutjexistepas]
+    options = []
 
 **oracle** : 
 
@@ -36,7 +36,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = True
     type = Lieu
-    options = [france-mediterranee]
+    options = ["france-mediterranee"]
 
 **oracle** : 
 
@@ -48,7 +48,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = True
     type = Lieu
-    options = bonjour
+    options = ["bonjour"]
 
 **oracle** : 
 
@@ -72,7 +72,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = True
     type = Cladistique
-    options = [Chordata]
+    options = ["Chordata"]
 
 **oracle** : 
 
@@ -84,7 +84,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     BDconnection = True
     type = Cladistique
-    options = "bonjour"
+    options = ["bonjour"]
 
 **oracle** : 
 

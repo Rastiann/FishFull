@@ -45,7 +45,7 @@
 
 ### CT4 Invalid option
 
-**DT3** :
+**DT4** :
 
     BDconnection = true
     options = ["jexistepas"]
