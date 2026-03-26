@@ -111,11 +111,12 @@ const apiExterneDAO = {
             throw new IllegalArgumentException("Illegal Argument Error")
         }
 
-        let url = "http://api.geonames.org/oceanJSON?lat="+ latitude.toString() +".0&lng="+ longitude.toString() +".0&radius=1&username=nomi"
-        
+        let url = "http://api.geonames.org/oceanJSON?lat="+ latitude.toString() +"&lng="+ longitude.toString() +"&radius=1&username=nomi"
+        let api = "http://api.geonames.org/"
+
         try {
 
-            let res = await contactAPI(url)
+            let res = await contactAPI(url, api)
             
             let name = res.ocean.name
 
@@ -139,9 +140,19 @@ const apiExterneDAO = {
     }
 }
 
-const Contact = {contactAPI: async(url) => {
+const Contact = {contactAPI: async(url, api) => {
 
-    const reponse = await fetch(url)
+    let timeout = 30000
+
+    const reponse = await fetch(url/*, {
+        timeout,
+        headers: {
+            "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
+            "Accept" : 'application/json',
+            "Origin" : api,
+            "Referer" : api
+        }
+    }*/)
 
     if (!reponse.ok) {
         throw new ApiInacException("PB API");

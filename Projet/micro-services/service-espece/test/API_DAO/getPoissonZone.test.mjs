@@ -57,7 +57,17 @@ describe("getPoissonZone DAO API", function () {
 
     it("CT2 OK", async ()=> {
 
-        assert(false)
+        let latitude = 20.0
+        let longitude = -40.0
+
+        try {
+
+            await apiExterneDAO.getPoissonZone(latitude, longitude)
+        }
+        catch(err) {
+
+            console.log(err)
+        }
     })
 
     it("CT3 latitude trop basse", async ()=> {

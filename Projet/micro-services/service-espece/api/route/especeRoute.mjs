@@ -12,7 +12,7 @@ router
             res.status(200).send(await especeController.findAllSpecies())
         } catch (e) {
             res.status(e.statusCode).send({
-                message: e.name
+                message: e.name + e.message
             })
         }
     })
