@@ -1,8 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import { describe, it, before, after, mock, beforeEach } from "node:test"
+import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -50,13 +50,13 @@ describe("findFilterLieu DAO Tests", function () {
         } finally {
             await mongoose.connect(uri)
         }
-        
+
 
     })
 
 
     it("CT2 Lieu without options", async () => {
-        
+
         try {
             await especesDAO.findFilterLieu([])
             assert(false)
@@ -67,7 +67,7 @@ describe("findFilterLieu DAO Tests", function () {
     })
 
     it("CT3 with a correct option", async () => {
-        
+
         const species = [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]
 
         const res = await especesDAO.findFilterLieu(["france-mediterranee"])
@@ -78,7 +78,7 @@ describe("findFilterLieu DAO Tests", function () {
     })
 
     it("CT4 Invalid option", async () => {
-        
+
         try {
             await especesDAO.findFilterLieu(["jexistepas"])
             assert(false)

@@ -1,8 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import { describe, it, before, after, mock, beforeEach } from "node:test"
+import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -43,20 +43,20 @@ describe("findFilterDistance DAO Tests", function () {
 
         await mongoose.connection.close()
         try {
-            await especesDAO.findFilterCladistique([43.0, 5.0,1])
+            await especesDAO.findFilterCladistique([43.0, 5.0, 1])
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
         } finally {
             await mongoose.connect(uri)
         }
-        
+
 
     })
 
     it("CT2 valid options", async () => {
-        
-        const species = EspeceModel(testDataTab[2])
+
+        const species = [new EspeceModel(testDataTab[2])]
 
         const res = await especesDAO.findFilterDistance([43.0, 5.0, 1])
 
@@ -66,7 +66,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT3 bad latitude", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([-91.5, 5.0, 1])
             assert(false)
@@ -77,7 +77,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT4 bad latitude 2", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([91.5, 5.0, 1])
             assert(false)
@@ -88,7 +88,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT5 bad latitude format", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance(["yo", 5.0, 1])
             assert(false)
@@ -99,7 +99,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT6 bad longitude", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([43, -181, 1])
             assert(false)
@@ -110,7 +110,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT7 bad longitude 2", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([43, 181, 1])
             assert(false)
@@ -121,7 +121,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT8 bad longitude format", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([43, "yo", 1])
             assert(false)
@@ -132,7 +132,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT9 bad distance number", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([43.0, 5.0, 0])
             assert(false)
@@ -143,7 +143,7 @@ describe("findFilterDistance DAO Tests", function () {
     })
 
     it("CT10 bad distance format", async () => {
-        
+
         try {
             await especesDAO.findFilterDistance([43.0, 5.0, "lul"])
             assert(false)

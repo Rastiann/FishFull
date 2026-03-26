@@ -12,7 +12,7 @@
 **DT** :
 
     BDconnection = false
-    options = ["Chordata""]
+    options = [{niveau: "phylum", nom: "Chordata"}]
 
 **Oracle** :
 
@@ -37,7 +37,7 @@
 **DT** :
 
     BDconnection = true
-    options = ["Chordata"]
+    options = [{niveau: "phylum", nom: "Chordata"}]
 
 **Oracle** :
 
@@ -48,7 +48,7 @@
 **DT** :
 
     BDconnection = true
-    options = ["bonjour"]
+    options = [{niveau: "invalid", nom: "Chordata"}]
 
 **Oracle** :
 

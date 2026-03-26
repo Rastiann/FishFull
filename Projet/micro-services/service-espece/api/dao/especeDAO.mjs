@@ -6,9 +6,16 @@ import ZoneGeoModel from '../model/zoneGeoModel.mjs'
 
 const especes = mongoose.connection.collection('especes')
 
+const checkDbConnection = () => {
+    if (mongoose.connection.readyState !== 1) {
+        throw new BdInacException("BD Inaccessible Error")
+    }
+}
+
 const especeDAO = {
 
     findStatsByZone: async (zone, dates) => {
+        checkDbConnection()
 
         if (
             !Array.isArray(dates) ||
@@ -50,6 +57,7 @@ const especeDAO = {
     },
 
     findZoneGeo: async () => {
+        checkDbConnection()
         const zoneGeo = mongoose.connection.collection('zonegeo')
 
         try {
@@ -65,6 +73,7 @@ const especeDAO = {
     },
 
     findAllSpecies: async () => {
+        checkDbConnection()
 
         const especes = mongoose.connection.collection('especes')
 
@@ -100,6 +109,7 @@ const especeDAO = {
     },
 
     findSpeciesById: async (id) => {
+        checkDbConnection()
         if (!Number.isInteger(Number(id))) {
             throw new BadFormatException("format invalide")
         }
@@ -132,6 +142,7 @@ const especeDAO = {
     },
 
     findFilterLieu: async (options) => {
+        checkDbConnection()
         if (!options) {
             throw new BadFormatException("format invalide")
         }
@@ -184,6 +195,7 @@ const especeDAO = {
     },
 
     findFilterCladistique: async (options) => {
+        checkDbConnection()
         if (!options) {
             throw new BadFormatException("format invalide")
         }
@@ -196,7 +208,8 @@ const especeDAO = {
             throw new IllegalArgumentException("illegal argument")
         }
 
-        if (!options.every(opt => opt && typeof opt === 'object' && opt.niveau && opt.nom)) {
+        const validNiveaux = ['phylum', 'class', 'order', 'family', 'genus', 'species']
+        if (!options.every(opt => opt && typeof opt === 'object' && opt.niveau && opt.nom && validNiveaux.includes(opt.niveau))) {
             throw new BadFormatException("format invalide")
         }
 
@@ -237,29 +250,21 @@ const especeDAO = {
     },
 
     findFilterDistance: async (options) => {
+        checkDbConnection()
         if (!options) {
             throw new BadFormatException("format invalide")
         }
 
-        if (typeof options !== 'object' || Array.isArray(options)) {
-            throw new BadFormatException("format invalide")
+        if (
+            !Array.isArray(options) ||
+            !options.every(value => !isNaN(Number(value)))
+        ) {
+            throw new BadFormatException("format invalide");
         }
 
-        const { latitude, longitude, distance } = options
-
-        // Vérifier qu'il y a exactement 3 propriétés et qu'elles ne sont pas nulles
-        if (Object.keys(options).length !== 3 || latitude == null || longitude == null || distance == null) {
-            throw new BadFormatException("format invalide")
-        }
-
-        // Vérifier que ce sont tous des nombres
-        if (isNaN(Number(latitude)) || isNaN(Number(longitude)) || isNaN(Number(distance))) {
-            throw new BadFormatException("format invalide")
-        }
-
-        const lat = Number(latitude)
-        const lon = Number(longitude)
-        const dist = Number(distance)
+        const lat = Number(options[0])
+        const lon = Number(options[1])
+        const dist = Number(options[2])
 
         // Vérifier les plages valides
         if (lat < -90 || lat > 90) {
@@ -270,7 +275,7 @@ const especeDAO = {
             throw new IllegalArgumentException("illegal argument")
         }
 
-        if (dist < 0) {
+        if (dist <= 0) {
             throw new IllegalArgumentException("illegal argument")
         }
 

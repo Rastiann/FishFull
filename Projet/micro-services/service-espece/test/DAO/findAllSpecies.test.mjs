@@ -1,8 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import { describe, it, before, after, mock, beforeEach } from "node:test"
+import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -44,6 +44,7 @@ describe("findAllSpecies DAO Tests", function () {
         const species = []
         testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         const res = await especesDAO.findAllSpecies()
+        species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
         assert.deepEqual(res, species)
 
     })

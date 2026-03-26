@@ -1,8 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import { describe, it, before, after, mock, beforeEach } from "node:test"
+import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -43,21 +43,20 @@ describe("findFilterCladistique DAO Tests", function () {
 
         await mongoose.connection.close()
         try {
-            await especesDAO.findFilterCladistique(["Chordata"])
+            await especesDAO.findFilterCladistique([{niveau: "phylum", nom: "Chordata"}])
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
         } finally {
             await mongoose.connect(uri)
         }
-        
 
     })
 
     it("CT2 Cladistique without options", async () => {
-        
+
         try {
-            await especesDAO.findFilterCladistique()
+            await especesDAO.findFilterCladistique([])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -66,18 +65,20 @@ describe("findFilterCladistique DAO Tests", function () {
     })
 
     it("CT3 Cladistique with one option", async () => {
-        
+
         const species = []
         testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
-        const res = await especesDAO.findFilterCladistique(["Chordata"])
+        const res = await especesDAO.findFilterCladistique([{niveau: "phylum", nom: "Chordata"}])
+        // Sort expected by scientificName to match DAO sorting
+        species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
         assert.deepEqual(res, species)
 
     })
 
     it("CT4 Cladistique with one option", async () => {
-        
+
         try {
-            await especesDAO.findFilterCladistique(["bonjour"])
+            await especesDAO.findFilterCladistique([{niveau: "invalid", nom: "Chordata"}])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
