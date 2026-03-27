@@ -97,6 +97,9 @@ describe("updateNewZoneGeo DAO API", function () {
         let model = mongoose.model('zonegeo', schemaZoneGeo)
         let findZones = (await model.find()).map(elem => new ZoneGeoModel(elem))
 
+        console.log(findZones)
+        console.log(testDataTab[1].map(elem => new ZoneGeoModel(elem)))
+        
         assert.equal(res, 2)
         assert.deepEqual(findZones, testDataTab[1].map(elem => new ZoneGeoModel(elem)))
     })

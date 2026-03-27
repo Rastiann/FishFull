@@ -5,7 +5,7 @@ import { describe, it, before, after} from "node:test"
 
 import EspeceModel from "../../api/model/especeModel.mjs"
 import ZoneGeoModel from "../../api/model/zoneGeoModel.mjs"
-import apiExterneDAO from "../../api/dao/apiExterneDAO.mjs"
+import {apiExterneDAO} from "../../api/dao/apiExterneDAO.mjs"
 
 
 let mongod
@@ -57,18 +57,19 @@ describe("getPoissonZone DAO API", function () {
 
     it("CT2 OK", async ()=> {
 
-        let latitude = 20.0
-        let longitude = -40.0
-
-        try {
-
-            await apiExterneDAO.getPoissonZone(latitude, longitude)
+        const stubAPI = async()=>{
+            let obj = {"ocean":{"name":"Bay of Biscay"}}
+            let reponse = new Response(JSON.stringify(obj), {status : 200})
+            return reponse
         }
-        catch(err) {
 
-            //console.log(err)
-            assert(false)
-        }
+        let latitude = 40.1
+        let longitude = -30.1
+
+        let res = await apiExterneDAO.getPoissonZone(latitude, longitude, stubAPI)
+        
+        assert.equal(res, "Bay of Biscay")
+
     })
 
     it("CT3 latitude trop basse", async ()=> {
