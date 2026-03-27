@@ -1,7 +1,7 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
+import { describe, it, before, after, mock, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
@@ -62,7 +62,7 @@ describe("findSpeciesById DAO Tests", function () {
     it("CT3 Unexisting Id", async () => {
         
         try {
-            await especesDAO.findSpeciesById(0)
+            await especesDAO.findSpeciesById(40)
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Not Found Error")

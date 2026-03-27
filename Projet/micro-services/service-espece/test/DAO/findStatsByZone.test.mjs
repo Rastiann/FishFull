@@ -1,8 +1,8 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import { describe, it, before, after, mock, beforeEach } from "node:test"
+import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -53,40 +53,40 @@ describe("findStatsByZone DAO Tests", function () {
 
     it("CT2 without dates", async () => {
 
-        const species = [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3], new EspeceModel(testDataTab[7]))]
+        const species = []
         const res = await especesDAO.findStatsByZone("france-mediterranee", [])
         assert.deepEqual(res, species)
 
     })
 
-    it("CT3 date2 null", async () => {
-        
-        const species = new EspeceModel(testDataTab[4])
-        const res = await especesDAO.findStatsByZone("france-mediterranee", [2019, null])
+    it("CT3 single date", async () => {
+
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]
+        const res = await especesDAO.findStatsByZone("france-mediterranee", [2020])
         assert.deepEqual(res, species)
 
     })
 
-    it("CT4 date1 null", async () => {
-        
-        const species = new EspeceModel(testDataTab[4])
-        const res = await especesDAO.findStatsByZone("france-mediterranee", [null, 2019])
+    it("CT4 date with zone", async () => {
+
+        const species = [new EspeceModel(testDataTab[2])]
+        const res = await especesDAO.findStatsByZone("france-mediterranee", [2023])
         assert.deepEqual(res, species)
 
     })
 
     it("CT5 two dates", async () => {
-        
-        const species = [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3], new EspeceModel(testDataTab[7]))]
-        const res = await especesDAO.findStatsByZone("france-mediterranee", [2019, 2020])
+
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
+        const res = await especesDAO.findStatsByZone("france-mediterranee", [2020, 2023])
         assert.deepEqual(res, species)
 
     })
 
     it("CT6 Zone not registered", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("bonjour", [2019, 2020])
+            await especesDAO.findStatsByZone("bonjour", [2019, 2020])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Zone Not Registered Error")
@@ -95,9 +95,9 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT7 bad zone format", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById(67, [2019, 2020])
+            await especesDAO.findStatsByZone(67, [2019, 2020])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
@@ -106,31 +106,31 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT8 bad date1 format", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", ["jesuisinvalide", null])
+            await especesDAO.findStatsByZone("france-mediterranee", ["jesuisinvalide", null])
             assert(false)
         } catch (err) {
-            assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.name, "Bad Format Error")
         }
 
     })
 
     it("CT9 bad date2 format", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [null,"jesuisinvalide"])
+            await especesDAO.findStatsByZone("france-mediterranee", [null, "jesuisinvalide"])
             assert(false)
         } catch (err) {
-            assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.name, "Bad Format Error")
         }
 
     })
 
     it("CT10 bad date1 argument", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [1899,2025])
+            await especesDAO.findStatsByZone("france-mediterranee", [1899, 2025])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -139,9 +139,9 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT11 bad date2 argument", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [1901, 2027])
+            await especesDAO.findStatsByZone("france-mediterranee", [1901, 2027])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -151,9 +151,9 @@ describe("findStatsByZone DAO Tests", function () {
 
 
     it("CT12 bad date2 argument 2", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [2025, 1899])
+            await especesDAO.findStatsByZone("france-mediterranee", [2025, 1899])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -162,9 +162,9 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT13 bad date1 argument 2", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [2027, 2025])
+            await especesDAO.findStatsByZone("france-mediterranee", [2027, 2025])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -173,9 +173,9 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT14 3 dates", async () => {
-        
+
         try {
-            await especesDAO.findSpeciesById("france-mediterranee", [2020, 2025, 2026])
+            await especesDAO.findStatsByZone("france-mediterranee", [2020, 2025, 2026])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -184,7 +184,7 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT15 date1 format invalide", async () => {
-        
+
         try {
             await especesDAO.findSpeciesById("france-mediterranee", ["bonjour", null])
             assert(false)
@@ -195,7 +195,7 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT16 date2 format invalide", async () => {
-        
+
         try {
             await especesDAO.findSpeciesById("france-mediterranee", [null, "bonjour"])
             assert(false)
@@ -206,7 +206,7 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT17 date1 format invalide et date2 valide", async () => {
-        
+
         try {
             await especesDAO.findSpeciesById("france-mediterranee", ["test", 2025])
             assert(false)
@@ -217,7 +217,7 @@ describe("findStatsByZone DAO Tests", function () {
     })
 
     it("CT18 date2 format invalide et date1 valide", async () => {
-        
+
         try {
             await especesDAO.findSpeciesById("france-mediterranee", [2025, "test"])
             assert(false)

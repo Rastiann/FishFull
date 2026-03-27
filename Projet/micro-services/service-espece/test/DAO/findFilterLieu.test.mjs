@@ -68,7 +68,7 @@ describe("findFilterLieu DAO Tests", function () {
 
     it("CT3 with a correct option", async () => {
 
-        const species = [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
 
         const res = await especesDAO.findFilterLieu(["france-mediterranee"])
 

@@ -25,6 +25,10 @@ const especeDAO = {
             throw new BadFormatException("format invalide")
         }
 
+        if (dates.length > 2) {
+            throw new IllegalArgumentException("illegal argument")
+        }
+
         dates.forEach(date => {
             if (date < 1900 || date > new Date().getFullYear()) {
                 throw new IllegalArgumentException("illegal argument")
@@ -45,7 +49,9 @@ const especeDAO = {
             } else {
                 result = await especes.find({ zoneGeo: zone, date_year: new Date().getFullYear() }).toArray()
             }
-            return result.map(espece => new EspeceModel(espece))
+            return result
+                .sort((a, b) => a.scientificName.localeCompare(b.scientificName))
+                .map(espece => new EspeceModel(espece))
         } catch (e) {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
@@ -61,7 +67,7 @@ const especeDAO = {
         const zoneGeo = mongoose.connection.collection('zonegeo')
 
         try {
-            const zones = zoneGeo.find({})
+            const zones = await zoneGeo.find({}).toArray()
             return zones.map(zone => new ZoneGeoModel(zone))
         } catch (e) {
             if (e.name === "MongoNotConnectedError") {
@@ -157,6 +163,14 @@ const especeDAO = {
 
         if (!options.every(zone => typeof zone === 'string')) {
             throw new BadFormatException("format invalide")
+        }
+
+        // Check if all options are valid zones
+        const zoneGeo = mongoose.connection.collection('zonegeo')
+        const validZones = await zoneGeo.find({}).toArray()
+        const validZoneNames = validZones.map(z => z.name)
+        if (!options.every(zone => validZoneNames.includes(zone))) {
+            throw new BadFormatException("Bad Format Error")
         }
 
         try {
