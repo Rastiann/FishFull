@@ -73,7 +73,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 **oracle** : 
 
     status = 400
-    messages = Error('format invalide')
+    messages = Error('illegal argument')
 
 ### CT6 get /listing/filter/Cladistique/[Chordata]
 
@@ -243,7 +243,7 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
     status = 400
     messages = Error('format invalide')
 
-### CT18 get /listing/filter/salut/[43.O,5.0,1]
+### CT18 get /listing/filter/salut/[43.O,5.0,1] (annulé)
 
 **DT18** :
 

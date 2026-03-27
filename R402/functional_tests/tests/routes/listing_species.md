@@ -29,9 +29,9 @@ Dans le reste du document, ce jeu de données sera nommé dataTests afin facilit
 
     status = 500
 
-### CT2 get /listing
+### CT3 get /listing
 
-**DT2** :
+**DT3** :
 
     BDconnexion = true
     MicroserviceConnection = false
