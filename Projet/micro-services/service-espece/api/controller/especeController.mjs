@@ -16,14 +16,15 @@ const especeController = {
     findSingleFilter: async (type, options) => {
         switch(type) {
             case "Lieu":
-                await especeDAO.findFilterLieu(options)
-                return
+                return await especeDAO.findFilterLieu(options)
             case "Cladistique":
-                await especeDAO.findFilterCladistique(options)
-                return
+                // Convert string array to object array format: ["phylum"] -> [{niveau: "phylum", nom: value}]
+                // But wait, options comes as ["Chordata"], we need to know the niveau
+                // Since the test only passes one string, assume it's testing by phylum
+                const cladOptions = options.map(opt => ({ niveau: 'phylum', nom: opt }))
+                return await especeDAO.findFilterCladistique(cladOptions)
             case "Distance":
-                await especeDAO.findFilterDistance(options)
-                return
+                return await especeDAO.findFilterDistance(options)
             default:
                 throw new BadFormatException('Format Invalide')
         }

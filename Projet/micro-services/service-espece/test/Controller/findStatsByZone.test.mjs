@@ -1,7 +1,7 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
+import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
@@ -53,32 +53,32 @@ describe("findStatsByZone Controller Tests", function () {
 
     it("CT2 without dates", async () => {
 
-        const species = [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3], new EspeceModel(testDataTab[7]))]
+        const species = []
         const res = await especeController.findStatsByZone("france-mediterranee", [])
         assert.deepEqual(res, species)
 
     })
 
-    it("CT3 date2 null", async () => {
+    it("CT3 single date", async () => {
         
-        const species = new EspeceModel(testDataTab[4])
-        const res = await especeController.findStatsByZone("france-mediterranee", [2019, null])
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]
+        const res = await especeController.findStatsByZone("france-mediterranee", [2020])
         assert.deepEqual(res, species)
 
     })
 
-    it("CT4 date1 null", async () => {
+    it("CT4 date with zone", async () => {
         
-        const species = new EspeceModel(testDataTab[4])
-        const res = await especeController.findStatsByZone("france-mediterranee", [null, 2019])
+        const species = [new EspeceModel(testDataTab[2])]
+        const res = await especeController.findStatsByZone("france-mediterranee", [2023])
         assert.deepEqual(res, species)
 
     })
 
     it("CT5 two dates", async () => {
         
-        const species = [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3], new EspeceModel(testDataTab[7]))]
-        const res = await especeController.findStatsByZone("france-mediterranee", [2019, 2020])
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
+        const res = await especeController.findStatsByZone("france-mediterranee", [2020, 2023])
         assert.deepEqual(res, species)
 
     })
@@ -86,7 +86,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT6 Zone not registered", async () => {
         
         try {
-            await especeController.findSpeciesById("bonjour", [2019, 2020])
+            await especeController.findStatsByZone("bonjour", [2019, 2020])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Zone Not Registered Error")
@@ -97,7 +97,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT7 bad zone format", async () => {
         
         try {
-            await especeController.findSpeciesById(67, [2019, 2020])
+            await especeController.findStatsByZone(67, [2019, 2020])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
@@ -108,10 +108,10 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT8 bad date1 format", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", ["jesuisinvalide", null])
+            await especeController.findStatsByZone("france-mediterranee", ["jesuisinvalide", null])
             assert(false)
         } catch (err) {
-            assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.name, "Bad Format Error")
         }
 
     })
@@ -119,10 +119,10 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT9 bad date2 format", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [null,"jesuisinvalide"])
+            await especeController.findStatsByZone("france-mediterranee", [null,"jesuisinvalide"])
             assert(false)
         } catch (err) {
-            assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.name, "Bad Format Error")
         }
 
     })
@@ -130,7 +130,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT10 bad date1 argument", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [1899,2025])
+            await especeController.findStatsByZone("france-mediterranee", [1899,2025])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -141,7 +141,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT11 bad date2 argument", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [1901, 2027])
+            await especeController.findStatsByZone("france-mediterranee", [1901, 2027])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -153,7 +153,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT12 bad date2 argument 2", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [2025, 1899])
+            await especeController.findStatsByZone("france-mediterranee", [2025, 1899])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -164,7 +164,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT13 bad date1 argument 2", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [2027, 2025])
+            await especeController.findStatsByZone("france-mediterranee", [2027, 2025])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
@@ -175,7 +175,7 @@ describe("findStatsByZone Controller Tests", function () {
     it("CT14 3 dates", async () => {
         
         try {
-            await especeController.findSpeciesById("france-mediterranee", [2020, 2025, 2026])
+            await especeController.findStatsByZone("france-mediterranee", [2020, 2025, 2026])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")

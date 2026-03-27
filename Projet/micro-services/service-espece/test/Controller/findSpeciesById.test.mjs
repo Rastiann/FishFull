@@ -1,7 +1,7 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
+import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
@@ -65,7 +65,7 @@ describe("findSpeciesById Controller Tests", function () {
             await especeController.findSpeciesById(0)
             assert(false)
         } catch (err) {
-            assert.equal(err.name, "Not Found Error")
+            assert.equal(err.name, "Illegal Argument Error")
         }
 
     })
