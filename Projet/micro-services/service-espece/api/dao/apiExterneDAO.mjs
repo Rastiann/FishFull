@@ -2,7 +2,8 @@
 import mongoose from 'mongoose'
 import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
-import { ProxyAgent, fetch, upgrade } from 'undici'
+import EspeceModel from "../model/especeModel.mjs"
+import { ProxyAgent, fetch } from 'undici'
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -151,7 +152,6 @@ const apiExterneDAO = {
 
                     throw new ApiInacException("PB API")
                 }
-                
 
                 res.forEach(elem => {
                     
@@ -265,8 +265,72 @@ const apiExterneDAO = {
         }
     },
 
-    updateNewPoisson: async () => {
-        //TODO
+    updateNewPoisson: async (contactAPI = Contact.contactAPI, APICoordonate = Contact.contactAPI) => {
+
+        let date = "2020"
+        
+        let url = "https://api.obis.org/v3/occurrence?startdate=" + date
+
+        let reponse = await contactAPI(url)
+
+        if (!reponse.ok) {
+            throw new ApiInacException("PB API");
+        }
+        
+        let res = []
+
+        try {
+            res = await reponse.json()
+        }catch(err) {
+
+            throw new ApiInacException("PB API")
+        }
+
+        let poissonToAdd = []
+
+        res.forEach(async (elem) => {
+
+            try {
+
+                let zone = await apiExterneDAO.getPoissonZone(elem.decimalLatitude, elem.decimalLongitude, APICoordonate)
+            
+                let espece = new EspeceModel(elem)
+
+                espece.zoneGeo.push(zone)
+
+                poissonToAdd.push(espece)
+            }
+            catch(err) {
+
+               //en ca de PB API
+                if (err.name === "API Inaccessible") {
+
+                    throw new ApiInacException("PB API")
+                }
+                
+                /*else, pass to the next fish*/
+            }
+        })
+
+        if (poissonToAdd.length > 0) {
+
+            //ajoute les poissons dans la BD
+            try {
+                
+                let res = await Espece.insertMany(poissonToAdd)
+
+                return res.length
+
+            } catch (e) {
+                if (e.name == "MongoNotConnectedError") {
+                    throw new BdInacException('BD inaccessible')
+                }
+                throw e
+            }
+        }
+        else {
+            return 0
+        }
     },
 
     getPoissonZone: async (latitude, longitude, contactAPI = Contact.contactAPI) => {

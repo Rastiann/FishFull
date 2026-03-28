@@ -16,6 +16,8 @@ export default class Espece {
         this.family = obj.family
         this.genus = obj.genus
         this.species = obj.species
+        this.localisation = {latitude : obj.decimalLatitude, longitude : obj.decimalLongitude}
         this.zoneGeo = obj.zoneGeo ?? []
+        this.date_year = obj.date_year
     }
 }
