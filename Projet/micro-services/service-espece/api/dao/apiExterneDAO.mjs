@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
 import EspeceModel from "../model/especeModel.mjs"
-import { ProxyAgent, fetch } from 'undici'
+import Undici, { ProxyAgent, fetch } from 'undici'
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -22,30 +22,29 @@ const schemaEspece = new mongoose.Schema({
     genus: { type: String },
     species: { type: String },
     localisation: {
-            latitude: {
-                type: mongoose.Decimal128,
-                validate: {
-                    validator: (v) => {
-                        const val = parseFloat(v.toString())
-                        return val >= -90.0 && val <= 90.0
-                    },
-                    message: 'illegal argument',
-                    require: true
-                }
-            },
-            longitude: {
-                type: mongoose.Decimal128,
-                type: mongoose.Decimal128,
-                validate: {
-                    validator: (v) => {
-                        const val = parseFloat(v.toString())
-                        return val >= -90.0 && val <= 90.0
-                    },
-                    message: 'illegal argument',
-                    require: true
-                }
+        latitude: {
+            type: mongoose.Decimal128,
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -90.0 && val <= 90.0
+                },
+                message: 'illegal argument',
+                require: true
             }
         },
+        longitude: {
+            type: mongoose.Decimal128,
+            validate: {
+                validator: (v) => {
+                    const val = parseFloat(v.toString())
+                    return val >= -180.0 && val <= 180.0
+                },
+                message: 'illegal argument',
+                require: true
+            }
+        }
+    },
     zoneGeo: { type: [String] },
     date_year: { 
         
@@ -64,14 +63,7 @@ const schemaEspece = new mongoose.Schema({
 })
 
 const schemaZoneGeo = new mongoose.Schema({
-    name: { 
-        type: String,
-        /*validate: {
-            validator: (v) => v.lenght < 0,
-            message: "le nom ne peut pas être vide",
-            require: true
-        }*/
-    },
+    name: { type: String },
     parent: { type: String },
     children: { type: [String],
 
@@ -91,15 +83,23 @@ const ZoneGeo = mongoose.model('zonegeo', schemaZoneGeo)
 const proxy = process.env.https_proxy || process.env.HTTPS_PROXY || process.env.http_proxy
 const dispatcher = proxy ? new ProxyAgent(proxy) : undefined
 
-
+const checkDbConnection = () => {
+    if (mongoose.connection.readyState !== 1) {
+        throw new BdInacException("BD Inaccessible Error")
+    }
+}
 
 const apiExterneDAO = {
+
+    date : "2020-01-01",
 
     updateNewZoneGeo: async (contactAPI = Contact.contactAPI) => {
 
         //
         //permet de tester si la BD est connectée
         //
+
+        checkDbConnection()
 
         let BDZones = []
 
@@ -266,10 +266,15 @@ const apiExterneDAO = {
     },
 
     updateNewPoisson: async (contactAPI = Contact.contactAPI, APICoordonate = Contact.contactAPI) => {
-
-        let date = "2020"
         
-        let url = "https://api.obis.org/v3/occurrence?startdate=" + date
+        checkDbConnection()
+
+        let url = "https://api.obis.org/v3/occurrence?size=10000&startdate=" + apiExterneDAO.date
+
+        let d = new Date(Date.now())
+
+        //met à jour la date au bon format
+        apiExterneDAO.date = d.toISOString().slice(0, 10) 
 
         let reponse = await contactAPI(url)
 
@@ -280,7 +285,7 @@ const apiExterneDAO = {
         let res = []
 
         try {
-            res = await reponse.json()
+            res = (await reponse.json()).results
         }catch(err) {
 
             throw new ApiInacException("PB API")
@@ -288,12 +293,20 @@ const apiExterneDAO = {
 
         let poissonToAdd = []
 
-        res.forEach(async (elem) => {
+        for (let i=0; i < res.length; i++) {
+
+            let elem = res[i]
 
             try {
 
+                if (elem.species === undefined) {
+                    
+                    //pour passer cet element
+                    throw new Error()
+                }
+
                 let zone = await apiExterneDAO.getPoissonZone(elem.decimalLatitude, elem.decimalLongitude, APICoordonate)
-            
+
                 let espece = new EspeceModel(elem)
 
                 espece.zoneGeo.push(zone)
@@ -305,12 +318,17 @@ const apiExterneDAO = {
                //en ca de PB API
                 if (err.name === "API Inaccessible") {
 
-                    throw new ApiInacException("PB API")
+                    //throw new ApiInacException("PB API")
                 }
+
+                console.log(err)
                 
                 /*else, pass to the next fish*/
             }
-        })
+        
+        }
+
+        console.log(poissonToAdd)
 
         if (poissonToAdd.length > 0) {
 
@@ -335,6 +353,8 @@ const apiExterneDAO = {
 
     getPoissonZone: async (latitude, longitude, contactAPI = Contact.contactAPI) => {
         
+        checkDbConnection()
+
         if (latitude === undefined || longitude === undefined) {
             
             throw new BadFormatException("format invalide")
@@ -368,13 +388,24 @@ const apiExterneDAO = {
                 throw new ApiInacException("PB API")
             }
 
-            let name = res.ocean.name
+            if (res.status.value == 14) {
 
-            if (name === undefined) {
                 throw new ApiInacException("PB API")
             }
+            else if (res.status.value == 15) {
 
-            return name
+                //à modifier pour no value exception
+                throw new BdInacException()
+            }
+
+            if (res.ocean.name === undefined) {
+                
+                throw new ApiInacException("PB API")
+            }
+            else {
+
+                return res.ocean.name
+            }
         }
         catch(err) {
 

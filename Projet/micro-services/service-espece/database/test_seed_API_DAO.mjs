@@ -125,9 +125,9 @@ const testDataZonePoisson1 = [
     {
         "class": "Teleostei",
         "date_year": 2014,
-        "coordonate": {
-            "decimalLatitude": -18.6,
-            "decimalLongitude": 146.49
+        "localisation" : {
+          "latitude": -18.6,
+          "longitude": 146.49
         },
         "family": "Epinephelidae",
         "genus": "Plectropomus",
@@ -137,14 +137,14 @@ const testDataZonePoisson1 = [
         "vernacularName": null,
         "species": "Plectropomus leopardus",
         "speciesid": 218261,
-        "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
+        "zoneGeo": ["Bay of Biscay"]
     },
     {
         "class": "Aves",
         "date_year": 1980,
-        "coordonate": {
-            "decimalLatitude": -38.4151,
-            "decimalLongitude": 145.0846
+        "localisation" : {
+          "latitude": -38.4151,
+          "longitude": 145.0846
         },
         "family": "Pelecanidae",
         "genus": "Pelecanus",
@@ -154,14 +154,14 @@ const testDataZonePoisson1 = [
         "vernacularName": null,
         "species": "Pelecanus conspicillatus",
         "speciesid": 343934,
-        "zoneGeo": ["Bass Strait"]
+        "zoneGeo": ["Bay of Biscay"]
     },
     {
         "class": "Teleostei",
         "date_year": 2014,
-        "coordonate": {
-            "decimalLatitude": 43.7685,
-            "decimalLongitude": -59.163333
+        "localisation" : {
+          "latitude": 43.7685,
+          "longitude": -59.163333
         },
         "family": "Cottidae",
         "genus": "Myoxocephalus",
@@ -171,14 +171,14 @@ const testDataZonePoisson1 = [
         "vernacularName": null,
         "species": "Myoxocephalus octodecemspinosus",
         "speciesid": 159520,
-        "zoneGeo": ["North Atlantic Ocean"]
+        "zoneGeo": ["Bay of Biscay"]
     },
     {
         "class": "Teleostei",
         "date_year": 2010,
-        "coordonate": {
-            "decimalLatitude": 58.2212,
-            "decimalLongitude": -0.536
+        "localisation" : {
+          "latitude": 58.2212,
+          "longitude": -0.536
         },
         "family": "Clupeidae",
         "genus": "Clupea",
@@ -188,14 +188,14 @@ const testDataZonePoisson1 = [
         "vernacularName": null,
         "species": "Clupea harengus",
         "speciesid": 126417,
-        "zoneGeo": ["North Sea"]
+        "zoneGeo": ["Bay of Biscay"]
     },
     {
         "class": "Teleostei",
         "date_year": 2020,
-        "coordonate": {
-            "decimalLatitude": 55.8828,
-            "decimalLongitude": 15.5672
+        "localisation" : {
+          "latitude": 55.8828,
+          "longitude": 15.5672
         },
         "family": "Clupeidae",
         "genus": "Clupea",
@@ -205,51 +205,34 @@ const testDataZonePoisson1 = [
         "vernacularName": null,
         "species": "Clupea harengus",
         "speciesid": 126417,
-        "zoneGeo": ["Baltic Sea"]
+        "zoneGeo": ["Bay of Biscay"]
     }
 ]
 
 const testDataZonePoisson2 = [
     {
-        "class": "Teleostei",
-        "date_year": 2014,
-        "coordonate": {
-            "decimalLatitude": -18.6,
-            "decimalLongitude": 146.49
+        "class": "Aves",
+        "date_year": 1980,
+        "localisation" : {
+          "latitude": -38.4151,
+          "longitude": 145.0846
         },
-        "family": "Epinephelidae",
-        "genus": "Plectropomus",
-        "order": "Perciformes",
+        "family": "Pelecanidae",
+        "genus": "Pelecanus",
+        "order": "Pelecaniformes",
         "phylum": "Chordata",
-        "scientificName": "Plectropomus leopardus",
+        "scientificName": "Pelecanus conspicillatus",
         "vernacularName": null,
-        "species": "Plectropomus leopardus",
-        "speciesid": 218261,
-        "zoneGeo": ["Coastal Waters Of Great Barrier Reef"]
-    },
-    {
-        "class": "Teleostei",
-        "date_year": 2014,
-        "coordonate": {
-            "decimalLatitude": 43.7685,
-            "decimalLongitude": -59.163333
-        },
-        "family": "Cottidae",
-        "genus": "Myoxocephalus",
-        "order": "Perciformes",
-        "phylum": "Chordata",
-        "scientificName": "Myoxocephalus octodecemspinosus",
-        "vernacularName": null,
-        "species": "Myoxocephalus octodecemspinosus",
-        "speciesid": 159520,
-        "zoneGeo": ["North Atlantic Ocean"]
+        "species": "Pelecanus conspicillatus",
+        "speciesid": 343934,
+        "zoneGeo": ["Bay of Biscay"]
     },
     {
         "class": "Teleostei",
         "date_year": 2010,
-        "coordonate": {
-            "decimalLatitude": 58.2212,
-            "decimalLongitude": -0.536
+        "localisation" : {
+          "latitude": 58.2212,
+          "longitude": -0.536
         },
         "family": "Clupeidae",
         "genus": "Clupea",
@@ -259,7 +242,7 @@ const testDataZonePoisson2 = [
         "vernacularName": null,
         "species": "Clupea harengus",
         "speciesid": 126417,
-        "zoneGeo": ["North Sea"]
+        "zoneGeo": ["Bay of Biscay"]
     }
 ]
 
@@ -287,7 +270,7 @@ const seeder = async (num) => {
   }
   else {
 
-    model = mongoose.model('especes', schemaZoneGeo)
+    model = mongoose.model('especes', schemaEspece)
   }
 
   await model.deleteMany({})

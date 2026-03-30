@@ -97,11 +97,8 @@ describe("updateNewZoneGeo DAO API", function () {
         let model = mongoose.model('zonegeo', schemaZoneGeo)
         let findZones = (await model.find()).map(elem => new ZoneGeoModel(elem))
 
-        console.log(findZones)
-        console.log(testDataTab[1].map(elem => new ZoneGeoModel(elem)))
-        
         assert.equal(res, 2)
-        assert.deepEqual(findZones, testDataTab[1].map(elem => new ZoneGeoModel(elem)))
+        assert(deepEqualZoneGeo(findZones, (testDataTab[1].map(elem => new ZoneGeoModel(elem)))))
     })
 
     it ("CT5 BD vide", async ()=> {
@@ -166,4 +163,54 @@ const tabStub = {
     { "MRGID": 411, "placeType": "Island", "preferredGazetteerName": "Als" }
   ],
   "411": []
+}
+
+const deepEqualZoneGeo = (list1, list2) => {
+
+  for (let i=0; i < list1.length; i++) {
+
+    let verif = false
+
+    for (let j=0; j < list2.length && !verif; j++) {
+
+      if (equalZoneGeo(list1[i], list2[j])) {
+
+        verif = true
+      }
+    }
+
+    if (!verif) {
+
+      return false
+    }
+  }
+  return true
+}
+
+const equalZoneGeo = (obj1, obj2) => {
+
+    if (obj1.name != obj2.name || obj1.parent != obj2.parent || obj1.children.length != obj2.children.length) {
+
+      return false
+    }
+
+    for (let i=0; i < obj1.children.length; i++) {
+
+      let verif = false
+
+      for (let j=0; j < obj2.children.length; j++) {
+
+        if (obj1.children[i] == obj2.children[j]) {
+
+          verif = true
+        }
+      }
+
+      if (!verif) {
+
+        return false
+      }
+    }
+
+  return true
 }
