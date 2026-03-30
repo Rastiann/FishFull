@@ -41,6 +41,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'BD Inaccessible Error')
+            assert.equal(err.message, 'BD inaccessible')
         } finally {
             await mongoose.connect(uri)
         }
@@ -83,6 +84,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'Bad Format Error')
+            assert.equal(err.message, 'format invalide')
         }
 
 
@@ -103,6 +105,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
         }
 
     })
@@ -121,6 +124,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
         }
 
 
@@ -139,7 +143,8 @@ describe("addReport DAO Tests", function () {
             await signalementDAO.addReport(obj.mail, obj.localisation, obj.type, obj.description)
             assert(false)
         } catch (err) {
-            assert.equal(err.name, 'Illegal Argument Error')
+            assert.ok(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
         }
 
 
@@ -159,6 +164,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
 
         }
 
@@ -180,6 +186,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'Bad Format Error')
+             assert.equal(err.message, 'format invalide')
         }
 
 
@@ -198,6 +205,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'Bad Format Error')
+            assert.equal(err.message, 'format invalide')
         }
 
 
@@ -217,6 +225,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
         }
 
     })
@@ -235,6 +244,7 @@ describe("addReport DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.ok(err.name, 'Illegal Argument Error')
+            assert.equal(err.message, 'illegal argument')
         }
 
     })
