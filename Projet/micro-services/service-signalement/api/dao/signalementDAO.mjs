@@ -100,7 +100,7 @@ const signalementDAO = {
             }
 
             if (e.name === "MongoNotConnectedError") {
-                throw new BdInacException('Bd inaccessible')
+                throw new BdInacException('BD inaccessible')
             }
             throw e
         }

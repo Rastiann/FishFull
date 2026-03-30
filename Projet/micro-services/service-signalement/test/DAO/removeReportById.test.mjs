@@ -43,6 +43,7 @@ describe("removeReportById DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, 'BD Inaccessible Error')
+            assert.equal(err.message, 'BD inaccessible')
         } finally {
             await mongoose.connect(uri)
         }
@@ -73,6 +74,7 @@ describe("removeReportById DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.message, 'illegal argument')
         }
 
 
@@ -87,6 +89,7 @@ describe("removeReportById DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
+            assert.equal(err.message, 'format invalide')
         }
 
 
@@ -100,6 +103,7 @@ describe("removeReportById DAO Tests", function () {
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Illegal Argument Error")
+            assert.equal(err.message, 'illegal argument')
         }
 
 
