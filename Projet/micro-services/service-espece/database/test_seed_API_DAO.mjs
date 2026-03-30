@@ -5,62 +5,62 @@ const testDataZoneGeo1 = [
     {
       "name": "OceanWorld",
       "parent": null,
-      "Children": ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Baltic Sea"]
+      "children": ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Baltic Sea"]
     },
     {
       "name": "Atlantic Ocean",
       "parent": "OceanWorld",
-      "Children": ["North Atlantic Ocean", "South Atlantic Ocean"]
+      "children": ["North Atlantic Ocean", "South Atlantic Ocean"]
     },
     {
       "name": "Pacific Ocean",
       "parent": "OceanWorld",
-      "Children": ["North Pacific Ocean", "South Pacific Ocean"]
+      "children": ["North Pacific Ocean", "South Pacific Ocean"]
     },
     {
       "name": "Indian Ocean",
       "parent": "OceanWorld",
-      "Children": []
+      "children": []
     },
     {
       "name": "Baltic Sea",
       "parent": "OceanWorld",
-      "Children": ["Baelt Sea"]
+      "children": ["Baelt Sea"]
     },
     {
       "name": "North Atlantic Ocean",
       "parent": "Atlantic Ocean",
-      "Children": ["Bay of Biscay"]
+      "children": ["Bay of Biscay"]
     },
     {
       "name": "South Atlantic Ocean",
       "parent": "Atlantic Ocean",
-      "Children": []
+      "children": []
     },
     {
       "name": "North Pacific Ocean",
       "parent": "Pacific Ocean",
-      "Children": []
+      "children": []
     },
     {
       "name": "South Pacific Ocean",
       "parent": "Pacific Ocean",
-      "Children": ["Bass Strait"]
+      "children": ["Bass Strait"]
     },
     {
       "name": "Baelt Sea",
       "parent": "Baltic Sea",
-      "Children": []
+      "children": []
     },
     {
       "name": "Bay of Biscay",
       "parent": "North Atlantic Ocean",
-      "Children": []
+      "children": []
     },
     {
       "name": "Bass Strait",
       "parent": "South Pacific Ocean",
-      "Children": []
+      "children": []
     }
 ]
 
@@ -68,52 +68,52 @@ const testDataZoneGeo2 = [
     {
     "name": "OceanWorld",
     "parent": null,
-    "Children": ["Atlantic Ocean", "Pacific Ocean", "Baltic Sea"]
+    "children": ["Atlantic Ocean", "Pacific Ocean", "Baltic Sea"]
   },
   {
     "name": "Atlantic Ocean",
     "parent": "OceanWorld",
-    "Children": ["North Atlantic Ocean", "South Atlantic Ocean"]
+    "children": ["North Atlantic Ocean", "South Atlantic Ocean"]
   },
   {
     "name": "Pacific Ocean",
     "parent": "OceanWorld",
-    "Children": ["North Pacific Ocean", "South Pacific Ocean"]
+    "children": ["North Pacific Ocean", "South Pacific Ocean"]
   },
   {
     "name": "Baltic Sea",
     "parent": "OceanWorld",
-    "Children": ["Baelt Sea"]
+    "children": ["Baelt Sea"]
   },
   {
     "name": "North Atlantic Ocean",
     "parent": "Atlantic Ocean",
-    "Children": []
+    "children": []
   },
   {
     "name": "South Atlantic Ocean",
     "parent": "Atlantic Ocean",
-    "Children": []
+    "children": []
   },
   {
     "name": "North Pacific Ocean",
     "parent": "Pacific Ocean",
-    "Children": []
+    "children": []
   },
   {
     "name": "South Pacific Ocean",
     "parent": "Pacific Ocean",
-    "Children": ["Bass Strait"]
+    "children": ["Bass Strait"]
   },
   {
     "name": "Baelt Sea",
     "parent": "Baltic Sea",
-    "Children": []
+    "children": []
   },
   {
     "name": "Bass Strait",
     "parent": "South Pacific Ocean",
-    "Children": []
+    "children": []
   }
 ]
 

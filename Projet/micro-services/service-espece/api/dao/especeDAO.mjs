@@ -230,6 +230,14 @@ const especeDAO = {
         try {
             const allIndividus = await especes.find({}).toArray()
 
+            // Validate that the nom values actually exist in the database
+            for (const opt of options) {
+                const exists = allIndividus.some(esp => esp[opt.niveau] === opt.nom)
+                if (!exists) {
+                    throw new BadFormatException("format invalide")
+                }
+            }
+
             // Filtrer selon les critères cladistiques
             // Un individu est inclus s'il correspond à au moins un des critères
             const filtered = allIndividus.filter(esp =>

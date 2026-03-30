@@ -2,6 +2,8 @@
 import mongoose from 'mongoose'
 import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
+import EspeceModel from "../model/especeModel.mjs"
+import { ProxyAgent, fetch } from 'undici'
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -85,6 +87,12 @@ const Espece = mongoose.model('especes', schemaEspece)
 const ZoneGeo = mongoose.model('zonegeo', schemaZoneGeo)
 
 
+
+const proxy = process.env.https_proxy || process.env.HTTPS_PROXY || process.env.http_proxy
+const dispatcher = proxy ? new ProxyAgent(proxy) : undefined
+
+
+
 const apiExterneDAO = {
 
     updateNewZoneGeo: async (contactAPI = Contact.contactAPI) => {
@@ -111,13 +119,6 @@ const apiExterneDAO = {
 
         let baseUrl = ["https://marineregions.org/rest/getGazetteerRelationsByMRGID.json/", "/?direction=lower&type=partof"]
 
-        let options = {
-            headers: {
-                "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
-                "Accept" : 'application/json'
-            }
-        }
-
         //
         //récupération des zones valide à ajouter à la BD
         //
@@ -137,7 +138,7 @@ const apiExterneDAO = {
 
                 let url = baseUrl[0] + next.id + baseUrl[1]
 
-                let reponse = await contactAPI(url, options)
+                let reponse = await contactAPI(url)
 
                 if (!reponse.ok) {
                     throw new ApiInacException("PB API");
@@ -151,7 +152,6 @@ const apiExterneDAO = {
 
                     throw new ApiInacException("PB API")
                 }
-                
 
                 res.forEach(elem => {
                     
@@ -199,6 +199,8 @@ const apiExterneDAO = {
         //voir BDZones plus haut
 
         let zonesToAdd = []
+        let parentToUpdate = []
+        let zonesParentee = [] //evite les doublons de MAJ des parrent
 
         //garde uniquement les zones non présente dans la BD
         zones.forEach(elem => {
@@ -217,8 +219,30 @@ const apiExterneDAO = {
             if (verif) {
 
                 zonesToAdd.push(elem.toObj())
+
+                //évide de maj les zone ajouté qui sont donc déjà maj
+                if (!(zonesParentee.includes(elem.parent))) {
+
+                    zonesParentee.push(elem.parent)
+                    parentToUpdate.push([elem.parent, elem.name])
+                }
             }
         })
+
+        //permet de mettre à jour les parent des zones ajoutées
+        try {
+
+            parentToUpdate.forEach(async(elem) => {
+
+                await ZoneGeo.updateOne({name:elem[0]}, {$push: {children : elem[1]}})
+            })
+
+        }catch (e) {
+            if (e.name == "MongoNotConnectedError") {
+                throw new BdInacException('BD inaccessible')
+            }
+            throw e
+        }
 
         if (zonesToAdd.length > 0) {
 
@@ -241,8 +265,72 @@ const apiExterneDAO = {
         }
     },
 
-    updateNewPoisson: async () => {
-        //TODO
+    updateNewPoisson: async (contactAPI = Contact.contactAPI, APICoordonate = Contact.contactAPI) => {
+
+        let date = "2020"
+        
+        let url = "https://api.obis.org/v3/occurrence?startdate=" + date
+
+        let reponse = await contactAPI(url)
+
+        if (!reponse.ok) {
+            throw new ApiInacException("PB API");
+        }
+        
+        let res = []
+
+        try {
+            res = await reponse.json()
+        }catch(err) {
+
+            throw new ApiInacException("PB API")
+        }
+
+        let poissonToAdd = []
+
+        res.forEach(async (elem) => {
+
+            try {
+
+                let zone = await apiExterneDAO.getPoissonZone(elem.decimalLatitude, elem.decimalLongitude, APICoordonate)
+            
+                let espece = new EspeceModel(elem)
+
+                espece.zoneGeo.push(zone)
+
+                poissonToAdd.push(espece)
+            }
+            catch(err) {
+
+               //en ca de PB API
+                if (err.name === "API Inaccessible") {
+
+                    throw new ApiInacException("PB API")
+                }
+                
+                /*else, pass to the next fish*/
+            }
+        })
+
+        if (poissonToAdd.length > 0) {
+
+            //ajoute les poissons dans la BD
+            try {
+                
+                let res = await Espece.insertMany(poissonToAdd)
+
+                return res.length
+
+            } catch (e) {
+                if (e.name == "MongoNotConnectedError") {
+                    throw new BdInacException('BD inaccessible')
+                }
+                throw e
+            }
+        }
+        else {
+            return 0
+        }
     },
 
     getPoissonZone: async (latitude, longitude, contactAPI = Contact.contactAPI) => {
@@ -262,21 +350,12 @@ const apiExterneDAO = {
             throw new IllegalArgumentException("Illegal Argument Error")
         }
 
-        let url = "http://api.geonames.org/oceanJSON?lat="+ latitude.toString() +"&lng="+ longitude.toString() +"&radius=1&username=nomi"
-
-        let options = {
-            headers: {
-                "User-Agent" : "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0",
-                "Accept" : 'application/json',
-                "Origin" : "http://api.geonames.org/",
-                "Referer" : "http://api.geonames.org/"
-            }
-        }
+        let url = "https://secure.geonames.org/oceanJSON?lat="+ latitude.toString() +"&lng="+ longitude.toString() +"&radius=1&username=nomi"
 
         try {
 
-            let reponse = await contactAPI(url, options)
-
+            let reponse = await contactAPI(url)
+            
             if (!reponse.ok) {
                 throw new ApiInacException("PB API");
             }
@@ -311,11 +390,12 @@ const apiExterneDAO = {
     }
 }
 
-const Contact = {contactAPI: async(url, options) => {
+
+const Contact = {contactAPI: async(url) => {
 
     try {
 
-        return await fetch(url, options)
+        return await fetch(url, { dispatcher })
     }
     catch(e) {
 

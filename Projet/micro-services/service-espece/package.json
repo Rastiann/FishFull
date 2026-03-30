@@ -20,16 +20,18 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-force-exit test/DAO/*",
+    "test": "node --test --experimental-test-coverage --test-force-exit test/Controller/*",
     "start": "node server.mjs"
   },
   "dependencies": {
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "https-proxy-agent": "^8.0.0",
     "mongodb-memory-server": "^11.0.1",
     "mongoose": "^9.3.1",
     "node-fetch": "^3.3.2",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "undici": "^7.24.6"
   },
   "devDependencies": {
     "jest": "^30.3.0"

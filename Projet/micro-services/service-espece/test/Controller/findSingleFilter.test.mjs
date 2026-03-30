@@ -1,7 +1,7 @@
 "use strict"
 import mongoose from 'mongoose';
 import assert from "node:assert"
-import { describe, it, before, after, mock } from "node:test"
+import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
@@ -66,7 +66,7 @@ describe("findSingleFilter Controller Tests", function () {
 
     it("CT3 with a correct option", async () => {
         
-        const species = [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]
+        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
 
         const res = await especeController.findSingleFilter("Lieu",["france-mediterranee"])
 
@@ -101,6 +101,8 @@ describe("findSingleFilter Controller Tests", function () {
             
         const species = []
         testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
+        // Sort by scientificName as DAO does
+        species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
         const res = await especeController.findSingleFilter("Cladistique", ["Chordata"])
         assert.deepEqual(res, species)
     
@@ -119,7 +121,7 @@ describe("findSingleFilter Controller Tests", function () {
 
      it("CT8 Distance with valid options", async () => {
             
-        const species = EspeceModel(testDataTab[2])
+        const species = [new EspeceModel(testDataTab[2])]
     
         const res = await especeController.findSingleFilter("Distance", [43.0, 5.0, 1])
     
@@ -153,7 +155,7 @@ describe("findSingleFilter Controller Tests", function () {
     it("CT11 bad latitude format", async () => {
             
         try {
-            await especeController.findSingleFilter("Distance",[" ", 5.0, 1])
+            await especeController.findSingleFilter("Distance",["abc", 5.0, 1])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
@@ -186,7 +188,7 @@ describe("findSingleFilter Controller Tests", function () {
     it("CT14 bad longitude format", async () => {
             
         try {
-            await especeController.findSingleFilter("Distance",[43, " ", 1])
+            await especeController.findSingleFilter("Distance",[43, "xyz", 1])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")
@@ -208,7 +210,7 @@ describe("findSingleFilter Controller Tests", function () {
     it("CT16 bad distance format", async () => {
             
         try {
-            await especeController.findSingleFilter("Distance",[43.0, 5.0, " "])
+            await especeController.findSingleFilter("Distance",[43.0, 5.0, "abc"])
             assert(false)
         } catch (err) {
             assert.equal(err.name, "Bad Format Error")

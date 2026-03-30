@@ -1,6 +1,258 @@
 "use strict"
-import { describe, it, before, beforeEach, after } from "node:test"
+import { describe, it, before, after } from "node:test"
+import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
 import server from "../../server.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
+
+
+
+let mongod=null
+let maConnexion = null
+let uri
+const requestWithSupertest = supertest(server)
+
+describe("listing_filter_type_options Route Tests", function () {
+
+     before(async () => {
+    
+        if (mongoose.connection.readyState !== 0) {
+            await mongoose.connection.close()
+        }
+        const { MongoMemoryServer } = await import('mongodb-memory-server')
+        mongod = await MongoMemoryServer.create({
+            binary: {
+                version: "6.0.5" // version stable
+            }
+        });
+        uri = mongod.getUri()
+        await mongoose.connect(uri)
+    })
+
+    beforeEach(async () => {
+        // Vide la bd et la reremplie avec des données de tests
+        await seeder()
+    })
+
+    after(async () => {
+        await mongoose.connection.close()
+        await mongod.stop()
+    
+    })
+
+    it("CT1 GET /listing/filter/Lieu/[france-mediterranee]", async ()=> {
+        
+        await mongoose.connection.close()
+
+        const type = "Lieu"
+        const options = ["france-mediterranee"]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,500)
+        maConnexion = await mongoose.connect(uri)
+    });
+
+    it("CT2 GET /listing/filter/Lieu/[salutjexistepas]", async ()=> {
+        
+
+        const type = "Lieu"
+        const options = ["salutjexistepas"]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+        
+
+    });
+
+    it("CT3 GET /listing/filter/Lieu/[france-mediterranee]", async ()=> {
+
+        const type = "Lieu"
+        const options = ["france-mediterranee"]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,200)
+        assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER
+
+    });
+
+
+    it("CT4 GET /listing/filter/Lieu/bonjour", async ()=> {
+        
+        const type = "Lieu"
+        const options = "bonjour"
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+
+    });
+
+    it("CT5 GET /listing/filter/Cladistique/[]", async ()=> {
+        
+        const type = "Cladistique"
+        const options = []
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+
+    });
+
+    it("CT6 GET /listing/filter/Cladistique/['Chordata']", async ()=> {
+        
+        const type = "Cladistique"
+        const options = ["Chordata"]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,200)
+        assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER 
+
+    });
+
+    it("CT7 GET /listing/filter/Cladistique/bonjour", async ()=> {
+        
+        const type = "Cladistique"
+        const options = "bonjour"
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+
+    });
+
+
+    it("CT8 GET /listing/filter/Distance/[43.O,5.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0,5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,200)
+        assert.deepEqual(response.body, [EspeceModel(testDataTab[2])]) // A CHANGER
+
+    });
+
+    it("CT9 GET /listing/filter/Distance/[-91.O,5.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [-91.0,5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+
+    });
+
+    it("CT10 GET /listing/filter/Distance/[91.O,5.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [91.0,5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+
+    });
+
+    it("CT11 GET /listing/filter/Distance/[' ',5.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [' ',5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+    });
+
+    it("CT12 GET /listing/filter/Distance/[43.O,-181.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0,-181.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+    });
+
+    it("CT13 GET /listing/filter/Distance/[43.O,181.0,1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0,181.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+    });
+
+    it("CT14 GET /listing/filter/Distance/[43.O,' ',1]", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0," ",1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+    });
+
+    it("CT15 GET /listing/filter/Distance/[43.O,5.0,0]", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0,5.0,0]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "illegal argument"})
+    });
+
+    it("CT16 GET /listing/filter/Distance/[43.O,5.0,' ']", async ()=> {
+        
+        const type = "Distance"
+        const options = [43.0,5.0," "]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+    });
+
+    it("CT17 GET /listing/filter/salut/[43.O,5.0,1]", async ()=> {
+        
+        const type = "salut"
+        const options = [43.0,5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,400)
+        assert.deepEqual(response.body, {message: "format invalide"})
+    });
+
+    /*it("CT18 GET /listing/filter/salut/[43.O,5.0,1]", async ()=> {
+        
+        const type = "salut"
+        const options = [43.0,5.0,1]
+
+        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+
+        assert.equal(response.status,500)
+        assert.deepEqual(response.body, {message: "format invalide"})
+    });*/
+
+
+})
