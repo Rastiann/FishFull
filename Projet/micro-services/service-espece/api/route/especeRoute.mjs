@@ -35,10 +35,11 @@ router
     })
 
 router
-    .route('/filter/:type/:options')
-    .get(async (req, res) => {
-         try {
-            res.status(200).send(await especeController.findSingleFilter(req.params.type, req.params.options))
+    .route('/filter/:type/')
+    .post(async (req, res) => {
+        try {
+            const {options} = req.body
+            res.status(200).send(await especeController.findSingleFilter(req.params.type, options))
         } catch (e) {
             res.status(e.statusCode).send({
                 message: e.name

@@ -1,5 +1,5 @@
 "use strict"
-import { describe, it, before, after } from "node:test"
+import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
 import server from "../../server.mjs"
@@ -9,7 +9,7 @@ import assert from "node:assert";
 
 
 let mongod=null
-let maConnexion = null
+//let maConnexion = null
 let uri
 const requestWithSupertest = supertest(server)
 
@@ -48,10 +48,14 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Lieu"
         const options = ["france-mediterranee"]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+
+        await mongoose.connect(uri)
 
         assert.equal(response.status,500)
-        maConnexion = await mongoose.connect(uri)
+        
     });
 
     it("CT2 GET /listing/filter/Lieu/[salutjexistepas]", async ()=> {
@@ -60,8 +64,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Lieu"
         const options = ["salutjexistepas"]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
         
@@ -73,8 +79,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Lieu"
         const options = ["france-mediterranee"]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,200)
         assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER
 
@@ -86,8 +94,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Lieu"
         const options = "bonjour"
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
 
@@ -98,8 +108,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Cladistique"
         const options = []
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
 
@@ -110,8 +122,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Cladistique"
         const options = ["Chordata"]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,200)
         assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER 
 
@@ -122,8 +136,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Cladistique"
         const options = "bonjour"
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
 
@@ -135,8 +151,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0,5.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,200)
         assert.deepEqual(response.body, [EspeceModel(testDataTab[2])]) // A CHANGER
 
@@ -147,8 +165,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [-91.0,5.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
 
@@ -159,8 +179,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [91.0,5.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
 
@@ -171,8 +193,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [' ',5.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
     });
@@ -182,8 +206,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0,-181.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
     });
@@ -193,8 +219,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0,181.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
     });
@@ -204,8 +232,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0," ",1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
     });
@@ -215,8 +245,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0,5.0,0]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "illegal argument"})
     });
@@ -226,8 +258,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "Distance"
         const options = [43.0,5.0," "]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
     });
@@ -237,8 +271,10 @@ describe("listing_filter_type_options Route Tests", function () {
         const type = "salut"
         const options = [43.0,5.0,1]
 
-        const response = await requestWithSupertest.get(`/filter/${type}/${options}`)
-
+        const response = await requestWithSupertest.post(`/listing/filter/${type}`)
+            .set('Content-type', 'application/json')
+            .send({options : options})
+        
         assert.equal(response.status,400)
         assert.deepEqual(response.body, {message: "format invalide"})
     });
