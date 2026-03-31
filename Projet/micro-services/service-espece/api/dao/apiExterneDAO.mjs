@@ -174,6 +174,8 @@ const apiExterneDAO = {
 
                             if (elem2.name == next.name) {
 
+                                //console.log(elem.preferredGazetteerName)
+
                                 elem2.children.push(elem.preferredGazetteerName)
                             }
                         })
@@ -232,10 +234,11 @@ const apiExterneDAO = {
         //permet de mettre à jour les parent des zones ajoutées
         try {
 
-            parentToUpdate.forEach(async(elem) => {
+            for (let i=0; i < parentToUpdate.length; i++) {
 
+                let elem = parentToUpdate[i]
                 await ZoneGeo.updateOne({name:elem[0]}, {$push: {children : elem[1]}})
-            })
+            }
 
         }catch (e) {
             if (e.name == "MongoNotConnectedError") {

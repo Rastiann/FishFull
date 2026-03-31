@@ -28,10 +28,6 @@ describe("updateNewZoneGeo DAO API", function () {
         await mongoose.connect(uri)
     })
 
-    beforeEach(async () => {
-        
-    })
-
     after(async () => {
         await mongoose.connection.close()
         await mongod.stop()
@@ -112,7 +108,7 @@ describe("updateNewZoneGeo DAO API", function () {
         let findZones = (await model.find()).map(elem => new ZoneGeoModel(elem))
 
         assert.equal(res, 12)
-        assert.deepEqual(findZones, testDataTab[1].map(elem => new ZoneGeoModel(elem)))
+        assert(deepEqualZoneGeo(findZones, (testDataTab[1].map(elem => new ZoneGeoModel(elem)))))
     })
 
 })
