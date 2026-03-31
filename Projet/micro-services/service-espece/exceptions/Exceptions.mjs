@@ -45,3 +45,11 @@ export class ApiInacException extends Error {
         this.statusCode = 500
     }
 }
+
+export class NoRespApiException extends Error {
+    constructor(message) {
+        super(message)
+        this.name = "No API Answer Error"
+        this.statusCode = 500
+    }
+}

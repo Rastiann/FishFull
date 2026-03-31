@@ -37,18 +37,35 @@ describe("updateNewZoneGeo DAO API", function () {
         await mongoose.connection.close()
         await mongod.stop()
     })
-
+    /*
     it ("tests", async()=> {
+
+        const stubAPI = async()=>{
+            let obj = {"ocean":{"name":"Bay of Biscay"}}
+            let reponse = new Response(JSON.stringify(obj), {status : 200})
+            return reponse
+        }
+
+        let model = mongoose.model('especes', schemaEspece)
+        model.deleteMany({})
+        let findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
+
+        console.log(findEspeces.length)
 
         apiExterneDAO.date = "2026-01-01"
 
-        let res = await apiExterneDAO.updateNewPoisson()
+        let res = await apiExterneDAO.updateNewPoisson(stubSousAPI)
         console.log(res)
         console.log(apiExterneDAO.date)
-    })
+
+        
+        findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
+
+        console.log(findEspeces.length)
+    })*/
 
     
-    /*it ("CT1 API inactive", async ()=> {
+    it ("CT1 API inactive", async ()=> {
 
         const stubAPINull = async()=>{
             let obj = {}
@@ -167,13 +184,16 @@ describe("updateNewZoneGeo DAO API", function () {
             assert.equal(err.name, "API Inaccessible")
         }
 
-    })*/
+    })
 
 })
 
 const stubSousAPI = async(latitude, longitude) => {
-
-    return "Bay of Biscay"
+    
+    let obj = {"ocean":{"name":"Bay of Biscay"}}
+    let reponse = new Response(JSON.stringify(obj), {status : 200})
+    return reponse
+    
 }
 
 //stub de l'API fonctionnelle
@@ -181,7 +201,7 @@ const stubAPI = async(url, options)=>{
 
     let id = url.split("startdate=")[1]
 
-    let reponse = new Response(JSON.stringify(tabStub[id]), {status : 200})
+    let reponse = new Response(JSON.stringify({results : tabStub[id]}), {status : 200})
     return reponse
 }
 

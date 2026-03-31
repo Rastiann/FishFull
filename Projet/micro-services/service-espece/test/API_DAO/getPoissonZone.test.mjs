@@ -166,4 +166,26 @@ describe("getPoissonZone DAO API", function () {
             assert.equal(err.name, "Bad Format Error")
         }
     })
+
+    it("CT9 OK mais pas de réponse", async()=> {
+
+        const stubAPI = async()=>{
+            let obj = {"status":{"value":"15"}}
+            let reponse = new Response(JSON.stringify(obj), {status : 200})
+            return reponse
+        }
+
+        let latitude = 20.0
+        let longitude = 20.0
+
+        try {
+
+            console.log(await apiExterneDAO.getPoissonZone(latitude, longitude, stubAPI))
+            assert(false)
+        }
+        catch(err) {
+
+            assert.equal(err.name, "No API Answer Error")
+        }
+    })
 })

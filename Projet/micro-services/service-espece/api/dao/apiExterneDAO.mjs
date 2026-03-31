@@ -1,6 +1,6 @@
 "use strict"
 import mongoose from 'mongoose'
-import { ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
+import { NoRespApiException, ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
 import EspeceModel from "../model/especeModel.mjs"
 import Undici, { ProxyAgent, fetch } from 'undici'
@@ -269,7 +269,7 @@ const apiExterneDAO = {
         
         checkDbConnection()
 
-        let url = "https://api.obis.org/v3/occurrence?size=10000&startdate=" + apiExterneDAO.date
+        let url = "https://api.obis.org/v3/occurrence?size=1000&startdate=" + apiExterneDAO.date
 
         let d = new Date(Date.now())
 
@@ -318,17 +318,15 @@ const apiExterneDAO = {
                //en ca de PB API
                 if (err.name === "API Inaccessible") {
 
-                    //throw new ApiInacException("PB API")
+                    throw new ApiInacException("PB API")
                 }
 
-                console.log(err)
+                //console.log(err)
                 
                 /*else, pass to the next fish*/
             }
         
         }
-
-        console.log(poissonToAdd)
 
         if (poissonToAdd.length > 0) {
 
@@ -388,17 +386,14 @@ const apiExterneDAO = {
                 throw new ApiInacException("PB API")
             }
 
-            if (res.status.value == 14) {
+            if (res.status != undefined) {
 
-                throw new ApiInacException("PB API")
-            }
-            else if (res.status.value == 15) {
-
-                //à modifier pour no value exception
-                throw new BdInacException()
+                if (res.status.value == 15) {
+                    throw new NoRespApiException("API Has No Answer For This Data")
+                }
             }
 
-            if (res.ocean.name === undefined) {
+            if (res.ocean === undefined) {
                 
                 throw new ApiInacException("PB API")
             }
@@ -416,6 +411,10 @@ const apiExterneDAO = {
             else if (err.name === "TypeError") {
 
                 throw new ApiInacException("PB API")
+            }
+            else if (err.name === "No API Answer Error") {
+
+                throw new NoRespApiException("API Has No Answer For This Data")
             }
         }
     }
