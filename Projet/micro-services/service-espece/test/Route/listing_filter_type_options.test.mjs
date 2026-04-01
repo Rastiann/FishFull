@@ -2,7 +2,7 @@
 import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
-import server from "../../server.mjs"
+import server from "../../app.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
 
@@ -69,7 +69,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
         
 
     });
@@ -89,17 +89,17 @@ describe("listing_filter_type_options Route Tests", function () {
     });
 
 
-    it("CT4 GET /listing/filter/Lieu/bonjour", async ()=> {
+    it("CT4 GET /listing/filter/Lieu/[]", async ()=> {
         
         const type = "Lieu"
-        const options = "bonjour"
+        const options = "[]"
 
         const response = await requestWithSupertest.post(`/listing/filter/${type}`)
             .set('Content-type', 'application/json')
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
 
     });
 
@@ -113,14 +113,14 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
 
     });
 
     it("CT6 GET /listing/filter/Cladistique/['Chordata']", async ()=> {
         
         const type = "Cladistique"
-        const options = ["Chordata"]
+        const options = [{niveau : "phylum", nom :"Chordata"}]
 
         const response = await requestWithSupertest.post(`/listing/filter/${type}`)
             .set('Content-type', 'application/json')
@@ -134,14 +134,14 @@ describe("listing_filter_type_options Route Tests", function () {
     it("CT7 GET /listing/filter/Cladistique/bonjour", async ()=> {
         
         const type = "Cladistique"
-        const options = "bonjour"
+        const options = [{niveau: "invalid", nom: "Chordata"}]
 
         const response = await requestWithSupertest.post(`/listing/filter/${type}`)
             .set('Content-type', 'application/json')
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
 
     });
 
@@ -170,7 +170,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
 
     });
 
@@ -184,7 +184,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
 
     });
 
@@ -198,7 +198,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     });
 
     it("CT12 GET /listing/filter/Distance/[43.O,-181.0,1]", async ()=> {
@@ -211,7 +211,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     });
 
     it("CT13 GET /listing/filter/Distance/[43.O,181.0,1]", async ()=> {
@@ -224,7 +224,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     });
 
     it("CT14 GET /listing/filter/Distance/[43.O,' ',1]", async ()=> {
@@ -237,7 +237,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     });
 
     it("CT15 GET /listing/filter/Distance/[43.O,5.0,0]", async ()=> {
@@ -250,7 +250,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "illegal argument"})
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     });
 
     it("CT16 GET /listing/filter/Distance/[43.O,5.0,' ']", async ()=> {
@@ -263,7 +263,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     });
 
     it("CT17 GET /listing/filter/salut/[43.O,5.0,1]", async ()=> {
@@ -276,7 +276,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,400)
-        assert.deepEqual(response.body, {message: "format invalide"})
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     });
 
     /*it("CT18 GET /listing/filter/salut/[43.O,5.0,1]", async ()=> {

@@ -10,8 +10,6 @@ const PASSWORD = "secret-pass-sae-fish"
 const checkPassword = (req, res, next) => {
     const password = req.params.password
 
-    console.log(req.params)
-
     if (!req.params) {
         return res.status(400).send({ message: "illegal argument" })
     }

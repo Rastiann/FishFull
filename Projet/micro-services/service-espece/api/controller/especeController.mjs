@@ -26,7 +26,7 @@ const especeController = {
             case "Distance":
                 return await especeDAO.findFilterDistance(options)
             default:
-                throw new BadFormatException('Format Invalide')
+                throw new BadFormatException('Bad Format Error')
         }
     },
     findListFilters: () => { return especeModel.TYPES },

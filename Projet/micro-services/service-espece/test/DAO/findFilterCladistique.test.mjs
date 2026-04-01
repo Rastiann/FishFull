@@ -75,7 +75,7 @@ describe("findFilterCladistique DAO Tests", function () {
 
     })
 
-    it("CT4 Cladistique with one option", async () => {
+    it("CT4 Cladistique with one invalid option", async () => {
 
         try {
             await especesDAO.findFilterCladistique([{niveau: "invalid", nom: "Chordata"}])

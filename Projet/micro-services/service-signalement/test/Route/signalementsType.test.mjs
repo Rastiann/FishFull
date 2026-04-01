@@ -1,7 +1,7 @@
 "use strict"
 import { describe, it, before, beforeEach, after } from "node:test"
 import supertest from "supertest"
-import server from "../../server.mjs"
+import server from "../../app.mjs"
 import assert from "node:assert";
 import signalementModel from "../../api/model/signalementModel.mjs"
 
@@ -26,7 +26,7 @@ describe("get signalements Type Route Tests", function () {
         
     });
 
-     it("CT3 get /signalement/type micro service pas actif", async ()=> {
+    it("CT3 get /signalement/type micro service pas actif", async ()=> {
         
 
         //TEST PROXY

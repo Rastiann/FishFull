@@ -58,6 +58,7 @@ describe("findFilterLieu DAO Tests", function () {
     it("CT2 Lieu without options", async () => {
 
         try {
+            //bonjour
             await especesDAO.findFilterLieu([])
             assert(false)
         } catch (err) {

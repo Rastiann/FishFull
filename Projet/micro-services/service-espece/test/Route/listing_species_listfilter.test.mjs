@@ -2,7 +2,7 @@
 import { describe, it, before, after, beforeEach } from "node:test"
 import { seeder } from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
-import server from "../../server.mjs"
+import server from "../../app.mjs"
 import mongoose from "mongoose"
 import assert from "node:assert"
 
