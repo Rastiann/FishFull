@@ -149,13 +149,16 @@ const especeDAO = {
 
     findFilterLieu: async (options) => {
         checkDbConnection()
+        console.log("eeeeeeeeeeee")
         if (!options) {
             throw new BadFormatException("format invalide")
         }
+        console.log("eeeeeeeeeeee")
 
         if (!Array.isArray(options)) {
             throw new BadFormatException("format invalide")
         }
+        console.log("eeeeeeeeeeee")
 
         if (options.length === 0) {
             throw new IllegalArgumentException("illegal argument")
