@@ -39,10 +39,10 @@ describe("statistique Route Tests", function () {
         await mongod.stop()
     })
 
-    it("CT1 POST /statistique/asie-est/[] - BD inactive", async () => {
+    it("CT1 POST /statistique/france/[] - BD inactive", async () => {
         await mongoose.connection.close()
 
-        const zone = "asie-est"
+        const zone = "france"
         const dates = []
 
         const obj = {
@@ -73,164 +73,244 @@ describe("statistique Route Tests", function () {
         assert.deepEqual(response.body, [])
     })
 
-    it("CT3 GET /statistique/usa-cote-ouest/[2021,null] - date1 seulement", async () => {
-        const zone = "usa-cote-ouest"
-        const dates = [2021, null]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT3 POST /statistique/france-mediterranee/[2020,null] - date1 seulement", async () => {
+        const zone = "france-mediterranee"
+        const dates = [2020, null]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])])
     })
 
-    it("CT4 GET /statistique/usa-cote-ouest/[null,2021] - date2 seulement", async () => {
-        const zone = "usa-cote-ouest"
-        const dates = [null, 2021]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT4 POST /statistique/france-mediterranee/[null,2020] - date2 seulement", async () => {
+        const zone = "france-mediterranee"
+        const dates = [null, 2023]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2])])
     })
 
-    it("CT5 GET /statistique/usa-cote-ouest/[2021,2025] - date1 et date2", async () => {
-        const zone = "usa-cote-ouest"
-        const dates = [2021, 2025]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT5 POST /statistique/france-mediterranee/[2020,2023] - date1 et date2", async () => {
+        const zone = "france-mediterranee"
+        const dates = [2020, 2023]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])])
     })
 
-    it("CT6 GET /statistique/jexistepas/[] - Zone non enregistrée", async () => {
+    it("CT6 POST /statistique/jexistepas/[] - Zone non enregistrée", async () => {
         const zone = "jexistepas"
-        const dates = []
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const dates = [2019, 2020]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "unregistered zone" })
+        assert.deepEqual(response.body, {message: "Zone Not Registered Error"})
     })
 
-    it("CT7 GET /statistique/null/[] - Zone null", async () => {
-        const zone = null
-        const dates = []
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT7 POST /statistique/67/[] - Zone bad foramt", async () => {
+        const zone = 67
+        const dates = [2019, 2020]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "bad parameters" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT8 GET /statistique/usa-cote-ouest/[yo,null] - date1 format invalide", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT8 POST /statistique/france-mediterraneet/[yo,null] - date1 format invalide", async () => {
+        const zone = "france-mediterranee"
         const dates = ["yo", null]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT9 GET /statistique/usa-cote-ouest/[null,yo] - date2 format invalide", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT9 POST /statistique/france-mediterranee/[null,yo] - date2 format invalide", async () => {
+        const zone = "france-mediterranee"
         const dates = [null, "yo"]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT10 GET /statistique/usa-cote-ouest/[1899,2000] - date1 hors borne inférieure", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT10 GET /statistique/france-mediterranee/[1899,2000] - date1 hors borne inférieure", async () => {
+        const zone = "france-mediterranee"
         const dates = [1899, 2000]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
 
-    it("CT11 GET /statistique/usa-cote-ouest/[dateActuelle+1,2000] - date1 dans le futur", async () => {
-        const zone = "usa-cote-ouest"
-        const dates = [dateActuelle + 1, 2000]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT11 POST /statistique/france-mediterranee/[dateActuelle+1,2000] - date1 dans le futur", async () => {
+        const zone = "france-mediterranee"
+        const dates = [dateActuelle+1, 2000]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
 
-    it("CT12 GET /statistique/usa-cote-ouest/[2000,1899] - date2 hors borne inférieure", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT12 POST /statistique/france-mediterranee/[2000,1899] - date2 hors borne inférieure", async () => {
+        const zone = "france-mediterranee"
         const dates = [2000, 1899]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
 
-    it("CT13 GET /statistique/usa-cote-ouest/[2000,dateActuelle+1] - date2 dans le futur", async () => {
-        const zone = "usa-cote-ouest"
-        const dates = [2000, dateActuelle + 1]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+    it("CT13 POST /statistique/france-mediterranee/[2000,dateActuelle+1] - date2 dans le futur", async () => {
+        const zone = "france-mediterranee"
+        const dates = [2000, dateActuelle+1]
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
 
-    it("CT14 GET /statistique/usa-cote-ouest/[2000,2000,2000] - trop de dates", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT14 POST /statistique/france/[2000,2000,2000] - trop de dates", async () => {
+        const zone = "france-mediterranee"
         const dates = [2000, 2000, 2000]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
 
-    it("CT15 GET /statistique/usa-cote-ouest/[null,yo] - date2 mauvais format", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT15 POST /statistique/france-mediterranee/[null,yo] - date2 mauvais format", async () => {
+        const zone = "france-mediterranee"
         const dates = [null, "yo"]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "bad parameters" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT16 GET /statistique/usa-cote-ouest/[yo,null] - date1 mauvais format", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT16 POST /statistique/usa-cote-ouest/[yo,null] - date1 mauvais format", async () => {
+        const zone = "france-mediterranee"
         const dates = ["yo", null]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "bad parameters" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT17 GET /statistique/usa-cote-ouest/[2000,yo] - date2 mauvais format", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT17 POST /statistique/france-mediterranee/[2000,yo] - date2 mauvais format", async () => {
+        const zone = "france-mediterranee"
         const dates = [2000, "yo"]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "bad parameters" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
-    it("CT18 GET /statistique/usa-cote-ouest/[yo,2000] - date1 mauvais format", async () => {
-        const zone = "usa-cote-ouest"
+    it("CT18 POST /statistique/france-mediterranee/[yo,2000] - date1 mauvais format", async () => {
+        const zone = "france-mediterranee"
         const dates = ["yo", 2000]
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "bad parameters" })
+        assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
 
     // CT19 - Microservice inactif → 500
