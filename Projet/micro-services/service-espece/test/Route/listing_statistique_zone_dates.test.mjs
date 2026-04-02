@@ -129,7 +129,7 @@ describe("statistique Route Tests", function () {
             .set('Content-type', 'application/json')
             .send(obj)
         
-        assert.equal(response.status, 400)
+        assert.equal(response.status, 404)
         assert.deepEqual(response.body, {message: "Zone Not Registered Error"})
     })
 

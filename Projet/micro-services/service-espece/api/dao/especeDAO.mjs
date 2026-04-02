@@ -16,6 +16,9 @@ const especeDAO = {
 
     findStatsByZone: async (zone, dates) => {
         checkDbConnection()
+        
+        
+        dates = dates.filter((date) => date !== null && date !== undefined)
 
         if (
             !Array.isArray(dates) ||
@@ -171,7 +174,7 @@ const especeDAO = {
         const validZones = await zoneGeo.find({}).toArray()
         const validZoneNames = validZones.map(z => z.name)
         if (!options.every(zone => validZoneNames.includes(zone))) {
-            throw new BadFormatException("Bad Format Error")
+            throw new BadFormatException("format invalide")
         }
 
         try {
@@ -223,14 +226,14 @@ const especeDAO = {
             throw new IllegalArgumentException("illegal argument")
         }
 
-        console.log("eeeeeeeeeeeeee")
+        
 
         const validNiveaux = ['phylum', 'class', 'order', 'family', 'genus', 'species']
         if (!options.every(opt => opt && typeof opt === 'object' && opt.niveau && opt.nom && validNiveaux.includes(opt.niveau))) {
             throw new BadFormatException("format invalide")
         }
 
-        console.log("aaaaaaaaaaaaaaaaaaaa")
+       
 
         try {
             const allIndividus = await especes.find({}).toArray()
@@ -357,7 +360,7 @@ const especeDAO = {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
-            console.log(e)
+            
             throw e
         }
     }

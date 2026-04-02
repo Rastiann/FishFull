@@ -84,8 +84,12 @@ describe("listing_filter_type_options Route Tests", function () {
             .set('Content-type', 'application/json')
             .send({options : options})
         
+        const species = [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]
+
+        const expected = species.sort((a,b) => a.scientificName.localeCompare(b.scientificName))
+
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER
+        assert.deepEqual(response.body, expected)
 
     });
 
@@ -127,8 +131,10 @@ describe("listing_filter_type_options Route Tests", function () {
             .set('Content-type', 'application/json')
             .send({options : options})
         
+        const species = testDataTab.map(espece => new EspeceModel(espece)).sort((a, b) => a.scientificName.localeCompare(b.scientificName))
+
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER 
+        assert.deepEqual(response.body, species)
 
     });
 

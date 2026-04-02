@@ -103,7 +103,7 @@ describe("findSingleFilter Controller Tests", function () {
         testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         // Sort by scientificName as DAO does
         species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
-        const res = await especeController.findSingleFilter("Cladistique", ["Chordata"])
+        const res = await especeController.findSingleFilter("Cladistique", [{niveau: "phylum", nom: "Chordata"}])
         assert.deepEqual(res, species)
     
     })

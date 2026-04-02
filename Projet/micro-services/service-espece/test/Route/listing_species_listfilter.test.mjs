@@ -47,7 +47,7 @@ describe("listfilter Route Tests", function () {
 
         const response = await requestWithSupertest.get(`/listing/listfilter`)
 
-        assert.equal(response.status, 500)
+        assert.equal(response.status, 200) //la bd n'est pas appelée puisqu'on récupère un objet statique
         await mongoose.connect(uri)
     })
 

@@ -1,24 +1,31 @@
 "use strict"
-
 export default class Espece {
-
     static get TYPES() {
         return ["Lieu", "Cladistique", "Distance"]
     }
-
     constructor(obj) {
+        const toFloat = (val) => {
+            const parsedFloat = parseFloat(val?.toString())
+            if (isNaN(parsedFloat)){
+                return null
+            }
+            return parsedFloat
+        }
 
         if (obj.localisation != undefined) {
             this.localisation = {
-                latitude : parseFloat(obj.localisation.latitude?.toString()),
-                longitude : parseFloat(obj.localisation.longitude?.toString())
+                latitude: toFloat(obj.localisation.latitude),
+                longitude: toFloat(obj.localisation.longitude)
             }
-        }
-        else {
+        } else if (obj.coordonate != undefined) {
             this.localisation = {
-                
-                latitude : parseFloat(obj.decimalLatitude?.toString()),
-                longitude : parseFloat(obj.decimalLongitude?.toString())
+                latitude: toFloat(obj.coordonate.decimalLatitude),
+                longitude: toFloat(obj.coordonate.decimalLongitude)
+            }
+        } else {
+            this.localisation = {
+                latitude: toFloat(obj.decimalLatitude),
+                longitude: toFloat(obj.decimalLongitude)
             }
         }
 
