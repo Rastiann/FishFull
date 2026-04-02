@@ -83,7 +83,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, [new OccurenceModel(testDataTab[3]), new OccurenceModel(testDataTab[7])])
     })
@@ -98,7 +98,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, [new OccurenceModel(testDataTab[2])])
     })
@@ -113,7 +113,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, [new OccurenceModel(testDataTab[3]), new OccurenceModel(testDataTab[7]), new OccurenceModel(testDataTab[2])])
     })
@@ -128,7 +128,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 404)
         assert.deepEqual(response.body, {message: "Zone Not Registered Error"})
     })
@@ -143,7 +143,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -158,7 +158,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -173,7 +173,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -188,7 +188,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
@@ -203,7 +203,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
@@ -218,7 +218,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
@@ -233,7 +233,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
@@ -248,7 +248,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Illegal Argument Error"})
     })
@@ -263,7 +263,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -278,7 +278,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -293,7 +293,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })
@@ -308,7 +308,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.post(`/statistique/`)
             .set('Content-type', 'application/json')
             .send(obj)
-        
+
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, {message: "Bad Format Error"})
     })

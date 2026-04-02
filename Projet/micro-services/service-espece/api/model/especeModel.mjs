@@ -7,6 +7,13 @@ export default class Espece {
     }
 
     constructor(obj) {
+        const toFloat = (val) => {
+            const parsedFloat = parseFloat(val?.toString())
+            if (isNaN(parsedFloat)){
+                return null
+            }
+            return parsedFloat
+        }
 
         this.speciesid = obj.speciesid
         this.scientificName = obj.scientificName

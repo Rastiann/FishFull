@@ -15,20 +15,22 @@ const requestWithSupertest = supertest(server)
 describe("listing Route Tests", function () {
 
     before(async () => {
-        if (mongoose.connection.readyState !== 0) {
-            await mongoose.connection.close()
-        }
-        const { MongoMemoryServer } = await import('mongodb-memory-server')
-        mongod = await MongoMemoryServer.create({
-            binary: {
-                version: "6.0.5"
+
+            if (mongoose.connection.readyState !== 0) {
+                await mongoose.connection.close()
             }
+            const { MongoMemoryServer } = await import('mongodb-memory-server')
+            mongod = await MongoMemoryServer.create({
+                binary: {
+                    version: "6.0.5"
+                }
+            });
+            uri = mongod.getUri()
+            await mongoose.connect(uri)
         })
-        uri = mongod.getUri()
-        await mongoose.connect(uri)
-    })
 
     beforeEach(async () => {
+        // Vide la bd et la reremplie avec des données de tests
         await seeder()
     })
 

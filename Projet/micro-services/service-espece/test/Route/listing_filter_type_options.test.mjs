@@ -84,8 +84,12 @@ describe("listing_filter_type_options Route Tests", function () {
             .set('Content-type', 'application/json')
             .send({options : options})
         
+        const species = [new EspeceModel(resultDataTab[2]), new EspeceModel(resultDataTab[3]), new EspeceModel(resultDataTab[7])]
+
+        const expected = species.sort((a,b) => a.scientificName.localeCompare(b.scientificName))
+
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(resultDataTab[3]), new EspeceModel(resultDataTab[7]), new EspeceModel(resultDataTab[2])])
+        assert.deepEqual(response.body, expected)
 
     });
 

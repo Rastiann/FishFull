@@ -18,6 +18,9 @@ const especeDAO = {
     findStatsByZone: async (zone, dates) => {
         checkDbConnection()
 
+
+        dates = dates.filter((date) => date !== null && date !== undefined)
+
         if (
             !Array.isArray(dates) ||
             !dates.every(d => Number.isInteger(Number(d))) ||
@@ -172,7 +175,7 @@ const especeDAO = {
         const validZones = await zoneGeo.find({}).toArray()
         const validZoneNames = validZones.map(z => z.name)
         if (!options.every(zone => validZoneNames.includes(zone))) {
-            throw new BadFormatException("Bad Format Error")
+            throw new BadFormatException("format invalide")
         }
 
         try {
