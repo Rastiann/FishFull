@@ -6,8 +6,9 @@ import server from "../../app.mjs"
 import mongoose from "mongoose"
 import assert from "node:assert"
 
+import EspeceModel from "../../api/model/especeModel.mjs"
+
 let mongod = null
-let maConnexion = null
 let uri
 const requestWithSupertest = supertest(server)
 
@@ -40,7 +41,7 @@ describe("listing Route Tests", function () {
         const response = await requestWithSupertest.get(`/listing`)
 
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, testDataTab.Poisson.map(p => EspeceModel(p)))
+        assert.deepEqual(response.body, testDataTab.Poisson.map(p => new EspeceModel(p)))
     })
 
     it("CT2 GET /listing - BD inactive", async () => {
@@ -49,7 +50,7 @@ describe("listing Route Tests", function () {
         const response = await requestWithSupertest.get(`/listing`)
 
         assert.equal(response.status, 500)
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
     })
 
     /*it("CT3 GET /listing - Microservice inactif", async () => {

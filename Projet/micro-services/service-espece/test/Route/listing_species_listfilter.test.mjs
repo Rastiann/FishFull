@@ -48,7 +48,7 @@ describe("listfilter Route Tests", function () {
         const response = await requestWithSupertest.get(`/listing/listfilter`)
 
         assert.equal(response.status, 500)
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
     })
 
     /*it("CT3 GET /listing/listfilter - Microservice inactif", async () => {

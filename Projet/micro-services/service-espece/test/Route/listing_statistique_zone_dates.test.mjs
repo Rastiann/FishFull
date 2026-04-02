@@ -6,8 +6,9 @@ import server from "../../app.mjs"
 import mongoose from "mongoose"
 import assert from "node:assert"
 
+import EspeceModel from "../../api/model/especeModel.mjs"
+
 let mongod = null
-let maConnexion = null
 let uri
 const requestWithSupertest = supertest(server)
 
@@ -38,25 +39,38 @@ describe("statistique Route Tests", function () {
         await mongod.stop()
     })
 
-    it("CT1 GET /statistique/asie-est/[] - BD inactive", async () => {
+    it("CT1 POST /statistique/asie-est/[] - BD inactive", async () => {
         await mongoose.connection.close()
 
         const zone = "asie-est"
         const dates = []
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
+
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+
+        const response = await requestWithSupertest.post(`/statistique`)
+            .set('Content-type', 'application/json')
+            .send(obj)
 
         assert.equal(response.status, 500)
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
     })
 
-    it("CT2 GET /statistique/asie-est/[] - Zone valide sans dates", async () => {
-        const zone = "asie-est"
+    it("CT2 POST /statistique/france-mediterranee/[] - Zone valide sans dates", async () => {
+        const zone = "france-mediterranee"
         const dates = []
-
-        const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
-
+        const obj = {
+            zone: zone,
+            dates: dates
+        }
+        const response = await requestWithSupertest.post(`/statistique/`)
+            .set('Content-type', 'application/json')
+            .send(obj)
+        
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, statistiques)
+        assert.deepEqual(response.body, [])
     })
 
     it("CT3 GET /statistique/usa-cote-ouest/[2021,null] - date1 seulement", async () => {
@@ -66,7 +80,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
 
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
     })
 
     it("CT4 GET /statistique/usa-cote-ouest/[null,2021] - date2 seulement", async () => {
@@ -76,7 +90,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
 
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
     })
 
     it("CT5 GET /statistique/usa-cote-ouest/[2021,2025] - date1 et date2", async () => {
@@ -86,7 +100,7 @@ describe("statistique Route Tests", function () {
         const response = await requestWithSupertest.get(`/statistique/${zone}/${dates}`)
 
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, EspeceModel(testDataTab[6]))
+        assert.deepEqual(response.body, new EspeceModel(testDataTab[6]))
     })
 
     it("CT6 GET /statistique/jexistepas/[] - Zone non enregistrée", async () => {
