@@ -5,6 +5,7 @@ import supertest from "supertest"
 import server from "../../app.mjs"
 import mongoose from "mongoose";
 import assert from "node:assert";
+import EspeceModel from "../../api/model/especeModel.mjs"
 
 
 
@@ -84,7 +85,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER
 
     });
 
@@ -127,7 +128,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [EspeceModel(testDataTab[2]), EspeceModel(testDataTab[3]), EspeceModel(testDataTab[7])]) // A CHANGER 
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER 
 
     });
 
@@ -156,7 +157,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [EspeceModel(testDataTab[2])]) // A CHANGER
+        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2])]) // A CHANGER
 
     });
 

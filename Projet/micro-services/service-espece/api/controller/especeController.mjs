@@ -16,6 +16,7 @@ const especeController = {
     findSingleFilter: async (type, options) => {
         switch(type) {
             case "Lieu":
+                console.log(options)
                 return await especeDAO.findFilterLieu(options)
             case "Cladistique":
                 // Convert string array to object array format: ["phylum"] -> [{niveau: "phylum", nom: value}]
