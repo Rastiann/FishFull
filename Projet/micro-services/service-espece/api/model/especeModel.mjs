@@ -8,20 +8,6 @@ export default class Espece {
 
     constructor(obj) {
 
-        if (obj.localisation != undefined) {
-            this.localisation = {
-                latitude : parseFloat(obj.localisation.latitude?.toString()),
-                longitude : parseFloat(obj.localisation.longitude?.toString())
-            }
-        }
-        else {
-            this.localisation = {
-                
-                latitude : parseFloat(obj.decimalLatitude?.toString()),
-                longitude : parseFloat(obj.decimalLongitude?.toString())
-            }
-        }
-
         this.speciesid = obj.speciesid
         this.scientificName = obj.scientificName
         this.vernacularName = obj.vernacularName
@@ -32,6 +18,5 @@ export default class Espece {
         this.genus = obj.genus
         this.species = obj.species
         this.zoneGeo = obj.zoneGeo ?? []
-        this.date_year = obj.date_year
     }
 }

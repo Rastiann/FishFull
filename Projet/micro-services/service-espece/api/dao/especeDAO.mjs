@@ -2,6 +2,7 @@
 import mongoose from 'mongoose'
 import { NotFoundException, ZoneNotRegisteredException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import EspeceModel from '../model/especeModel.mjs'
+import OccurenceModel from '../model/occurenceModel.mjs'
 import ZoneGeoModel from '../model/zoneGeoModel.mjs'
 
 const especes = mongoose.connection.collection('especes')
@@ -51,7 +52,7 @@ const especeDAO = {
             }
             return result
                 .sort((a, b) => a.scientificName.localeCompare(b.scientificName))
-                .map(espece => new EspeceModel(espece))
+                .map(espece => new OccurenceModel(espece))
         } catch (e) {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
@@ -223,14 +224,10 @@ const especeDAO = {
             throw new IllegalArgumentException("illegal argument")
         }
 
-        console.log("eeeeeeeeeeeeee")
-
         const validNiveaux = ['phylum', 'class', 'order', 'family', 'genus', 'species']
         if (!options.every(opt => opt && typeof opt === 'object' && opt.niveau && opt.nom && validNiveaux.includes(opt.niveau))) {
             throw new BadFormatException("format invalide")
         }
-
-        console.log("aaaaaaaaaaaaaaaaaaaa")
 
         try {
             const allIndividus = await especes.find({}).toArray()
@@ -328,8 +325,8 @@ const especeDAO = {
             const filtered = allIndividus.filter(espece => {
                 const dist_calc = haversine(
                     lat, lon,
-                    espece.coordonate.decimalLatitude,
-                    espece.coordonate.decimalLongitude
+                    espece.localisation.latitude,
+                    espece.localisation.longitude
                 )
                 return dist_calc <= dist
             })
@@ -357,7 +354,6 @@ const especeDAO = {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
-            console.log(e)
             throw e
         }
     }

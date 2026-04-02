@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after, mock, beforeEach } from "node:test"
-import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
+import { seeder, testDataTab, resultDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -67,7 +67,7 @@ describe("findFilterCladistique DAO Tests", function () {
     it("CT3 Cladistique with one option", async () => {
 
         const species = []
-        testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
+        resultDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         const res = await especesDAO.findFilterCladistique([{niveau: "phylum", nom: "Chordata"}])
         // Sort expected by scientificName to match DAO sorting
         species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
@@ -85,7 +85,4 @@ describe("findFilterCladistique DAO Tests", function () {
         }
 
     })
-
-
-
 })

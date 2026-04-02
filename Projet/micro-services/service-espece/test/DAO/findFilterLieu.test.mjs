@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after, mock, beforeEach } from "node:test"
-import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
+import { seeder, testDataTab, resultDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -69,7 +69,7 @@ describe("findFilterLieu DAO Tests", function () {
 
     it("CT3 with a correct option", async () => {
 
-        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
+        const species = [new EspeceModel(resultDataTab[3]), new EspeceModel(resultDataTab[7]), new EspeceModel(resultDataTab[2])]
 
         const res = await especesDAO.findFilterLieu(["france-mediterranee"])
 

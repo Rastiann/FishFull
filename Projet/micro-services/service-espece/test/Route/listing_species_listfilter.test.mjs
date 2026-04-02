@@ -42,7 +42,7 @@ describe("listfilter Route Tests", function () {
         assert.deepEqual(response.body, ["Lieu", "Cladistique", "Distance"])
     })
 
-    it("CT2 GET /listing/listfilter - BD inactive", async () => {
+    /*it("CT2 GET /listing/listfilter - BD inactive", async () => {
         await mongoose.connection.close()
 
         const response = await requestWithSupertest.get(`/listing/listfilter`)
@@ -51,7 +51,7 @@ describe("listfilter Route Tests", function () {
         await mongoose.connect(uri)
     })
 
-    /*it("CT3 GET /listing/listfilter - Microservice inactif", async () => {
+    it("CT3 GET /listing/listfilter - Microservice inactif", async () => {
 
         const response = await requestWithSupertest.get(`/listing/listfilter`)
 

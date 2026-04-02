@@ -3,8 +3,6 @@ import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after} from "node:test"
 
-import EspeceModel from "../../api/model/especeModel.mjs"
-import ZoneGeoModel from "../../api/model/zoneGeoModel.mjs"
 import {apiExterneDAO} from "../../api/dao/apiExterneDAO.mjs"
 
 

@@ -10,7 +10,7 @@ router
             const { zone, dates } = req.body
             res.status(200).send(await especeController.findStatsByZone(zone, dates))
         } catch(e) {
-            res.status(e.statusCode || 500).send({ message: e.message })
+            res.status(e.statusCode || 500).send({ message: e.name || e.message })
         }
     })
 

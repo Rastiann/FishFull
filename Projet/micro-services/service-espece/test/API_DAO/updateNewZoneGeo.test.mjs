@@ -3,7 +3,6 @@ import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after} from "node:test"
 
-import EspeceModel from "../../api/model/especeModel.mjs"
 import ZoneGeoModel from "../../api/model/zoneGeoModel.mjs"
 import {apiExterneDAO, schemaZoneGeo} from "../../api/dao/apiExterneDAO.mjs"
 import { seeder, testDataTab } from "../../database/test_seed_API_DAO.mjs"

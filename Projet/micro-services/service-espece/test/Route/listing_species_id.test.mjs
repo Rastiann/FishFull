@@ -1,6 +1,6 @@
 "use strict"
 import { describe, it, before, after, beforeEach } from "node:test"
-import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
+import { seeder, testDataTab, resultDataTab } from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
 import server from "../../app.mjs"
 import mongoose from "mongoose"
@@ -53,24 +53,24 @@ describe("findSpeciesById Route Tests", function () {
         assert.deepEqual(response.body, new EspeceModel(testDataTab[0])) // poisson[0]
     })
 
-    it("CT3 GET /species/0 - Id inexistant", async () => {
-        const response = await requestWithSupertest.get(`/listing/id/0`)
+    it("CT3 GET /species/40 - Id inexistant", async () => {
+        const response = await requestWithSupertest.get(`/listing/id/40`)
 
         assert.equal(response.status, 404)
-        assert.deepEqual(response.body, { message: "not found" })
+        assert.deepEqual(response.body, { message: "Not Found Error" })
     })
 
     it("CT4 GET /species/-1 - Id illégal", async () => {
         const response = await requestWithSupertest.get(`/listing/id/-1`)
 
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "illegal argument" })
+        assert.deepEqual(response.body, { message: "Illegal Argument Error" })
     })
 
     it("CT5 GET /species/bonjour - Format invalide", async () => {
         const response = await requestWithSupertest.get(`/listing/id/bonjour`)
 
         assert.equal(response.status, 400)
-        assert.deepEqual(response.body, { message: "format invalide" })
+        assert.deepEqual(response.body, { message: "Bad Format Error" })
     })
 })

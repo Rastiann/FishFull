@@ -11,8 +11,8 @@ router
         try {
             res.status(200).send(await especeController.findZoneGeo())
         } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name
+            res.status(e.statusCode || 500).send({
+                message: e.name || e.message
             })
         }
     })

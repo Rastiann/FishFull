@@ -1,6 +1,6 @@
 "use strict"
 import { describe, it, before, after, beforeEach } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import {seeder, testDataTab, resultDataTab} from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
 import server from "../../app.mjs"
 import mongoose from "mongoose";
@@ -85,7 +85,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER
+        assert.deepEqual(response.body, [new EspeceModel(resultDataTab[3]), new EspeceModel(resultDataTab[7]), new EspeceModel(resultDataTab[2])])
 
     });
 
@@ -120,6 +120,10 @@ describe("listing_filter_type_options Route Tests", function () {
 
     it("CT6 GET /listing/filter/Cladistique/['Chordata']", async ()=> {
         
+        const species = []
+        resultDataTab.map(espece => { species.push(new EspeceModel(espece)) })
+        species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
+
         const type = "Cladistique"
         const options = [{niveau : "phylum", nom :"Chordata"}]
 
@@ -128,7 +132,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2]), new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]) // A CHANGER 
+        assert.deepEqual(response.body, species)
 
     });
 
@@ -157,7 +161,7 @@ describe("listing_filter_type_options Route Tests", function () {
             .send({options : options})
         
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, [new EspeceModel(testDataTab[2])]) // A CHANGER
+        assert.deepEqual(response.body, [new EspeceModel(resultDataTab[2])])
 
     });
 

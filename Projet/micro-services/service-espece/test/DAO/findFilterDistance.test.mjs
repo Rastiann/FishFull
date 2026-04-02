@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after, mock, beforeEach } from "node:test"
-import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
+import { seeder, testDataTab, resultDataTab } from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -56,7 +56,7 @@ describe("findFilterDistance DAO Tests", function () {
 
     it("CT2 valid options", async () => {
 
-        const species = [new EspeceModel(testDataTab[2])]
+        const species = [new EspeceModel(resultDataTab[2])]
 
         const res = await especesDAO.findFilterDistance([43.0, 5.0, 1])
 

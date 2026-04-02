@@ -2,7 +2,7 @@
 import mongoose from 'mongoose'
 import { NoRespApiException, ApiInacException, IllegalArgumentException, BadFormatException, BdInacException } from '../../exceptions/Exceptions.mjs'
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
-import EspeceModel from "../model/especeModel.mjs"
+import OccurenceModel from "../model/occurenceModel.mjs"
 import Undici, { ProxyAgent, fetch } from 'undici'
 
 const schemaEspece = new mongoose.Schema({
@@ -310,7 +310,7 @@ const apiExterneDAO = {
 
                 let zone = await apiExterneDAO.getPoissonZone(elem.decimalLatitude, elem.decimalLongitude, APICoordonate)
 
-                let espece = new EspeceModel(elem)
+                let espece = new OccurenceModel(elem)
 
                 espece.zoneGeo.push(zone)
 

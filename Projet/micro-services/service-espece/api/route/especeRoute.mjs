@@ -13,8 +13,8 @@ router
         try {
             res.status(200).send(await especeController.findAllSpecies())
         } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name + e.message
+            res.status(e.statusCode || 500).send({
+                message: e.name || e.message
             })
         }
     })
@@ -24,14 +24,12 @@ router
     .get(async (req, res) => {
         try {
             const resp = await especeController.findSpeciesById(req.params.id)
-            if (resp) {
-                res.status(200).send(resp)
-            } else {
-                res.status(404).send({ message: "id not found" })
-            }
+            
+            res.status(200).send(resp)
+            
         } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name
+            res.status(e.statusCode || 500).send({
+                message: e.name || e.message
             })
         }
     })
@@ -43,8 +41,8 @@ router
             const {options} = req.body
             res.status(200).send(await especeController.findSingleFilter(req.params.type, options))
         } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name
+            res.status(e.statusCode || 500).send({
+                message: e.name || e.message
             })
         }
     })
@@ -55,8 +53,8 @@ router
         try {
             res.status(200).send(especeController.findListFilters())
         } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name
+            res.status(e.statusCode || 500).send({
+                message: e.name || e.message
             })
         }
     })

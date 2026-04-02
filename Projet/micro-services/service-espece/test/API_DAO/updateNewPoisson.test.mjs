@@ -3,8 +3,7 @@ import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, beforeEach, after, mock} from "node:test"
 
-import EspeceModel from "../../api/model/especeModel.mjs"
-import ZoneGeoModel from "../../api/model/zoneGeoModel.mjs"
+import OccurenceModel from "../../api/model/occurenceModel.mjs"
 import {apiExterneDAO, schemaEspece} from "../../api/dao/apiExterneDAO.mjs"
 import { seeder, testDataTab } from "../../database/test_seed_API_DAO.mjs"
 import { ApiInacException } from '../../exceptions/Exceptions.mjs';
@@ -112,11 +111,11 @@ describe("updateNewZoneGeo DAO API", function () {
         let res = await apiExterneDAO.updateNewPoisson(stubAPI, stubSousAPI)
 
         let model = mongoose.model('especes', schemaEspece)
-        let findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
+        let findEspeces = (await model.find()).map(elem => new OccurenceModel(elem))
 
         assert.equal(res, 0)
         assert.equal(apiExterneDAO.date, "2026-03-01")
-        assert.deepEqual(findEspeces, testDataTab[4].map(elem => new EspeceModel(elem)))
+        assert.deepEqual(findEspeces, testDataTab[4].map(elem => new OccurenceModel(elem)))
 
     })
 
@@ -133,11 +132,11 @@ describe("updateNewZoneGeo DAO API", function () {
         let res = await apiExterneDAO.updateNewPoisson(stubAPI, stubSousAPI)
 
         let model = mongoose.model('especes', schemaEspece)
-        let findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
+        let findEspeces = (await model.find()).map(elem => new OccurenceModel(elem))
 
         assert.equal(res, 3)
         assert.equal(apiExterneDAO.date, "2026-03-01")
-        assert(deepEqualEspece(findEspeces, (testDataTab[4].map(elem => new EspeceModel(elem)))))
+        assert(deepEqualEspece(findEspeces, (testDataTab[4].map(elem => new OccurenceModel(elem)))))
     })
 
     it ("CT5 BD vide", async ()=> {
@@ -153,11 +152,11 @@ describe("updateNewZoneGeo DAO API", function () {
         let res = await apiExterneDAO.updateNewPoisson(stubAPI, stubSousAPI)
 
         let model = mongoose.model('especes', schemaEspece)
-        let findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
+        let findEspeces = (await model.find()).map(elem => new OccurenceModel(elem))
 
         assert.equal(res, 5)
         assert.equal(apiExterneDAO.date, "2026-03-01")
-        assert.deepEqual(findEspeces, testDataTab[4].map(elem => new EspeceModel(elem)))
+        assert.deepEqual(findEspeces, testDataTab[4].map(elem => new OccurenceModel(elem)))
     })
 
     it ("CT6 sous-API inactive", async ()=> {

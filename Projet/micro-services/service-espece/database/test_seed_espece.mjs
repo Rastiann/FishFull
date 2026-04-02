@@ -11,7 +11,7 @@ const testDataTab = [
         "family": "Salmonidae",
         "genus": "Salmo",
         "species": "salar",
-        "coordonate": { "decimalLatitude": 48.5, "decimalLongitude": -3.0 },
+        "localisation": { "latitude": 48.5, "longitude": -3.0 },
         "zoneGeo": ["france-atlantique-nord", "canada-atlantique-nord"],
         "date_year": 2022
     },
@@ -25,7 +25,7 @@ const testDataTab = [
         "family": "Gadidae",
         "genus": "Gadus",
         "species": "morhua",
-        "coordonate": { "decimalLatitude": 50.0, "decimalLongitude": -4.0 },
+        "localisation": { "latitude": 50.0, "longitude": -4.0 },
         "zoneGeo": ["france-atlantique-nord", "espagne-atlantique-nord"],
         "date_year": 2021
     },
@@ -39,7 +39,7 @@ const testDataTab = [
         "family": "Scombridae",
         "genus": "Thunnus",
         "species": "thynnus",
-        "coordonate": { "decimalLatitude": 43.0, "decimalLongitude": 5.0 },
+        "localisation": { "latitude": 43.0, "longitude": 5.0 },
         "zoneGeo": ["france-mediterranee", "espagne-mediterranee"],
         "date_year": 2023
     },
@@ -53,7 +53,7 @@ const testDataTab = [
         "family": "Moronidae",
         "genus": "Dicentrarchus",
         "species": "labrax",
-        "coordonate": { "decimalLatitude": 44.0, "decimalLongitude": 3.0 },
+        "localisation": { "latitude": 44.0, "longitude": 3.0 },
         "zoneGeo": ["france-mediterranee"],
         "date_year": 2020
     },
@@ -67,7 +67,7 @@ const testDataTab = [
         "family": "Esocidae",
         "genus": "Esox",
         "species": "lucius",
-        "coordonate": { "decimalLatitude": 47.0, "decimalLongitude": 2.0 },
+        "localisation": { "latitude": 47.0, "longitude": 2.0 },
         "zoneGeo": ["france"],
         "date_year": 2019
     },
@@ -81,7 +81,7 @@ const testDataTab = [
         "family": "Scombridae",
         "genus": "Scomber",
         "species": "scombrus",
-        "coordonate": { "decimalLatitude": 40.0, "decimalLongitude": -10.0 },
+        "localisation": { "latitude": 40.0, "longitude": -10.0 },
         "zoneGeo": ["espagne-atlantique-nord", "usa-cote-est"],
         "date_year": 2022
     },
@@ -95,7 +95,7 @@ const testDataTab = [
         "family": "Carangidae",
         "genus": "Seriola",
         "species": "lalandi",
-        "coordonate": { "decimalLatitude": 34.0, "decimalLongitude": -118.0 },
+        "localisation": { "latitude": 34.0, "longitude": -118.0 },
         "zoneGeo": ["usa-cote-ouest"],
         "date_year": 2021
     },
@@ -109,9 +109,122 @@ const testDataTab = [
         "family": "Engraulidae",
         "genus": "Engraulis",
         "species": "encrasicolus",
-        "coordonate": { "decimalLatitude": 41.0, "decimalLongitude": 2.0 },
+        "localisation": { "latitude": 41.0, "longitude": 2.0 },
         "zoneGeo": ["espagne-mediterranee", "france-mediterranee"],
         "date_year": 2020
+    },
+    {
+        "speciesid": 5,
+        "scientificName": "Esox lucius",
+        "vernacularName": "Brochet",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Esociformes",
+        "family": "Esocidae",
+        "genus": "Esox",
+        "species": "lucius",
+        "localisation": { "latitude": 41.0, "longitude": 2.5 },
+        "zoneGeo": ["espagne-mediterranee"],
+        "date_year": 2020
+    }
+]
+
+const resultDataTab = [
+    {
+        "speciesid": 1,
+        "scientificName": "Salmo salar",
+        "vernacularName": "Saumon atlantique",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Salmoniformes",
+        "family": "Salmonidae",
+        "genus": "Salmo",
+        "species": "salar",
+        "zoneGeo": ["france-atlantique-nord", "canada-atlantique-nord"],
+    },
+    {
+        "speciesid": 2,
+        "scientificName": "Gadus morhua",
+        "vernacularName": "Morue",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Gadiformes",
+        "family": "Gadidae",
+        "genus": "Gadus",
+        "species": "morhua",
+        "zoneGeo": ["france-atlantique-nord", "espagne-atlantique-nord"],
+    },
+    {
+        "speciesid": 3,
+        "scientificName": "Thunnus thynnus",
+        "vernacularName": "Thon rouge",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Scombriformes",
+        "family": "Scombridae",
+        "genus": "Thunnus",
+        "species": "thynnus",
+        "zoneGeo": ["france-mediterranee", "espagne-mediterranee"],
+    },
+    {
+        "speciesid": 4,
+        "scientificName": "Dicentrarchus labrax",
+        "vernacularName": "Bar",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Moroniformes",
+        "family": "Moronidae",
+        "genus": "Dicentrarchus",
+        "species": "labrax",
+        "zoneGeo": ["france-mediterranee"],
+    },
+    {
+        "speciesid": 5,
+        "scientificName": "Esox lucius",
+        "vernacularName": "Brochet",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Esociformes",
+        "family": "Esocidae",
+        "genus": "Esox",
+        "species": "lucius",
+        "zoneGeo": ["france", "espagne-mediterranee"],
+    },
+    {
+        "speciesid": 6,
+        "scientificName": "Scomber scombrus",
+        "vernacularName": "Maquereau",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Scombriformes",
+        "family": "Scombridae",
+        "genus": "Scomber",
+        "species": "scombrus",
+        "zoneGeo": ["espagne-atlantique-nord", "usa-cote-est"],
+    },
+    {
+        "speciesid": 7,
+        "scientificName": "Seriola lalandi",
+        "vernacularName": "Sériole",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Carangiformes",
+        "family": "Carangidae",
+        "genus": "Seriola",
+        "species": "lalandi",
+        "zoneGeo": ["usa-cote-ouest"],
+    },
+    {
+        "speciesid": 8,
+        "scientificName": "Engraulis encrasicolus",
+        "vernacularName": "Anchois",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Clupeiformes",
+        "family": "Engraulidae",
+        "genus": "Engraulis",
+        "species": "encrasicolus",
+        "zoneGeo": ["espagne-mediterranee", "france-mediterranee"],
     }
 ]
 
@@ -205,4 +318,4 @@ const seeder = async () => {
     await zoneGeoCollection.insertMany(testZoneGeoData)
 }
 
-export { seeder, testDataTab, testZoneGeoData }
+export { seeder, testDataTab, testZoneGeoData, resultDataTab }

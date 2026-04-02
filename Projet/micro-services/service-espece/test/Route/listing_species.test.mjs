@@ -1,6 +1,6 @@
 "use strict"
 import { describe, it, before, after, beforeEach } from "node:test"
-import { seeder, testDataTab } from '../../database/test_seed_espece.mjs'
+import { seeder, testDataTab, resultDataTab } from '../../database/test_seed_espece.mjs'
 import supertest from "supertest"
 import server from "../../app.mjs"
 import mongoose from "mongoose"
@@ -40,8 +40,11 @@ describe("listing Route Tests", function () {
     it("CT1 GET /listing - BD active et Microservice actif", async () => {
         const response = await requestWithSupertest.get(`/listing`)
 
+        const species = resultDataTab.map(p => new EspeceModel(p))
+        species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
+
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, testDataTab.Poisson.map(p => new EspeceModel(p)))
+        assert.deepEqual(response.body, species)
     })
 
     it("CT2 GET /listing - BD inactive", async () => {

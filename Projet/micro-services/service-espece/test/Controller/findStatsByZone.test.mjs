@@ -4,7 +4,7 @@ import assert from "node:assert"
 import { describe, it, before, after, beforeEach } from "node:test"
 import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
-import EspeceModel from "../../api/model/especeModel.mjs"
+import OccurenceModel from "../../api/model/occurenceModel.mjs"
 
 let mongod
 let uri
@@ -61,7 +61,7 @@ describe("findStatsByZone Controller Tests", function () {
 
     it("CT3 single date", async () => {
         
-        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7])]
+        const species = [new OccurenceModel(testDataTab[3]), new OccurenceModel(testDataTab[7])]
         const res = await especeController.findStatsByZone("france-mediterranee", [2020])
         assert.deepEqual(res, species)
 
@@ -69,7 +69,7 @@ describe("findStatsByZone Controller Tests", function () {
 
     it("CT4 date with zone", async () => {
         
-        const species = [new EspeceModel(testDataTab[2])]
+        const species = [new OccurenceModel(testDataTab[2])]
         const res = await especeController.findStatsByZone("france-mediterranee", [2023])
         assert.deepEqual(res, species)
 
@@ -77,7 +77,7 @@ describe("findStatsByZone Controller Tests", function () {
 
     it("CT5 two dates", async () => {
         
-        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
+        const species = [new OccurenceModel(testDataTab[3]), new OccurenceModel(testDataTab[7]), new OccurenceModel(testDataTab[2])]
         const res = await especeController.findStatsByZone("france-mediterranee", [2020, 2023])
         assert.deepEqual(res, species)
 

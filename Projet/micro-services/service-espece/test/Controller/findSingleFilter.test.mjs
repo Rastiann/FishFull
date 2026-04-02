@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after, beforeEach } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import {seeder, testDataTab, resultDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -64,9 +64,9 @@ describe("findSingleFilter Controller Tests", function () {
 
     })
 
-    it("CT3 with a correct option", async () => {
+    it("CT3 Lieu with a correct option", async () => {
         
-        const species = [new EspeceModel(testDataTab[3]), new EspeceModel(testDataTab[7]), new EspeceModel(testDataTab[2])]
+        const species = [new EspeceModel(resultDataTab[3]), new EspeceModel(resultDataTab[7]), new EspeceModel(resultDataTab[2])]
 
         const res = await especeController.findSingleFilter("Lieu",["france-mediterranee"])
 
@@ -75,7 +75,7 @@ describe("findSingleFilter Controller Tests", function () {
 
     })
 
-    it("CT4 Invalid option", async () => {
+    it("CT4 Lieu Invalid option", async () => {
         
         try {
             await especeController.findSingleFilter("Lieu",["jexistepas"])
@@ -100,10 +100,13 @@ describe("findSingleFilter Controller Tests", function () {
     it("CT6 Cladistique with one option", async () => {
             
         const species = []
-        testDataTab.map(espece => { species.push(new EspeceModel(espece)) })
+        resultDataTab.map(espece => { species.push(new EspeceModel(espece)) })
         // Sort by scientificName as DAO does
         species.sort((a, b) => a.scientificName.localeCompare(b.scientificName))
-        const res = await especeController.findSingleFilter("Cladistique", ["Chordata"])
+
+        const options = [{niveau : "phylum", nom :"Chordata"}]
+
+        const res = await especeController.findSingleFilter("Cladistique", options)
         assert.deepEqual(res, species)
     
     })
@@ -121,7 +124,7 @@ describe("findSingleFilter Controller Tests", function () {
 
      it("CT8 Distance with valid options", async () => {
             
-        const species = [new EspeceModel(testDataTab[2])]
+        const species = [new EspeceModel(resultDataTab[2])]
     
         const res = await especeController.findSingleFilter("Distance", [43.0, 5.0, 1])
     

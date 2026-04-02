@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import assert from "node:assert"
 import { describe, it, before, after, beforeEach } from "node:test"
-import {seeder, testDataTab} from '../../database/test_seed_espece.mjs'
+import {seeder, testDataTab, resultDataTab} from '../../database/test_seed_espece.mjs'
 import especeController from "../../api/controller/especeController.mjs"
 import EspeceModel from "../../api/model/especeModel.mjs"
 
@@ -53,7 +53,7 @@ describe("findSpeciesById Controller Tests", function () {
 
     it("CT2 Valid Id", async () => {
 
-        const species = new EspeceModel(testDataTab[0])
+        const species = new EspeceModel(resultDataTab[0])
         const res = await especeController.findSpeciesById(1)
         assert.deepEqual(res, species)
 

@@ -4,7 +4,6 @@ import assert from "node:assert"
 import { describe, it, before, after, mock, beforeEach } from "node:test"
 import {seeder, testDataTab, testZoneGeoData} from '../../database/test_seed_espece.mjs'
 import especesDAO from "../../api/dao/especeDAO.mjs"
-import EspeceModel from "../../api/model/especeModel.mjs"
 import ZoneGeoModel from '../../api/model/zoneGeoModel.mjs'
 
 let mongod
