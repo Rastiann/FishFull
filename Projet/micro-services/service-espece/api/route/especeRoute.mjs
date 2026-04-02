@@ -2,6 +2,7 @@
 import express from 'express'
 import especeController from '../controller/especeController.mjs'
 import { BadFormatException } from '../../exceptions/Exceptions.mjs'
+import { CONNREFUSED } from 'node:dns'
 const router = express.Router()
 
 
@@ -39,13 +40,7 @@ router
     .route('/filter/:type/')
     .post(async (req, res) => {
         try {
-            /*try {
-                const options = JSON.parse(req.body)
-            }catch(e) {
-
-                throw BadFormatException("")
-            }*/
-            const options = req.body
+            const {options} = req.body
             res.status(200).send(await especeController.findSingleFilter(req.params.type, options))
         } catch (e) {
             res.status(e.statusCode).send({

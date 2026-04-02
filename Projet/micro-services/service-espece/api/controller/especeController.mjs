@@ -1,5 +1,5 @@
 "use strict"
-import { BadFormatException } from '../../../service-signalement/exceptions/Exceptions.mjs'
+import { BadFormatException } from '../../exceptions/Exceptions.mjs'
 import especeDAO from '../dao/especeDAO.mjs'
 import especeModel from '../model/especeModel.mjs'
 
@@ -22,8 +22,8 @@ const especeController = {
                 // Convert string array to object array format: ["phylum"] -> [{niveau: "phylum", nom: value}]
                 // But wait, options comes as ["Chordata"], we need to know the niveau
                 // Since the test only passes one string, assume it's testing by phylum
-                const cladOptions = options.map(opt => ({ niveau: 'phylum', nom: opt }))
-                return await especeDAO.findFilterCladistique(cladOptions)
+                //const cladOptions = options.map(opt => ({ niveau: 'phylum', nom: opt }))
+                return await especeDAO.findFilterCladistique(options)
             case "Distance":
                 return await especeDAO.findFilterDistance(options)
             default:

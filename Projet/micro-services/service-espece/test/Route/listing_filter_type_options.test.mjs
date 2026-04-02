@@ -93,7 +93,7 @@ describe("listing_filter_type_options Route Tests", function () {
     it("CT4 GET /listing/filter/Lieu/[]", async ()=> {
         
         const type = "Lieu"
-        const options = "[]"
+        const options = []
 
         const response = await requestWithSupertest.post(`/listing/filter/${type}`)
             .set('Content-type', 'application/json')

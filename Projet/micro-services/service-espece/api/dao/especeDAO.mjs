@@ -149,16 +149,14 @@ const especeDAO = {
 
     findFilterLieu: async (options) => {
         checkDbConnection()
-        console.log("eeeeeeeeeeee")
+
         if (!options) {
             throw new BadFormatException("format invalide")
         }
-        console.log("eeeeeeeeeeee")
 
         if (!Array.isArray(options)) {
             throw new BadFormatException("format invalide")
         }
-        console.log("eeeeeeeeeeee")
 
         if (options.length === 0) {
             throw new IllegalArgumentException("illegal argument")
@@ -225,10 +223,14 @@ const especeDAO = {
             throw new IllegalArgumentException("illegal argument")
         }
 
+        console.log("eeeeeeeeeeeeee")
+
         const validNiveaux = ['phylum', 'class', 'order', 'family', 'genus', 'species']
         if (!options.every(opt => opt && typeof opt === 'object' && opt.niveau && opt.nom && validNiveaux.includes(opt.niveau))) {
             throw new BadFormatException("format invalide")
         }
+
+        console.log("aaaaaaaaaaaaaaaaaaaa")
 
         try {
             const allIndividus = await especes.find({}).toArray()
@@ -281,26 +283,29 @@ const especeDAO = {
         }
 
         if (
-            !Array.isArray(options) ||
-            !options.every(value => !isNaN(Number(value)))
-        ) {
+            !Array.isArray(options)        ) {
             throw new BadFormatException("format invalide");
         }
 
-        const lat = Number(options[0])
-        const lon = Number(options[1])
-        const dist = Number(options[2])
+        const lat = parseFloat(options[0])
+        const lon = parseFloat(options[1])
+        const dist = options[2]
+
+        if (isNaN(lat)||isNaN(lon)||!Number.isInteger(dist)) {
+            
+            throw new BadFormatException("format invalide");
+        }
 
         // Vérifier les plages valides
+        if (dist <= 0) {
+            throw new IllegalArgumentException("illegal argument")
+        }
+
         if (lat < -90 || lat > 90) {
             throw new IllegalArgumentException("illegal argument")
         }
 
         if (lon < -180 || lon > 180) {
-            throw new IllegalArgumentException("illegal argument")
-        }
-
-        if (dist <= 0) {
             throw new IllegalArgumentException("illegal argument")
         }
 
@@ -352,6 +357,7 @@ const especeDAO = {
             if (e.name === "MongoNotConnectedError") {
                 throw new BdInacException('BD inaccessible')
             }
+            console.log(e)
             throw e
         }
     }
