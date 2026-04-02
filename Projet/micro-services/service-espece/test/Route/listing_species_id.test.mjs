@@ -6,6 +6,8 @@ import server from "../../app.mjs"
 import mongoose from "mongoose"
 import assert from "node:assert"
 
+import EspeceModel from "../../api/model/especeModel.mjs"
+
 let mongod = null
 let uri
 const requestWithSupertest = supertest(server)
@@ -38,35 +40,35 @@ describe("findSpeciesById Route Tests", function () {
     it("CT1 GET /species/4 - BD inactive", async () => {
         await mongoose.connection.close()
 
-        const response = await requestWithSupertest.get(`/species/4`)
+        const response = await requestWithSupertest.get(`/listing/id/4`)
 
         assert.equal(response.status, 500)
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
     })
 
     it("CT2 GET /species/1 - Id valide", async () => {
-        const response = await requestWithSupertest.get(`/species/1`)
+        const response = await requestWithSupertest.get(`/listing/id/1`)
 
         assert.equal(response.status, 200)
-        assert.deepEqual(response.body, EspeceModel(testDataTab[0])) // poisson[0]
+        assert.deepEqual(response.body, new EspeceModel(testDataTab[0])) // poisson[0]
     })
 
     it("CT3 GET /species/0 - Id inexistant", async () => {
-        const response = await requestWithSupertest.get(`/species/0`)
+        const response = await requestWithSupertest.get(`/listing/id/0`)
 
         assert.equal(response.status, 404)
         assert.deepEqual(response.body, { message: "not found" })
     })
 
     it("CT4 GET /species/-1 - Id illégal", async () => {
-        const response = await requestWithSupertest.get(`/species/-1`)
+        const response = await requestWithSupertest.get(`/listing/id/-1`)
 
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, { message: "illegal argument" })
     })
 
     it("CT5 GET /species/bonjour - Format invalide", async () => {
-        const response = await requestWithSupertest.get(`/species/bonjour`)
+        const response = await requestWithSupertest.get(`/listing/id/bonjour`)
 
         assert.equal(response.status, 400)
         assert.deepEqual(response.body, { message: "format invalide" })

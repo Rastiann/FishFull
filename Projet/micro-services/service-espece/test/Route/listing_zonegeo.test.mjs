@@ -7,7 +7,6 @@ import mongoose from "mongoose"
 import assert from "node:assert"
 
 let mongod = null
-let maConnexion = null
 let uri
 const requestWithSupertest = supertest(server)
 
@@ -49,7 +48,7 @@ describe("zonegeo Route Tests", function () {
         const response = await requestWithSupertest.get(`/zonegeo`)
 
         assert.equal(response.status, 500)
-        maConnexion = await mongoose.connect(uri)
+        await mongoose.connect(uri)
     })
 
     /*it("CT3 GET /zonegeo - Microservice inactif", async () => {

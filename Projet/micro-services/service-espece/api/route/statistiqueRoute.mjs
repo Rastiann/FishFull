@@ -3,16 +3,14 @@ import express from 'express'
 import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
-// Statistiques
 router
-    .route('/:zone/:dates')
-    .get(async (req, res) => {
+    .route('/')
+    .post(async (req, res) => {
         try {
-            res.status(200).send(await especeController.findStatByZone(req.params.zone, req.params.dates))
-        } catch (e) {
-            res.status(e.statusCode).send({
-                message: e.name
-            })
+            const { zone, dates } = req.body
+            res.status(200).send(await especeController.findStatsByZone(zone, dates))
+        } catch(e) {
+            res.status(e.statusCode || 500).send({ message: e.message })
         }
     })
 

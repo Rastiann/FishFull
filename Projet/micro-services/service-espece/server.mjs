@@ -6,7 +6,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 //import du client mongodb
-import { mongoose } from 'mongoose';
+import mongoose from 'mongoose';
 
 
 //port serveur http
@@ -41,7 +41,7 @@ const { default: app } = await import('./app.mjs')
 
 //lancement du serveur http
 const server = app.listen(serverPort, '0.0.0.0', () =>
-    console.log(`Server Signalement lancé sur le port ${serverPort}`)
+    console.log(`Server Espece lancé sur le port ${serverPort}`)
 )
 
 
