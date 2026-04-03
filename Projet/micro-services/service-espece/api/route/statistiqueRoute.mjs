@@ -3,9 +3,13 @@ import express from 'express'
 import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
+// #swagger.path = '/statistique'
+
 router
     .route('/')
     .post(async (req, res) => {
+        // #swagger.summary = 'Obtenir des statistiques par zone'
+        // #swagger.description = 'Retourne des statistiques sur les espèces pour une zone et des dates données.'
         try {
             const { zone, dates } = req.body
             res.status(200).send(await especeController.findStatsByZone(zone, dates))

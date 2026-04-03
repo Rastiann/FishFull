@@ -1,15 +1,145 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "User API Documentation",
+    "title": "Espece API Documentation",
     "description": "",
     "version": "1.0.0"
   },
-  "host": "127.0.0.1:8081/api/v0",
+  "host": "172.21.180.254:8081",
   "basePath": "/",
   "schemes": [
     "http",
     "https"
   ],
-  "paths": {}
+  "paths": {
+    "/listing/": {
+      "get": {
+        "summary": "Obtenir toutes les espèces",
+        "description": "Retourne la liste de toutes les espèces.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/id/{id}": {
+      "get": {
+        "summary": "Obtenir une espèce par ID",
+        "description": "Retourne une espèce selon son identifiant.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/filter/{type}/": {
+      "post": {
+        "summary": "Filtrer les espèces par type",
+        "description": "Retourne les espèces filtrées selon un type et des options.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/listfilter": {
+      "get": {
+        "summary": "Obtenir la liste des filtres disponibles",
+        "description": "Retourne la liste des filtres utilisables pour les espèces.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/zonegeo/": {
+      "get": {
+        "summary": "Obtenir les zones géographiques",
+        "description": "Retourne la liste des zones géographiques connues.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/statistique/": {
+      "post": {
+        "summary": "Obtenir des statistiques par zone",
+        "description": "Retourne des statistiques sur les espèces pour une zone et des dates données.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zone": {
+                  "example": "any"
+                },
+                "dates": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  }
 }
