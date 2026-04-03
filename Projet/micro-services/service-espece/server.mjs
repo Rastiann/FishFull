@@ -8,6 +8,8 @@ dotenv.config()
 //import du client mongodb
 import mongoose from 'mongoose';
 
+//import le DAO des APIs
+import {apiExterneDAO} from "./api/dao/apiExterneDAO.mjs"
 
 //port serveur http
 const serverPort = process.env.PORT
@@ -33,6 +35,10 @@ if (env === 'TEST') {
     mongoServer = await MongoMemoryServer.create()
     const uri = mongoServer.getUri()
     await mongoose.connect(uri)
+
+    //await apiExterneDAO.updateNewPoisson()
+    //await apiExterneDAO.updateNewZoneGeo()
+
     console.log("Mongo on memory " + uri)
 }
 
