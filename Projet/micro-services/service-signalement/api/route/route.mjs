@@ -6,6 +6,12 @@ const router = express.Router()
 
 const PASSWORD = "secret-pass-sae-fish"
 
+import { fileURLToPath } from 'url'
+import path from 'path'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 // permet de verif pr toutes les routes juste en le mettant en param
 const checkPassword = (req, res, next) => {
     const password = req.params.password
@@ -46,6 +52,11 @@ router
         }
     })
 
+router
+    .route('/nolan')
+    .get((req, res) => {
+        res.sendFile(path.resolve(__dirname, '../../reports/NOLAN20GRILLADE.png'))
+    })
 router
     .route('/:password')
     .get(checkPassword, async (req, res) => {
