@@ -7,7 +7,7 @@ import swaggerJson from './swagger.json' with {type: 'json'};
 import dotenv from 'dotenv'
 dotenv.config()
 //api path
-const APIPATH = process.env.API_PATH
+const APIPATH = process.env.API_PATH || '/fishfull'
 
 const app = express()
 
@@ -24,6 +24,18 @@ app.use(express.json())
 
 //route pour swagger
 app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))
+
+//route pour envoyer le swagger au proxy
+app.get('/doc-json', async (req, res) => {
+    try {
+        res.json(swaggerJson);
+    } catch (err) {
+        res.status(500).json({
+            error: 'Erreur génération swagger',
+            details: err.message
+        });
+    }
+});
 
 //chargement des routes
 const { default: signalementRoute } = await import('./api/route/route.mjs')

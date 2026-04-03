@@ -6,6 +6,12 @@ const router = express.Router()
 
 const PASSWORD = "secret-pass-sae-fish"
 
+import { fileURLToPath } from 'url'
+import path from 'path'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 // permet de verif pr toutes les routes juste en le mettant en param
 const checkPassword = (req, res, next) => {
     const password = req.params.password
@@ -21,9 +27,12 @@ const checkPassword = (req, res, next) => {
     next()
 }
 
+
 router
     .route('/')
     .post(async (req, res) => {
+        // #swagger.summary = 'Ajouter un signalement'
+        // #swagger.description = 'Ajoute un nouveau signalement à la base.'
         try {
             const { mail, localisation, type, description } = req.body
             res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
@@ -34,9 +43,12 @@ router
         }
     })
 
+
 router
     .route('/type')
     .get((req, res) => {
+        // #swagger.summary = 'Obtenir tous les types de signalement'
+        // #swagger.description = 'Retourne la liste des types de signalement.'
         try {
             res.status(200).send(signalementController.findAllReportTypes())
         } catch (e) {
@@ -46,9 +58,17 @@ router
         }
     })
 
+
+router
+    .route('/nolan')
+    .get((req, res) => {
+        res.sendFile(path.resolve(__dirname, '../../reports/NOLAN20GRILLADE.png'))
+    })
 router
     .route('/:password')
     .get(checkPassword, async (req, res) => {
+        // #swagger.summary = 'Obtenir tous les signalements (protégé)'
+        // #swagger.description = 'Retourne tous les signalements, accès protégé par mot de passe.'
         try {
             res.status(200).send(await signalementController.findAllReports())
         } catch (e) {
@@ -58,6 +78,8 @@ router
         }
     })
     .delete(checkPassword, async (req, res) => {
+        // #swagger.summary = 'Supprimer tous les signalements (protégé)'
+        // #swagger.description = 'Supprime tous les signalements, accès protégé par mot de passe.'
         try {
             res.status(200).send(await signalementController.removeAllReports())
         } catch (e) {
@@ -70,6 +92,8 @@ router
 router
     .route('/:id/:password')
     .delete(checkPassword, async (req, res) => {
+        // #swagger.summary = 'Supprimer un signalement par ID (protégé)'
+        // #swagger.description = 'Supprime un signalement par son ID, accès protégé par mot de passe.'
         try {
             const resp = await signalementController.removeReportById(req.params.id)
             if (resp) {

@@ -1,0 +1,320 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Swagger global (proxy + microservices)",
+    "version": "1.0.0",
+    "description": "Swagger fusionné du proxy et des microservices."
+  },
+  "servers": [
+    {
+      "url": "/fishfull"
+    }
+  ],
+  "paths": {
+    "/fishfull/APIPATH/doc": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/fishfull/fishfull/statistique": {
+      "get": {
+        "summary": "Proxy vers service-espece (statistique)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/fishfull/signalement": {
+      "get": {
+        "summary": "Proxy vers service-signalement",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/fishfull/listing": {
+      "get": {
+        "summary": "Proxy vers service-espece (listing)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/fishfull/zonegeo": {
+      "get": {
+        "summary": "Proxy vers service-espece (zonegeo)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/listing/": {
+      "get": {
+        "summary": "Obtenir toutes les espèces",
+        "description": "Retourne la liste de toutes les espèces.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/id/{id}": {
+      "get": {
+        "summary": "Obtenir une espèce par ID",
+        "description": "Retourne une espèce selon son identifiant.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/filter/{type}/": {
+      "post": {
+        "summary": "Filtrer les espèces par type",
+        "description": "Retourne les espèces filtrées selon un type et des options.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/listing/listfilter": {
+      "get": {
+        "summary": "Obtenir la liste des filtres disponibles",
+        "description": "Retourne la liste des filtres utilisables pour les espèces.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/zonegeo/": {
+      "get": {
+        "summary": "Obtenir les zones géographiques",
+        "description": "Retourne la liste des zones géographiques connues.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/statistique/": {
+      "post": {
+        "summary": "Obtenir des statistiques par zone",
+        "description": "Retourne des statistiques sur les espèces pour une zone et des dates données.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zone": {
+                  "example": "any"
+                },
+                "dates": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/": {
+      "post": {
+        "summary": "Ajouter un signalement",
+        "description": "Ajoute un nouveau signalement à la base.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "mail": {
+                  "example": "any"
+                },
+                "localisation": {
+                  "example": "any"
+                },
+                "type": {
+                  "example": "any"
+                },
+                "description": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/type": {
+      "get": {
+        "summary": "Obtenir tous les types de signalement",
+        "description": "Retourne la liste des types de signalement.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/{password}": {
+      "get": {
+        "summary": "Obtenir tous les signalements (protégé)",
+        "description": "Retourne tous les signalements, accès protégé par mot de passe.",
+        "parameters": [
+          {
+            "name": "password",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Supprimer tous les signalements (protégé)",
+        "description": "Supprime tous les signalements, accès protégé par mot de passe.",
+        "parameters": [
+          {
+            "name": "password",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/{id}/{password}": {
+      "delete": {
+        "summary": "Supprimer un signalement par ID (protégé)",
+        "description": "Supprime un signalement par son ID, accès protégé par mot de passe.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "password",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}

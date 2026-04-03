@@ -12,9 +12,14 @@
   "main": "server.mjs",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "swagger": "node swagger-autogen.mjs",
+    "start:all": "concurrently \"cd ../micro-services/service-espece && npm start\" \"cd ../micro-services/service-signalement && npm start\" \"npm start\"",
+    "swagger:all": "concurrently \"cd ../micro-services/service-espece && node swagger-autogen.mjs\" \"cd ../micro-services/service-signalement && node swagger-autogen.mjs\" \"node swagger-autogen.mjs\"",
+    "swagger:all2": "node swagger-autogen-all.mjs"
   },
   "dependencies": {
+    "axios": "^1.14.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "http-proxy-middleware": "^3.0.5",
@@ -22,5 +27,8 @@
     "mongoose": "^9.3.1",
     "swagger-autogen": "^2.23.7",
     "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
