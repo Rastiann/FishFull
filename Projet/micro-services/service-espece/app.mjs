@@ -1,7 +1,7 @@
 "use strict"
 import express from "express";
 import swaggerUi from 'swagger-ui-express'
-import swaggerJson from './swagger.json' with {type: 'json'};
+import swaggerJson from './swagger/swagger.json' with {type: 'json'};
 
 //pour lire le .env
 import dotenv from 'dotenv'
@@ -34,18 +34,6 @@ const { default: statsRoute } = await import('./api/route/statistiqueRoute.mjs')
 app.use('/statistique', statsRoute)
 app.use('/listing', especeRoute)
 app.use('/zonegeo', zonegeoRoute)
-
-//route pour envoyer le swagger au proxy
-app.get('/doc-json', async (req, res) => {
-    try {
-        res.json(swaggerJson);
-    } catch (err) {
-        res.status(500).json({
-            error: 'Erreur génération swagger',
-            details: err.message
-        });
-    }
-});
 
 //message par defaut
 app.use((error, req, res, next) => {

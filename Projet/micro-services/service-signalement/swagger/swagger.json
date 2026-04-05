@@ -5,7 +5,7 @@
     "description": "",
     "version": "1.0.0"
   },
-  "host": "172.21.180.254:8082",
+  "host": "127.0.0.1:8080",
   "basePath": "/",
   "schemes": [
     "http",
@@ -50,6 +50,16 @@
       "get": {
         "summary": "Obtenir tous les types de signalement",
         "description": "Retourne la liste des types de signalement.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/nolan": {
+      "get": {
+        "description": "",
         "responses": {
           "200": {
             "description": "OK"

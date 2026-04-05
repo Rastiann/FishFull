@@ -2,73 +2,15 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Swagger global (proxy + microservices)",
-    "version": "1.0.0",
-    "description": "Swagger fusionné du proxy et des microservices."
+    "description": "Swagger fusionné montrant toutes les routes disponibles depuis le proxy"
   },
   "servers": [
     {
-      "url": "/fishfull"
+      "url": "/"
     }
   ],
   "paths": {
-    "/fishfull/APIPATH/doc": {
-      "get": {
-        "description": "",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      }
-    },
-    "/fishfull/fishfull/statistique": {
-      "get": {
-        "summary": "Proxy vers service-espece (statistique)",
-        "description": "",
-        "responses": {
-          "default": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/fishfull/fishfull/signalement": {
-      "get": {
-        "summary": "Proxy vers service-signalement",
-        "description": "",
-        "responses": {
-          "default": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/fishfull/fishfull/listing": {
-      "get": {
-        "summary": "Proxy vers service-espece (listing)",
-        "description": "",
-        "responses": {
-          "default": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/fishfull/fishfull/zonegeo": {
-      "get": {
-        "summary": "Proxy vers service-espece (zonegeo)",
-        "description": "",
-        "responses": {
-          "default": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/listing/": {
+    "/fishfull/listing/": {
       "get": {
         "summary": "Obtenir toutes les espèces",
         "description": "Retourne la liste de toutes les espèces.",
@@ -82,7 +24,7 @@
         }
       }
     },
-    "/listing/id/{id}": {
+    "/fishfull/listing/id/{id}": {
       "get": {
         "summary": "Obtenir une espèce par ID",
         "description": "Retourne une espèce selon son identifiant.",
@@ -104,7 +46,7 @@
         }
       }
     },
-    "/listing/filter/{type}/": {
+    "/fishfull/listing/filter/{type}/": {
       "post": {
         "summary": "Filtrer les espèces par type",
         "description": "Retourne les espèces filtrées selon un type et des options.",
@@ -138,7 +80,7 @@
         }
       }
     },
-    "/listing/listfilter": {
+    "/fishfull/listing/listfilter": {
       "get": {
         "summary": "Obtenir la liste des filtres disponibles",
         "description": "Retourne la liste des filtres utilisables pour les espèces.",
@@ -152,7 +94,7 @@
         }
       }
     },
-    "/zonegeo/": {
+    "/fishfull/zonegeo/": {
       "get": {
         "summary": "Obtenir les zones géographiques",
         "description": "Retourne la liste des zones géographiques connues.",
@@ -166,7 +108,7 @@
         }
       }
     },
-    "/statistique/": {
+    "/fishfull/statistique/": {
       "post": {
         "summary": "Obtenir des statistiques par zone",
         "description": "Retourne des statistiques sur les espèces pour une zone et des dates données.",
@@ -197,7 +139,7 @@
         }
       }
     },
-    "/": {
+    "/fishfull/signalement/": {
       "post": {
         "summary": "Ajouter un signalement",
         "description": "Ajoute un nouveau signalement à la base.",
@@ -231,7 +173,7 @@
         }
       }
     },
-    "/type": {
+    "/fishfull/signalement/type": {
       "get": {
         "summary": "Obtenir tous les types de signalement",
         "description": "Retourne la liste des types de signalement.",
@@ -242,7 +184,17 @@
         }
       }
     },
-    "/{password}": {
+    "/fishfull/signalement/nolan": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/fishfull/signalement/{password}": {
       "get": {
         "summary": "Obtenir tous les signalements (protégé)",
         "description": "Retourne tous les signalements, accès protégé par mot de passe.",
@@ -284,7 +236,7 @@
         }
       }
     },
-    "/{id}/{password}": {
+    "/fishfull/signalement/{id}/{password}": {
       "delete": {
         "summary": "Supprimer un signalement par ID (protégé)",
         "description": "Supprime un signalement par son ID, accès protégé par mot de passe.",

@@ -6,13 +6,11 @@ const serverPort = process.env.PORT || 8080
 const IP = process.env.IP || '127.0.0.1'
 
 const outputFile = './swagger.json';
-const endpointsFiles = [
-    './swaggerEntry.js',
-];
+const endpointsFiles = ['../api/route/*.mjs'];
 
 const config = {
     info: {
-        title: 'Espece API Documentation',
+        title: 'User API Documentation',
         description: '',
     },
     tags: [],

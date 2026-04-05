@@ -5,7 +5,7 @@
     "description": "",
     "version": "1.0.0"
   },
-  "host": "172.21.180.254:8081",
+  "host": "127.0.0.1:8080",
   "basePath": "/",
   "schemes": [
     "http",
