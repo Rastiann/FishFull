@@ -27,6 +27,7 @@ const checkPassword = (req, res, next) => {
     next()
 }
 
+//signalement
 
 router
     .route('/')
@@ -37,7 +38,7 @@ router
             const { mail, localisation, type, description } = req.body
             res.status(200).send(await signalementController.addReport(mail, localisation, type, description))
         } catch (e) {
-            res.status(e.statusCode).send({
+            res.status(e.statusCode || 500).send({
                 message: e.message
             })
         }
@@ -52,7 +53,7 @@ router
         try {
             res.status(200).send(signalementController.findAllReportTypes())
         } catch (e) {
-            res.status(e.statusCode).send({
+            res.status(e.statusCode || 500).send({
                 message: e.message
             })
         }
@@ -72,7 +73,7 @@ router
         try {
             res.status(200).send(await signalementController.findAllReports())
         } catch (e) {
-            res.status(e.statusCode).send({
+            res.status(e.statusCode || 500).send({
                 message: e.message
             })
         }
@@ -83,7 +84,7 @@ router
         try {
             res.status(200).send(await signalementController.removeAllReports())
         } catch (e) {
-            res.status(e.statusCode).send({
+            res.status(e.statusCode || 500).send({
                 message: e.message
             })
         }
@@ -102,7 +103,7 @@ router
                 res.status(404).send({ message: "report not found" })
             }
         } catch (e) {
-            res.status(e.statusCode).send({
+            res.status(e.statusCode || 500).send({
                 message: e.message
             })
         }

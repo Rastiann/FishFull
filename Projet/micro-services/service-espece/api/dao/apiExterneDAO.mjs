@@ -278,8 +278,8 @@ const apiExterneDAO = {
         
         checkDbConnection()
 
-        //nombre d'occurrence à importer. default = 1000
-        let nbImport = 10
+        //nombre d'occurrence à importer. default = 250
+        let nbImport = 250
 
         let url = "https://api.obis.org/v3/occurrence?size="+ nbImport +"&startdate=" + apiExterneDAO.date
 
