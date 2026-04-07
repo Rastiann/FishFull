@@ -55,19 +55,28 @@
             "name": "type",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
+            "type": "string",
             "schema": {
               "type": "object",
               "properties": {
-                "options": {
-                  "example": "any"
+                "type": {
+                  "type": "string",
+                  "example": "string"
+                },
+                "enum": {
+                  "type": "array",
+                  "example": [
+                    "Lieu",
+                    "Cladistique",
+                    "Distance"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
                 }
               }
-            }
+            },
+            "description": "Le type de filtrage parmi [Lieu, Cladistique, Distance]"
           }
         ],
         "responses": {
@@ -76,6 +85,54 @@
           },
           "500": {
             "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "description": "Lieu: array de strings | Cladistique: array de {niveau, nom} | Distance: [lat, lon, km]",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "type": "array"
+                  }
+                }
+              },
+              "examples": {
+                "Lieu": {
+                  "summary": "Filtrage par lieu",
+                  "value": {
+                    "options": [
+                      "Norwegian Sea",
+                      "North Pacific Ocean"
+                    ]
+                  }
+                },
+                "Cladistique": {
+                  "summary": "Filtrage par cladistique",
+                  "value": {
+                    "options": [
+                      {
+                        "niveau": "phylum",
+                        "nom": "Annelida"
+                      }
+                    ]
+                  }
+                },
+                "Distance": {
+                  "summary": "Filtrage par distance",
+                  "value": {
+                    "options": [
+                      48.8566,
+                      2.3522,
+                      500
+                    ]
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -112,29 +169,27 @@
       "post": {
         "summary": "Obtenir des statistiques par zone",
         "description": "Retourne des statistiques sur les espèces pour une zone et des dates données.",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "zone": {
-                  "example": "any"
-                },
-                "dates": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "description": "zones: une zone géographique valide | dates: tableau (1 ou 2 années au format AAAA)",
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "zones": "Norwegian Sea",
+                "dates": [
+                  2000,
+                  2010
+                ]
+              }
+            }
           }
         }
       }
@@ -143,32 +198,65 @@
       "post": {
         "summary": "Ajouter un signalement",
         "description": "Ajoute un nouveau signalement à la base.",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "mail": {
-                  "example": "any"
-                },
-                "localisation": {
-                  "example": "any"
-                },
-                "type": {
-                  "example": "any"
-                },
-                "description": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mail",
+                  "localisation",
+                  "type",
+                  "description"
+                ],
+                "properties": {
+                  "mail": {
+                    "type": "string",
+                    "example": "bastian.cochard@gmail.com"
+                  },
+                  "localisation": {
+                    "type": "object",
+                    "required": [
+                      "latitude",
+                      "longitude"
+                    ],
+                    "properties": {
+                      "latitude": {
+                        "type": "number",
+                        "example": 48.8566
+                      },
+                      "longitude": {
+                        "type": "number",
+                        "example": 2.3522
+                      }
+                    }
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "Pollution",
+                      "Autre",
+                      "Espèce Inhabituelle",
+                      "Concentration Inhabituelle"
+                    ],
+                    "example": "Pollution"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Présence anormale de déchets plastiques"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -180,16 +268,9 @@
         "responses": {
           "200": {
             "description": "OK"
-          }
-        }
-      }
-    },
-    "/fishfull/signalement/nolan": {
-      "get": {
-        "description": "",
-        "responses": {
-          "200": {
-            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
@@ -212,6 +293,9 @@
           },
           "400": {
             "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       },
@@ -232,6 +316,9 @@
           },
           "400": {
             "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
@@ -263,6 +350,9 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
