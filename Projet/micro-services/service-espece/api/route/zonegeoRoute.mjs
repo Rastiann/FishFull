@@ -4,7 +4,7 @@ import especeController from '../controller/especeController.mjs'
 const router = express.Router()
 
 
-// Zones géographiques
+// zonegeo
 router
     .route('/')
     .get(async (req, res) => {

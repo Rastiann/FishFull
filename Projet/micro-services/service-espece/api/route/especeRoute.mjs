@@ -1,7 +1,6 @@
 "use strict"
 import express from 'express'
 import especeController from '../controller/especeController.mjs'
-import { BadFormatException } from '../../exceptions/Exceptions.mjs'
 import { CONNREFUSED } from 'node:dns'
 const router = express.Router()
 

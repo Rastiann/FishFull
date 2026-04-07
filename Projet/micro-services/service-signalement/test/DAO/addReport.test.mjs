@@ -54,6 +54,7 @@ describe("addReport DAO Tests", function () {
         mock.method(Date, 'now', () => fakeDate.getTime())
 
         const obj = new SignalementModel({
+            _id: 1,
             date: fakeDate,
             mail: "alice@example.com",
             localisation: { latitude: 90.0, longitude: 180.0 },

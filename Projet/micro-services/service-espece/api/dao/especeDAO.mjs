@@ -4,6 +4,7 @@ import { NotFoundException, ZoneNotRegisteredException, IllegalArgumentException
 import EspeceModel from '../model/especeModel.mjs'
 import OccurenceModel from '../model/occurenceModel.mjs'
 import ZoneGeoModel from '../model/zoneGeoModel.mjs'
+import {schemaZoneGeo} from '../dao/apiExterneDAO.mjs'
 
 const especes = mongoose.connection.collection('especes')
 
@@ -68,10 +69,10 @@ const especeDAO = {
 
     findZoneGeo: async () => {
         checkDbConnection()
-        const zoneGeo = mongoose.connection.collection('zonegeo')
+        let model = mongoose.model('zonegeo', schemaZoneGeo)
 
         try {
-            const zones = await zoneGeo.find({}).toArray()
+            const zones = await model.find()
             return zones.map(zone => new ZoneGeoModel(zone))
         } catch (e) {
             if (e.name === "MongoNotConnectedError") {
@@ -171,8 +172,7 @@ const especeDAO = {
         }
 
         // Check if all options are valid zones
-        const zoneGeo = mongoose.connection.collection('zonegeo')
-        const validZones = await zoneGeo.find({}).toArray()
+        const validZones = await especeDAO.findZoneGeo()
         const validZoneNames = validZones.map(z => z.name)
         if (!options.every(zone => validZoneNames.includes(zone))) {
             throw new BadFormatException("format invalide")

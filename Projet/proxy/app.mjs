@@ -22,7 +22,7 @@ app.use((req, res, next) => {
     next();
 })
 //pour traiter les body en json
-app.use(express.json())
+//app.use(express.json())
 
 //route pour swagger
 app.use('/doc', swaggerUi.serve, swaggerUi.setup(swaggerJson))

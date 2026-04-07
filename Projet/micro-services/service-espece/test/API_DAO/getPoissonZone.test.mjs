@@ -178,7 +178,7 @@ describe("getPoissonZone DAO API", function () {
 
         try {
 
-            console.log(await apiExterneDAO.getPoissonZone(latitude, longitude, stubAPI))
+            await apiExterneDAO.getPoissonZone(latitude, longitude, stubAPI)
             assert(false)
         }
         catch(err) {

@@ -103,22 +103,71 @@ const testDataZoneGeo2 = [
   {
     "name": "South Pacific Ocean",
     "parent": "Pacific Ocean",
-    "children": ["Bass Strait"]
+    "children": []
   },
   {
     "name": "Baelt Sea",
     "parent": "Baltic Sea",
-    "children": []
-  },
-  {
-    "name": "Bass Strait",
-    "parent": "South Pacific Ocean",
     "children": []
   }
 ]
 
 const testDataZoneGeo3 = [
     
+]
+
+//version diférretne car modif des tests
+const testDataZoneGeo4 = [
+    {
+      "name": "OceanWorld",
+      "parent": null,
+      "children": ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Baltic Sea"]
+    },
+    {
+      "name": "Atlantic Ocean",
+      "parent": "OceanWorld",
+      "children": ["North Atlantic Ocean", "South Atlantic Ocean"]
+    },
+    {
+      "name": "Pacific Ocean",
+      "parent": "OceanWorld",
+      "children": ["North Pacific Ocean", "South Pacific Ocean"]
+    },
+    {
+      "name": "Indian Ocean",
+      "parent": "OceanWorld",
+      "children": []
+    },
+    {
+      "name": "Baltic Sea",
+      "parent": "OceanWorld",
+      "children": ["Baelt Sea"]
+    },
+    {
+      "name": "North Atlantic Ocean",
+      "parent": "Atlantic Ocean",
+      "children": []
+    },
+    {
+      "name": "South Atlantic Ocean",
+      "parent": "Atlantic Ocean",
+      "children": []
+    },
+    {
+      "name": "North Pacific Ocean",
+      "parent": "Pacific Ocean",
+      "children": []
+    },
+    {
+      "name": "South Pacific Ocean",
+      "parent": "Pacific Ocean",
+      "children": []
+    },
+    {
+      "name": "Baelt Sea",
+      "parent": "Baltic Sea",
+      "children": []
+    }
 ]
 
 const testDataZonePoisson1 = [
@@ -257,7 +306,8 @@ const testDataTab = {
     3 : testDataZoneGeo3,
     4 : testDataZonePoisson1,
     5 : testDataZonePoisson2,
-    6 : testDataZonePoisson3
+    6 : testDataZonePoisson3,
+    7 : testDataZoneGeo4
 }
 
 const seeder = async (num) => {

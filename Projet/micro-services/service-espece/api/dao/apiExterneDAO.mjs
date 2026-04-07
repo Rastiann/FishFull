@@ -140,8 +140,12 @@ const apiExterneDAO = {
 
                 let reponse = await contactAPI(url)
 
-                if (!reponse.ok) {
+                if (reponse.status == 500) {
                     throw new ApiInacException("PB API");
+                }
+
+                if (reponse.ok == false) {
+                    throw new Error("");
                 }
                 
                 let res = []
@@ -150,7 +154,7 @@ const apiExterneDAO = {
                     res = await reponse.json()
                 }catch(err) {
 
-                    throw new ApiInacException("PB API")
+                    throw new Error("")
                 }
 
                 res.forEach(elem => {
@@ -159,9 +163,12 @@ const apiExterneDAO = {
 
                     //si est zone du bon type et pas déjà dans le file d'atente
                     if (zoneTypes.includes(elem.placeType) && !(attente.includes(obj))) {                        
-
-                        //ajout à la file d'attente
-                        attente.push(obj)
+                        
+                        //limite le nombre dde zone ajoutée
+                        if (next.name == "OceanWorld"){
+                            //ajout à la file d'attente
+                            attente.push(obj)
+                        }
 
                         //ajout dans la liste des zones
                         zones.push(new ZoneGeoModel({
@@ -173,8 +180,6 @@ const apiExterneDAO = {
                         zones.forEach(elem2 => {
 
                             if (elem2.name == next.name) {
-
-                                //console.log(elem.preferredGazetteerName)
 
                                 elem2.children.push(elem.preferredGazetteerName)
                             }
@@ -221,6 +226,7 @@ const apiExterneDAO = {
             if (verif) {
 
                 zonesToAdd.push(elem.toObj())
+                
 
                 //évide de maj les zone ajouté qui sont donc déjà maj
                 if (!(zonesParentee.includes(elem.parent))) {
@@ -272,7 +278,10 @@ const apiExterneDAO = {
         
         checkDbConnection()
 
-        let url = "https://api.obis.org/v3/occurrence?size=1000&startdate=" + apiExterneDAO.date
+        //nombre d'occurrence à importer. default = 1000
+        let nbImport = 10
+
+        let url = "https://api.obis.org/v3/occurrence?size="+ nbImport +"&startdate=" + apiExterneDAO.date
 
         let d = new Date(Date.now())
 
@@ -323,8 +332,6 @@ const apiExterneDAO = {
 
                     throw new ApiInacException("PB API")
                 }
-
-                //console.log(err)
                 
                 /*else, pass to the next fish*/
             }

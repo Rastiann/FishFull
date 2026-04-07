@@ -34,18 +34,18 @@ if (env === 'TEST') {
 } else {
 
     const { MongoMemoryServer } = await import('mongodb-memory-server')
-    mongoServer = await MongoMemoryServer.create()
+    //mongoServer = await MongoMemoryServer.create()
 
-    /*mongoServer = await MongoMemoryServer.create({
+    mongoServer = await MongoMemoryServer.create({
         instance: {
             dbPath: './database/mongodb-data',
             storageEngine: 'wiredTiger',
             persist: true,
             port: parseInt(process.env.MONGO_PORT),
-            ip: '172.21.182.254',
+            //ip: '172.21.182.254',
             dbName: process.env.MONGO_DB
         }
-    })*/
+    })
     const uri = mongoServer.getUri() + process.env.MONGO_DB
     await mongoose.connect(uri)
     console.log("Mongo persistent: " + uri)
