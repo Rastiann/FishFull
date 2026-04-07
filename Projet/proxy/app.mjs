@@ -34,7 +34,7 @@ app.use(APIPATH + '/json', swaggerUi.serve, async (req, res, next) => {
     return swaggerUi.setup(swaggerJson)(req, res, next)
 })
 
-// Chargement des routes proxy, je l'ai fais dans un route.mjs pour ne pas avoir à les recréer 
+// Chargement des routes proxy, je l'ai fais dans un route.mjs pour ne pas avoir à les recréer
 // pour faire le swagger dans swaggerEntry.mjs
 setupProxyRoutes(app)
 
@@ -46,6 +46,5 @@ app.use((error, req, res, next) => {
     const message = error.message
     res.status(status).json({ message: message })
 })
-
 
 export default app;

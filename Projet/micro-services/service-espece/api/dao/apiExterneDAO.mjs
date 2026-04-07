@@ -4,7 +4,6 @@ import { NoRespApiException, ApiInacException, IllegalArgumentException, BadForm
 import ZoneGeoModel from "../model/zoneGeoModel.mjs"
 import OccurenceModel from "../model/occurenceModel.mjs"
 import Undici, { ProxyAgent, fetch } from 'undici'
-import { response } from 'express'
 
 const schemaEspece = new mongoose.Schema({
     speciesid : { type: Number,
@@ -126,8 +125,6 @@ const apiExterneDAO = {
 
         let zoneTypes = ["IHO Sea Area", "General Sea Area", "Sea", "Ocean"]
 
-        let i =0
-
         //liste des zone à enregistrer
         let zones = [new ZoneGeoModel({name : "OceanWorld"})]
         //file d'attente
@@ -135,33 +132,20 @@ const apiExterneDAO = {
 
         while (attente.length > 0) {
 
-            console.log(i)
-            i++
-
             try {
                 //récupère le prémier élément de la file d'attente
                 let next = attente.shift()
-
-                console.log(next)
 
                 let url = baseUrl[0] + next.id + baseUrl[1]
 
                 let reponse = await contactAPI(url)
 
-                if (!reponse.ok) {
+                if (reponse.status == 500) {
+                    throw new ApiInacException("PB API");
+                }
 
-                    //console.log(response.json)
-                    console.log(response)
-
-                    if (response.body != "[]") {
-
-                        throw new ApiInacException("PB API");
-                    }
-                    else {
-
-                        throw new Error()
-                    }
-                    
+                if (reponse.ok == false) {
+                    throw new Error("");
                 }
                 
                 let res = []
@@ -170,9 +154,7 @@ const apiExterneDAO = {
                     res = await reponse.json()
                 }catch(err) {
 
-                    console.log("gggggggggggggg")
-
-                    throw new ApiInacException("PB API")
+                    throw new Error("")
                 }
 
                 res.forEach(elem => {
@@ -181,9 +163,12 @@ const apiExterneDAO = {
 
                     //si est zone du bon type et pas déjà dans le file d'atente
                     if (zoneTypes.includes(elem.placeType) && !(attente.includes(obj))) {                        
-
-                        //ajout à la file d'attente
-                        attente.push(obj)
+                        
+                        //limite le nombre dde zone ajoutée
+                        if (next.name == "OceanWorld"){
+                            //ajout à la file d'attente
+                            attente.push(obj)
+                        }
 
                         //ajout dans la liste des zones
                         zones.push(new ZoneGeoModel({
@@ -195,8 +180,6 @@ const apiExterneDAO = {
                         zones.forEach(elem2 => {
 
                             if (elem2.name == next.name) {
-
-                                //console.log(elem.preferredGazetteerName)
 
                                 elem2.children.push(elem.preferredGazetteerName)
                             }
@@ -243,6 +226,7 @@ const apiExterneDAO = {
             if (verif) {
 
                 zonesToAdd.push(elem.toObj())
+                
 
                 //évide de maj les zone ajouté qui sont donc déjà maj
                 if (!(zonesParentee.includes(elem.parent))) {
@@ -297,7 +281,7 @@ const apiExterneDAO = {
         //nombre d'occurrence à importer. default = 250
         let nbImport = 250
 
-        let url = "https://api.obis.org/v3/occurrence?size=" + nbImport + "&startdate=" + apiExterneDAO.date
+        let url = "https://api.obis.org/v3/occurrence?size="+ nbImport +"&startdate=" + apiExterneDAO.date
 
         let d = new Date(Date.now())
 
@@ -348,8 +332,6 @@ const apiExterneDAO = {
 
                     throw new ApiInacException("PB API")
                 }
-
-                //console.log(err)
                 
                 /*else, pass to the next fish*/
             }

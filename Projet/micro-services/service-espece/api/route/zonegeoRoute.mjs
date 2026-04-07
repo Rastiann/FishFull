@@ -5,7 +5,7 @@ const router = express.Router()
 
 // #swagger.path = '/zonegeo'
 
-// Zones géographiques
+// zonegeo
 router
     .route('/')
     .get(async (req, res) => {

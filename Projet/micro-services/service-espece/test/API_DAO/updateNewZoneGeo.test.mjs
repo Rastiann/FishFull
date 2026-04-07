@@ -36,8 +36,8 @@ describe("updateNewZoneGeo DAO API", function () {
     it ("CT1 API inactive", async ()=> {
 
         const stubAPINull = async()=>{
-            let obj = {}
-            return obj
+            let reponse = new Response(JSON.stringify("failed"), {status : 500})
+            return reponse
         }
 
         try {
@@ -92,8 +92,8 @@ describe("updateNewZoneGeo DAO API", function () {
         let model = mongoose.model('zonegeo', schemaZoneGeo)
         let findZones = (await model.find()).map(elem => new ZoneGeoModel(elem))
 
-        assert.equal(res, 2)
-        assert(deepEqualZoneGeo(findZones, (testDataTab[1].map(elem => new ZoneGeoModel(elem)))))
+        assert.equal(res, 1)
+        assert(deepEqualZoneGeo(findZones, (testDataTab[7].map(elem => new ZoneGeoModel(elem)))))
     })
 
     it ("CT5 BD vide", async ()=> {
@@ -106,8 +106,8 @@ describe("updateNewZoneGeo DAO API", function () {
         let model = mongoose.model('zonegeo', schemaZoneGeo)
         let findZones = (await model.find()).map(elem => new ZoneGeoModel(elem))
 
-        assert.equal(res, 12)
-        assert(deepEqualZoneGeo(findZones, (testDataTab[1].map(elem => new ZoneGeoModel(elem)))))
+        assert.equal(res, 10)
+        assert(deepEqualZoneGeo(findZones, (testDataTab[7].map(elem => new ZoneGeoModel(elem)))))
     })
 
 })

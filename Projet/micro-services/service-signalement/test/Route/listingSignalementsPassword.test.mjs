@@ -57,6 +57,7 @@ describe("get signalements Route Tests", function () {
     
         const reports = [
             {
+              id: 1,
               date: "2026-01-01T00:00:00.000Z",
               mail: "alice@example.com",
               localisation: { "latitude": 48.8566, "longitude": 2.3522 },
@@ -64,6 +65,7 @@ describe("get signalements Route Tests", function () {
               description: "Eau trouble avec présence de déchets plastiques"
             },
             {
+              id: 2,
               date: "2026-01-01T00:00:00.000Z",
               mail: "bob@example.com",
               localisation: { "latitude": 43.2965, "longitude": 5.3698 },
@@ -71,6 +73,7 @@ describe("get signalements Route Tests", function () {
               description: "Plusieurs poissons morts observés près du port"
             },
             {
+              id: 3,
               date: "2026-01-01T00:00:00.000Z",
               mail: "charlie@example.com",
               localisation: { "latitude": 45.7640, "longitude": 4.8357 },

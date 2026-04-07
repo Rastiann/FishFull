@@ -55,6 +55,7 @@ describe("addReport Controller Tests", function () {
         mock.method(Date, 'now', () => fakeDate.getTime())
 
         const obj = {
+            id: 1,
             date: fakeDate,
             mail: "alice@example.com",
             localisation: { latitude: 90, longitude: 180 },

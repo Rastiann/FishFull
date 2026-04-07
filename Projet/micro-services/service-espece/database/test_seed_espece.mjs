@@ -1,4 +1,5 @@
 import mongoose from 'mongoose'
+import {schemaZoneGeo} from "../api/dao/apiExterneDAO.mjs"
 
 const testDataTab = [
     {
@@ -311,7 +312,7 @@ const seeder = async () => {
 
     await collection.insertMany(testDataTab)
 
-    const zoneGeoCollection = mongoose.connection.collection('zonegeo')
+    const zoneGeoCollection = mongoose.model('zonegeo', schemaZoneGeo)
 
     await zoneGeoCollection.deleteMany({})
 

@@ -36,33 +36,6 @@ describe("updateNewZoneGeo DAO API", function () {
         await mongoose.connection.close()
         await mongod.stop()
     })
-    /*
-    it ("tests", async()=> {
-
-        const stubAPI = async()=>{
-            let obj = {"ocean":{"name":"Bay of Biscay"}}
-            let reponse = new Response(JSON.stringify(obj), {status : 200})
-            return reponse
-        }
-
-        let model = mongoose.model('especes', schemaEspece)
-        model.deleteMany({})
-        let findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
-
-        console.log(findEspeces.length)
-
-        apiExterneDAO.date = "2026-01-01"
-
-        let res = await apiExterneDAO.updateNewPoisson(stubSousAPI)
-        console.log(res)
-        console.log(apiExterneDAO.date)
-
-        
-        findEspeces = (await model.find()).map(elem => new EspeceModel(elem))
-
-        console.log(findEspeces.length)
-    })*/
-
     
     it ("CT1 API inactive", async ()=> {
 

@@ -78,10 +78,20 @@ describe("addSignalement Route Tests", function () {
             .send(obj)
         mock.restoreAll()
 
-        
+        const obj_f ={
+            id:1,
+            date: "2026-01-01T00:00:00.000Z",
+            mail: "alice@example.com",
+                localisation: {
+                    latitude: 54.5,
+                    longitude: 5.6
+                },
+                type: "Pollution",
+                description: "la description"
+        }
 
         assert.equal(response.status,200)
-        assert.deepEqual(response.body, obj)
+        assert.deepEqual(response.body, obj_f)
         
 
     });

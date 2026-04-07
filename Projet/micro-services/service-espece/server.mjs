@@ -36,9 +36,18 @@ if (env === 'TEST') {
     const uri = mongoServer.getUri()
     await mongoose.connect(uri)
 
-    //await apiExterneDAO.updateNewPoisson()
-    //await apiExterneDAO.updateNewZoneGeo()
+    try {
+        await apiExterneDAO.updateNewPoisson()
+        await apiExterneDAO.updateNewZoneGeo()
+    }
+    catch(err) {
 
+        await mongoServer.stop()
+        await mongoose.connection.close()
+
+        console.log("Erreur dans le peuplement des BD")
+
+    }
     console.log("Mongo on memory " + uri)
 }
 
@@ -49,7 +58,6 @@ const { default: app } = await import('./app.mjs')
 const server = app.listen(serverPort, '0.0.0.0', () =>
     console.log(`Server Espece lancé sur le port ${serverPort}`)
 )
-
 
 for (let signal of ["SIGTERM", "SIGINT"])
     process.on(signal, () => {
@@ -67,7 +75,6 @@ for (let signal of ["SIGTERM", "SIGINT"])
             process.exit(err ? 1 : 0)
         })
     })
-
 
 
 export default server
