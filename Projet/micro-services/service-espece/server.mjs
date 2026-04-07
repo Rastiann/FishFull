@@ -31,24 +31,20 @@ if (env === 'TEST') {
     await mongoose.connect(uri)
     console.log("Mongo on memory " + uri)
 } else {
-    const { MongoMemoryServer } = await import('mongodb-memory-server')
-    mongoServer = await MongoMemoryServer.create()
-    const uri = mongoServer.getUri()
-    await mongoose.connect(uri)
+    // Connect to real MongoDB for DEV and PROD
+    const mongoURLFull = `${mongoURL}/${mongoDB}`
+    await mongoose.connect(mongoURLFull)
+    console.log("connecté à la bd " + mongoURLFull)
 
     try {
+        console.log("pepleument en cours")
         await apiExterneDAO.updateNewPoisson()
         await apiExterneDAO.updateNewZoneGeo()
     }
     catch(err) {
-
-        await mongoServer.stop()
-        await mongoose.connection.close()
-
-        console.log("Erreur dans le peuplement des BD")
-
+        console.log("Erreur dans le peuplement des BD: " + err.message)
+        // Don't close the connection, just log the error
     }
-    console.log("Mongo on memory " + uri)
 }
 
 //import de l'application
