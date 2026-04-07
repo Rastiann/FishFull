@@ -19,7 +19,8 @@
   },
   "scripts": {
     "test": "node --test --experimental-test-coverage --test-force-exit test/**/*.test.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "swagger": "node swagger/swagger-autogen.mjs"
   },
   "dependencies": {
     "dotenv": "^17.3.1",
@@ -29,6 +30,8 @@
     "mongodb-memory-server": "^11.0.1",
     "mongoose": "^9.3.1",
     "supertest": "^6.3.4",
+    "swagger": "^0.7.5",
+    "swagger-autogen": "^2.23.7",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {

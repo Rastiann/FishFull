@@ -8,7 +8,7 @@ dotenv.config()
 //import du client mongodb
 import mongoose from 'mongoose';
 
-//import le DAO pour les APIs
+//import le DAO des APIs
 import {apiExterneDAO} from "./api/dao/apiExterneDAO.mjs"
 
 //port serveur http

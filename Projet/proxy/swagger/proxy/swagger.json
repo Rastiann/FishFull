@@ -1,0 +1,60 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "User API Documentation",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "host": "127.0.0.1:8080/fishfull",
+  "basePath": "/",
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "paths": {
+    "/fishfull/statistique": {
+      "get": {
+        "summary": "Proxy vers service-espece (statistique)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/signalement": {
+      "get": {
+        "summary": "Proxy vers service-signalement",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/listing": {
+      "get": {
+        "summary": "Proxy vers service-espece (listing)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/fishfull/zonegeo": {
+      "get": {
+        "summary": "Proxy vers service-espece (zonegeo)",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    }
+  }
+}

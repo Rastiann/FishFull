@@ -1,13 +1,13 @@
 "use strict"
 import express from "express";
 import swaggerUi from 'swagger-ui-express'
-import swaggerJson from './swagger.json' with {type: 'json'};
+import swaggerJson from './swagger/swagger.json' with {type: 'json'};
 
 //pour lire le .env
 import dotenv from 'dotenv'
 dotenv.config()
 //api path
-const APIPATH = process.env.API_PATH || '/api/v0'
+const APIPATH = process.env.API_PATH || '/fishfull'
 
 const app = express()
 
@@ -34,7 +34,6 @@ const { default: statsRoute } = await import('./api/route/statistiqueRoute.mjs')
 app.use('/statistique', statsRoute)
 app.use('/listing', especeRoute)
 app.use('/zonegeo', zonegeoRoute)
-    
 
 //message par defaut
 app.use((error, req, res, next) => {
