@@ -65,7 +65,7 @@ npm run install:all    # Installe toutes les dépendances
 npm run start:all
 ```
 
-> Le démarrage peut prendre quelques instants.  
+> Le démarrage peut prendre quelques instants. (plus ou moins 1 minute et demi)  
 > Attendez d'avoir **3 ronds verts** confirmant que les 3 services sont bien lancés.  
 > Un rond rouge indique une erreur — relancez simplement la commande. Les erreurs ponctuelles sont normales, l'API externe peut parfois refuser l'accès.
 
