@@ -18,8 +18,8 @@ router
             content: {
                 "application/json": {
                     example: {
-                        zones: "Norwegian Sea",
-                        dates: [2000, 2010]
+                        zone: "Norwegian Sea",
+                        dates: [2000, 2020]
                     }
                 }
             }

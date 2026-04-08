@@ -39,7 +39,7 @@ if (env === 'TEST') {
     console.log("Mongo on memory " + uri)
 
     try {
-        console.log("pepleument en cours")
+        console.log("peuplement en cours")
         await apiExterneDAO.updateNewPoisson()
         await apiExterneDAO.updateNewZoneGeo()
     }

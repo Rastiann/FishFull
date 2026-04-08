@@ -56,26 +56,11 @@
             "in": "path",
             "required": true,
             "type": "string",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "string"
-                },
-                "enum": {
-                  "type": "array",
-                  "example": [
-                    "Lieu",
-                    "Cladistique",
-                    "Distance"
-                  ],
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            },
+            "enum": [
+              "Lieu",
+              "Cladistique",
+              "Distance"
+            ],
             "description": "Le type de filtrage parmi [Lieu, Cladistique, Distance]"
           }
         ],
@@ -183,10 +168,10 @@
           "content": {
             "application/json": {
               "example": {
-                "zones": "Norwegian Sea",
+                "zone": "Norwegian Sea",
                 "dates": [
                   2000,
-                  2010
+                  2020
                 ]
               }
             }

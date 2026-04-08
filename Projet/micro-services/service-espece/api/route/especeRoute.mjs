@@ -39,52 +39,51 @@ router
 router
     .route('/filter/:type/')
     .post(async (req, res) => {
-    /* #swagger.summary = 'Filtrer les espèces par type'
-        #swagger.description = 'Retourne les espèces filtrées selon un type et des options.'
-        #swagger.parameters['type'] = {
-         in: "path",
-         schema: {
-             type: "string",
-             enum: ['Lieu', 'Cladistique', 'Distance']
-         },
-         required: true,
-         description: "Le type de filtrage parmi [Lieu, Cladistique, Distance]"
-        }
-    
-        #swagger.requestBody = {
-            description: "Lieu: array de strings | Cladistique: array de {niveau, nom} | Distance: [lat, lon, km]",
-            required: true,
-            content: {
-                "application/json": {
-                    schema: {
-                        type: "object",
-                        properties: {
-                            options: {
-                                type: "array"
+        /*  #swagger.summary = 'Filtrer les espèces par type'
+            #swagger.description = 'Retourne les espèces filtrées selon un type et des options.'
+        
+            #swagger.parameters['type'] = {
+                in: 'path',
+                required: true,
+                type: 'string',
+                enum: ['Lieu', 'Cladistique', 'Distance'],
+                description: 'Le type de filtrage parmi [Lieu, Cladistique, Distance]'
+            }
+        
+            #swagger.requestBody = {
+                description: "Lieu: array de strings | Cladistique: array de {niveau, nom} | Distance: [lat, lon, km]",
+                required: true,
+                content: {
+                    "application/json": {
+                        schema: {
+                            type: "object",
+                            properties: {
+                                options: {
+                                    type: "array"
+                                }
                             }
-                        }
-                    },
-                    examples: {
-                        Lieu: {
-                            summary: "Filtrage par lieu",
-                            value: { "options": ["Norwegian Sea", "North Pacific Ocean"] }
                         },
-                        Cladistique: {
-                            summary: "Filtrage par cladistique",
-                            value: { "options": [{ "niveau": "phylum", "nom": "Annelida" }] }
-                        },
-                        Distance: {
-                            summary: "Filtrage par distance",
-                            value: { "options": [48.8566, 2.3522, 500] }
+                        examples: {
+                            Lieu: {
+                                summary: "Filtrage par lieu",
+                                value: { "options": ["Norwegian Sea", "North Pacific Ocean"] }
+                            },
+                            Cladistique: {
+                                summary: "Filtrage par cladistique",
+                                value: { "options": [{ "niveau": "phylum", "nom": "Annelida" }] }
+                            },
+                            Distance: {
+                                summary: "Filtrage par distance",
+                                value: { "options": [48.8566, 2.3522, 500] }
+                            }
                         }
                     }
                 }
             }
-        }
-    */
+        */
 
         try {
-            const {options} = req.body
+            const { options } = req.body
             res.status(200).send(await especeController.findSingleFilter(req.params.type, options))
         } catch (e) {
             res.status(e.statusCode || 500).send({
