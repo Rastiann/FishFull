@@ -3,8 +3,6 @@
 
 
 //pour lire le .env
-import dotenv from 'dotenv'
-dotenv.config()
 
 //import du client mongodb
 import { mongoose } from 'mongoose';
@@ -19,7 +17,6 @@ const mongoDB = process.env.MONGO_DB
 
 //environnement PROD ou DEV ou TEST
 const env = (new URL(import.meta.url)).searchParams.get('ENV') || process.env.ENV || 'PROD'
-console.log(`env : ${env}`)
 
 let mongoServer
 
@@ -30,11 +27,10 @@ if (env === 'TEST') {
     mongoServer = await MongoMemoryServer.create()
     const uri = mongoServer.getUri()
     await mongoose.connect(uri)
-    console.log("Mongo on memory " + uri)
 } else {
     const { MongoMemoryServer } = await import('mongodb-memory-server')
     try {
-        mongoServer = await MongoMemoryServer.create(/*{
+        mongoServer = await MongoMemoryServer.create({
             instance: {
                 dbPath: './database/mongodb-data',
                 storageEngine: 'wiredTiger',
@@ -42,12 +38,13 @@ if (env === 'TEST') {
                 port: parseInt(process.env.MONGO_PORT),
                 dbName: mongoDB
             }
-        }*/)
+        })
         const uri = mongoServer.getUri() + mongoDB
         await mongoose.connect(uri)
-        console.log("Mongo persistent: " + uri)
     } catch (err) {
-        console.error('Failed to start persistent MongoMemoryServer:', err)
+        console.error('🔴 Erreur critique — impossible de démarrer le micro-service Signalement:', err)
+        await mongoose.disconnect()
+        if (mongoServer) await mongoServer.stop()
         process.exit(1)
     }
 }
@@ -57,7 +54,7 @@ const { default: app } = await import('./app.mjs')
 
 //lancement du serveur http
 const server = app.listen(serverPort, '0.0.0.0', () =>
-    console.log(`Server Signalement lancé sur le port ${serverPort}`)
+    console.log(`🟢 micro-service Signalement lancé sur le port ${serverPort}`)
 )
 
 

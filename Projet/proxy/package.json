@@ -12,14 +12,15 @@
   "main": "server.mjs",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.mjs",
+    "start": "dotenvx run --quiet -- node --no-warnings server.mjs",
     "swagger": "node swagger/proxy/swagger-autogen.mjs",
-    "start:all": "concurrently \"cd ../micro-services/service-espece && npm start\" \"cd ../micro-services/service-signalement && npm start\" \"npm start\"",
+    "start:all": "concurrently \"cd ../micro-services/service-signalement && npm run start \" \"npm run start \" \"cd ../micro-services/service-espece && npm run start \"",
     "swagger:all": "concurrently \"cd ../micro-services/service-espece/swagger && node swagger-autogen.mjs\" \"cd ../micro-services/service-signalement/swagger && node swagger-autogen.mjs\" \"node swagger/proxy/swagger-autogen.mjs\"",
     "swagger:global": "node swagger/global/swagger-autogen.mjs",
     "install:all": "concurrently \" cd ../micro-services/service-espece/ && npm i\" \" cd ../micro-services/service-signalement/ && npm i \" \" npm i \" "
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.60.2",
     "axios": "^1.14.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",

@@ -1,0 +1,13 @@
+git clone https://gitlab.univ-nantes.fr/pub/but/but2/sae4/groupe4/eq_4_05_cochard-bastian_grillet-nolan_monnin-damien_poirier-alex.git
+
+cd dans le répertoire eq_4_05_cochard-bastian_grillet-nolan_monnin-damien_poirier-alex/Projet/proxy
+
+npm i pour avoir le concurenly
+
+npm run install:all
+
+npm run start:all (prend du temps c'est normal), attends jusqu'à avoir 3 ronds verts pour savoir que les 3 services sont démarrés. si y a un rond rouge y a eu une erreur dcp il faut retaper la commande (les erreurs sont normal l'api utilisé peut refuser l'accès parfois)
+
+mettre sur le naviguateur : http://172.21.180.254:8080/fishfull/doc/
+Comme ça toutes les routes disponibles sur nos micro services sont visible avec la possibilité de les utiliser avec des exemples
+

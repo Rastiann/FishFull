@@ -4,8 +4,6 @@ import swaggerUi from 'swagger-ui-express'
 import fs from 'fs/promises'
 
 import { createProxyMiddleware } from "http-proxy-middleware"
-import dotenv from 'dotenv'
-dotenv.config()
 
 
 //api path
@@ -43,10 +41,10 @@ app.use(APIPATH + '/statistique', createProxyMiddleware({
     changeOrigin: true,
     pathRewrite: { '^/': '/statistique/' },
     on: {
-    error: (err, req, res) => {
-      res.status(502).json({ message: "Service espece indisponible" })
+        error: (err, req, res) => {
+            res.status(502).json({ message: "Service espece indisponible" })
+        }
     }
-  }
 }))
 /* #swagger.end */
 
@@ -59,10 +57,10 @@ app.use(APIPATH + '/signalement', createProxyMiddleware({
     target: process.env.SIGNALEMENT_URL,
     changeOrigin: true,
     on: {
-    error: (err, req, res) => {
-      res.status(502).json({ message: "Service signalement indisponible" })
+        error: (err, req, res) => {
+            res.status(502).json({ message: "Service signalement indisponible" })
+        }
     }
-  }
 }))
 /* #swagger.end */
 
@@ -77,10 +75,10 @@ app.use(APIPATH + '/listing', createProxyMiddleware({
     changeOrigin: true,
     pathRewrite: { '^/': '/listing/' },
     on: {
-    error: (err, req, res) => {
-      res.status(502).json({ message: "Service espece indisponible" })
+        error: (err, req, res) => {
+            res.status(502).json({ message: "Service espece indisponible" })
+        }
     }
-  }
 }))
 /* #swagger.end */
 
@@ -95,10 +93,10 @@ app.use(APIPATH + '/zonegeo', createProxyMiddleware({
     changeOrigin: true,
     pathRewrite: { '^/': '/zonegeo/' },
     on: {
-    error: (err, req, res) => {
-      res.status(502).json({ message: "Service espece indisponible" })
+        error: (err, req, res) => {
+            res.status(502).json({ message: "Service espece indisponible" })
+        }
     }
-  }
 }))
 /* #swagger.end */
 

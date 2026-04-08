@@ -19,10 +19,11 @@
   },
   "scripts": {
     "test": "node --test --experimental-test-coverage --test-force-exit test/**/*.test.mjs",
-    "start": "node server.mjs",
+    "start": "dotenvx run --quiet -- node --no-warnings server.mjs",
     "swagger": "node swagger/swagger-autogen.mjs"
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.60.2",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "globals": "^17.4.0",
