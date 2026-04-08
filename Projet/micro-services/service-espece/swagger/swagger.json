@@ -1,15 +1,18 @@
 {
   "swagger": "2.0",
+  "openapi": "3.0.0",
   "info": {
     "title": "Espece API Documentation",
     "description": "",
     "version": "1.0.0"
   },
-  "host": "127.0.0.1:8080",
-  "basePath": "/",
-  "schemes": [
-    "http",
-    "https"
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080/"
+    },
+    {
+      "url": "https://127.0.0.1:8080/"
+    }
   ],
   "paths": {
     "/listing/": {
@@ -57,19 +60,28 @@
             "name": "type",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
+            "type": "string",
             "schema": {
               "type": "object",
               "properties": {
-                "options": {
-                  "example": "any"
+                "type": {
+                  "type": "string",
+                  "example": "string"
+                },
+                "enum": {
+                  "type": "array",
+                  "example": [
+                    "Lieu",
+                    "Cladistique",
+                    "Distance"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
                 }
               }
-            }
+            },
+            "description": "Le type de filtrage parmi [Lieu, Cladistique, Distance]"
           }
         ],
         "responses": {
@@ -78,6 +90,54 @@
           },
           "500": {
             "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "description": "Lieu: array de strings | Cladistique: array de {niveau, nom} | Distance: [lat, lon, km]",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "type": "array"
+                  }
+                }
+              },
+              "examples": {
+                "Lieu": {
+                  "summary": "Filtrage par lieu",
+                  "value": {
+                    "options": [
+                      "Norwegian Sea",
+                      "North Pacific Ocean"
+                    ]
+                  }
+                },
+                "Cladistique": {
+                  "summary": "Filtrage par cladistique",
+                  "value": {
+                    "options": [
+                      {
+                        "niveau": "phylum",
+                        "nom": "Annelida"
+                      }
+                    ]
+                  }
+                },
+                "Distance": {
+                  "summary": "Filtrage par distance",
+                  "value": {
+                    "options": [
+                      48.8566,
+                      2.3522,
+                      500
+                    ]
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -114,29 +174,27 @@
       "post": {
         "summary": "Obtenir des statistiques par zone",
         "description": "Retourne des statistiques sur les espèces pour une zone et des dates données.",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "zone": {
-                  "example": "any"
-                },
-                "dates": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "description": "zones: une zone géographique valide | dates: tableau (1 ou 2 années au format AAAA)",
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "zones": "Norwegian Sea",
+                "dates": [
+                  2000,
+                  2010
+                ]
+              }
+            }
           }
         }
       }

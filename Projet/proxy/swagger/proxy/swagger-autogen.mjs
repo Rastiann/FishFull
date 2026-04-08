@@ -7,7 +7,7 @@ const APIPATH = process.env.API_PATH || '/api/v0'
 const IP = process.env.IP || '127.0.0.1'
 
 const outputFile = './swagger.json';
-const endpointsFiles = ['./swaggerEntry.js', '../../routes.mjs'];
+const endpointsFiles = ['../../app.mjs'];
 
 const config = {
     info: {

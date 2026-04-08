@@ -18,6 +18,7 @@ const config = {
     tags: [],
     host: IP + ':' + serverPort,
     schemes: ['http', 'https'],
+    openapi: '3.0.0',
 };
 
 swaggerAutogen(outputFile, endpointsFiles, config);

@@ -16,32 +16,65 @@
       "post": {
         "summary": "Ajouter un signalement",
         "description": "Ajoute un nouveau signalement à la base.",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "mail": {
-                  "example": "any"
-                },
-                "localisation": {
-                  "example": "any"
-                },
-                "type": {
-                  "example": "any"
-                },
-                "description": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mail",
+                  "localisation",
+                  "type",
+                  "description"
+                ],
+                "properties": {
+                  "mail": {
+                    "type": "string",
+                    "example": "bastian.cochard@gmail.com"
+                  },
+                  "localisation": {
+                    "type": "object",
+                    "required": [
+                      "latitude",
+                      "longitude"
+                    ],
+                    "properties": {
+                      "latitude": {
+                        "type": "number",
+                        "example": 48.8566
+                      },
+                      "longitude": {
+                        "type": "number",
+                        "example": 2.3522
+                      }
+                    }
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "Pollution",
+                      "Autre",
+                      "Espèce Inhabituelle",
+                      "Concentration Inhabituelle"
+                    ],
+                    "example": "Pollution"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Présence anormale de déchets plastiques"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -53,16 +86,9 @@
         "responses": {
           "200": {
             "description": "OK"
-          }
-        }
-      }
-    },
-    "/nolan": {
-      "get": {
-        "description": "",
-        "responses": {
-          "200": {
-            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
@@ -85,6 +111,9 @@
           },
           "400": {
             "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       },
@@ -105,6 +134,9 @@
           },
           "400": {
             "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
@@ -136,6 +168,9 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       }
