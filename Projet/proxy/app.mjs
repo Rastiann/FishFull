@@ -42,6 +42,11 @@ app.use(APIPATH + '/statistique', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
     pathRewrite: { '^/': '/statistique/' },
+    on: {
+    error: (err, req, res) => {
+      res.status(502).json({ message: "Service espece indisponible" })
+    }
+  }
 }))
 /* #swagger.end */
 
@@ -53,6 +58,11 @@ app.use(APIPATH + '/statistique', createProxyMiddleware({
 app.use(APIPATH + '/signalement', createProxyMiddleware({
     target: process.env.SIGNALEMENT_URL,
     changeOrigin: true,
+    on: {
+    error: (err, req, res) => {
+      res.status(502).json({ message: "Service signalement indisponible" })
+    }
+  }
 }))
 /* #swagger.end */
 
@@ -66,6 +76,11 @@ app.use(APIPATH + '/listing', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
     pathRewrite: { '^/': '/listing/' },
+    on: {
+    error: (err, req, res) => {
+      res.status(502).json({ message: "Service espece indisponible" })
+    }
+  }
 }))
 /* #swagger.end */
 
@@ -79,11 +94,20 @@ app.use(APIPATH + '/zonegeo', createProxyMiddleware({
     target: process.env.ESPECE_URL,
     changeOrigin: true,
     pathRewrite: { '^/': '/zonegeo/' },
+    on: {
+    error: (err, req, res) => {
+      res.status(502).json({ message: "Service espece indisponible" })
+    }
+  }
 }))
 /* #swagger.end */
 
 
-//message par defaut
+app.use((req, res) => {
+    res.status(404).json({ message: "Route introuvable" })
+})
+
+
 app.use((error, req, res, next) => {
     console.log(error)
     const status = error.statusCode || 500
