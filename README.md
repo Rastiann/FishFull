@@ -68,6 +68,7 @@ npm run start:all
 > Le démarrage peut prendre quelques instants. (plus ou moins 1 minute et demi)  
 > Attendez d'avoir **3 ronds verts** confirmant que les 3 services sont bien lancés.  
 > Un rond rouge indique une erreur — relancez simplement la commande. Les erreurs ponctuelles sont normales, l'API externe peut parfois refuser l'accès.
+> **Attention** ! — quota API limité Le nombre de requêtes disponibles vers l'API est limité. Ne démarrez pas le serveur plus de 3 fois, au risque que l'API refuse toutes les demandes jusqu'à l'heure suivante.
 
 ### 5. Accéder à la documentation interactive
 
