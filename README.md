@@ -77,8 +77,8 @@ http://172.21.180.254:8080/fishfull/doc/
 
 ![routes](./images/image.png)
 
-
 Toutes les routes disponibles sont listées et testables directement depuis le navigateur, avec des exemples inclus.
+À noter que pour certaines routes au niveau du micro-service Signalement vous aurez besoin d'un mot de passe, le voici : **secret-pass-sae-fish**
 
 ---
 
@@ -96,6 +96,6 @@ npm run test
 ### Service Espèce
 
 ```bash
-cd Projet/micro-services/service-espece
+cd ..\service-espece\
 npm run test
 ```
