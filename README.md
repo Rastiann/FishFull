@@ -96,6 +96,6 @@ npm run test
 ### Service Espèce
 
 ```bash
-cd ..\service-espece\
+cd ../service-espece/
 npm run test
 ```
