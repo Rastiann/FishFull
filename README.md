@@ -76,6 +76,11 @@ npm run start:all
 http://172.21.180.254:8080/fishfull/doc/
 ```
 
+Utiliser cette adresse si vous etes sur votre réseau
+```
+http://127.0.0.1:8080/fishfull/doc/
+```
+
 ![routes](./images/image.png)
 
 Toutes les routes disponibles sont listées et testables directement depuis le navigateur, avec des exemples inclus.
